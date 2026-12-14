@@ -1,0 +1,23 @@
+{
+  "model": "small",
+  "mode": "forward",
+  "warmup": 1,
+  "steps": 10,
+  "batch_size": 4,
+  "context_length": 512,
+  "vocab_size": 10000,
+  "gpu": "NVIDIA RTX A4000",
+  "parameter_estimate": 128625408,
+  "state_lower_bound_bytes": 514501632,
+  "parameters": 128625408,
+  "status": "OK",
+  "forward_ms_mean": 91.8855816940777,
+  "forward_ms_std": 1.3283507854060528,
+  "step_ms_mean": 91.92794158589095,
+  "step_ms_std": 1.3284300375242064,
+  "tokens_per_s_mean": 22282.43614510023,
+  "tokens_per_s_std": 316.5824792211958,
+  "peak_allocated_bytes": 764099584,
+  "peak_reserved_bytes": 937426944,
+  "completed_steps": 10
+}

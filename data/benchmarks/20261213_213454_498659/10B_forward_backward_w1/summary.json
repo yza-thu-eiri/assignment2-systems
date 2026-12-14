@@ -1,0 +1,14 @@
+{
+  "model": "10B",
+  "mode": "forward_backward",
+  "warmup": 1,
+  "steps": 10,
+  "batch_size": 4,
+  "context_length": 512,
+  "vocab_size": 10000,
+  "gpu": "NVIDIA RTX A4000",
+  "parameter_estimate": 12832823808,
+  "state_lower_bound_bytes": 102662590464,
+  "status": "SKIP_CAPACITY_ESTIMATE",
+  "detail": "Minimum model state exceeds available GPU memory; not an observed OOM"
+}

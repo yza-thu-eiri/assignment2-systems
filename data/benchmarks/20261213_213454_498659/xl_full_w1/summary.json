@@ -1,0 +1,14 @@
+{
+  "model": "xl",
+  "mode": "full",
+  "warmup": 1,
+  "steps": 10,
+  "batch_size": 4,
+  "context_length": 512,
+  "vocab_size": 10000,
+  "gpu": "NVIDIA RTX A4000",
+  "parameter_estimate": 3406809600,
+  "state_lower_bound_bytes": 54508953600,
+  "status": "SKIP_CAPACITY_ESTIMATE",
+  "detail": "Minimum model state exceeds available GPU memory; not an observed OOM"
+}

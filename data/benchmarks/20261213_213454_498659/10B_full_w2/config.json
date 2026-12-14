@@ -1,0 +1,31 @@
+{
+  "model": "10B",
+  "mode": "full",
+  "warmup": 2,
+  "steps": 10,
+  "batch_size": 4,
+  "seed": 42,
+  "dtype": "float32",
+  "tf32": false,
+  "lr": 0.001,
+  "optimizer": "staff AdamW",
+  "config": {
+    "vocab_size": 10000,
+    "context_length": 512,
+    "d_model": 4608,
+    "d_ff": 12288,
+    "num_layers": 50,
+    "num_heads": 36
+  },
+  "torch_version": "2.11.0+cu130",
+  "cuda_version": "13.0",
+  "python": "3.12.13 (main, Jun 11 2026, 04:03:26) [Clang 22.1.3 ]",
+  "model_source": "/home/ziang/src/work/CS336/assignment2-systems/cs336-basics/cs336_basics/model.py",
+  "timing_scope": "forward includes loss in training modes; step includes zero_grad and phase synchronization",
+  "gpu_requested": "cuda:0",
+  "gpu": "NVIDIA RTX A4000",
+  "gpu_total_bytes": 17170956288,
+  "gpu_free_before_bytes": 15983443968,
+  "estimated_parameters": 12832823808,
+  "state_lower_bound_bytes": 205325180928
+}
