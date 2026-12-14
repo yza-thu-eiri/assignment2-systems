@@ -1,0 +1,26 @@
+{
+  "model": "small",
+  "length": 256,
+  "mode": "full",
+  "baseline_mean": {
+    "forward_ms": 37.622464975963034,
+    "loss_ms": 1.2144520102689664,
+    "forward_with_loss_ms": 38.836916986232005,
+    "backward_ms": 88.43238636230429,
+    "optimizer_ms": 53.564319969154894,
+    "step_ms": 181.0829696866373,
+    "peak_allocated_bytes": 3249234944,
+    "peak_reserved_bytes": 3388997632
+  },
+  "status": "OK",
+  "captured": {
+    "forward_ms": 41.52510897256434,
+    "loss_ms": 1.2210570275783539,
+    "forward_with_loss_ms": 42.74616600014269,
+    "backward_ms": 88.99790095165372,
+    "optimizer_ms": 52.306954050436616,
+    "step_ms": 184.82958001550287,
+    "peak_allocated_bytes": 3252085760,
+    "peak_reserved_bytes": 3388997632
+  }
+}

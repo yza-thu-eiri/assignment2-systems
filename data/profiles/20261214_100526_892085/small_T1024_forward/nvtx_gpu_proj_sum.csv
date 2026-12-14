@@ -1,0 +1,24 @@
+
+NOTICE: Existing SQLite export found: /home/ziang/src/work/CS336/assignment2-systems/data/profiles/20261214_100526_892085/small_T1024_forward/trace.sqlite
+        It is assumed file was previously exported from: /home/ziang/src/work/CS336/assignment2-systems/data/profiles/20261214_100526_892085/small_T1024_forward/trace.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [/home/ziang/src/work/CS336/assignment2-systems/data/profiles/20261214_100526_892085/small_T1024_forward/trace.sqlite] with [/home/ziang/.local/opt/nsight-systems-cli-2026.6.1.251/opt/nvidia/nsight-systems-cli/2026.6.1/target-linux-x64/reports/nvtx_gpu_proj_sum.py]... 
+Range,Style,Total Proj Time (ns),Total Range Time (ns),Range Instances,Proj Avg (ns),Proj Med (ns),Proj Min (ns),Proj Max (ns),Proj StdDev (ns),Total GPU Ops,Avg GPU Ops,Avg Range Lvl,Avg Num Child
+:forward,PushPop,222985199,223409895,1,222985199.0,222985199.0,222985199,222985199,0.0,644,644.0,1.0,15.0
+:step,PushPop,222985199,223485284,1,222985199.0,222985199.0,222985199,222985199,0.0,644,644.0,0.0,1.0
+:TransformerBlock,PushPop,216675063,27742348,12,18056255.3,18161111.5,16693559,18768299,610849.7,636,53.0,2.0,4.0
+:CausalMultiHeadSelfAttention,PushPop,130548891,18035724,12,10879074.3,10876821.0,10210403,11523399,413410.3,384,32.0,3.0,7.0
+cuBLAS:cublasLtSSSMatmul,PushPop,114917163,2475126,109,1054285.9,768560.0,387991,5969183,760742.5,121,1.1,0.0,0.0
+:attention,PushPop,97793759,6033603,12,8149479.9,8116256.5,7760472,8721700,278915.3,132,11.0,4.0,5.0
+:Linear,PushPop,92226137,6155321,85,1085013.4,475254.0,387991,5969183,853642.2,97,1.1,4.0,0.0
+:SwiGLU,PushPop,77287965,3923233,12,6440663.8,6455172.5,5745828,7010569,389075.9,84,7.0,3.0,3.0
+:attention/softmax,PushPop,50008071,1952321,12,4167339.3,4116871.5,4076904,4661851,159707.0,60,5.0,5.0,0.0
+:attention/PV_matmul,PushPop,14393705,1582767,12,1199475.4,1230949.0,1015146,1259333,86901.8,24,2.0,5.0,0.0
+:attention/scale,PushPop,12966507,464643,12,1080542.3,1031130.0,1027562,1544031,147258.9,12,1.0,5.0,0.0
+:attention/mask,PushPop,11215533,800644,12,934627.8,931963.5,918028,966571,12059.0,24,2.0,5.0,0.0
+:RotaryEmbedding,PushPop,9600240,5238233,24,400010.0,401319.0,390904,406712,4788.9,168,7.0,4.0,0.0
+:attention/QK_matmul,PushPop,9119864,954833,12,759988.7,763807.0,695665,829934,41416.8,12,1.0,5.0,0.0
+:RMSNorm,PushPop,6389589,4556373,25,255583.6,247131.0,243355,420503,35180.3,150,6.0,3.0,0.0
+:Embedding,PushPop,64895,193677,1,64895.0,64895.0,64895,64895,0.0,1,1.0,2.0,0.0
+

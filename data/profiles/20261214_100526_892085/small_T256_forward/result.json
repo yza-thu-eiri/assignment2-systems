@@ -1,0 +1,18 @@
+{
+  "model": "small",
+  "length": 256,
+  "mode": "forward",
+  "baseline_mean": {
+    "forward_ms": 41.53024001667897,
+    "step_ms": 41.53910795381913,
+    "peak_allocated_bytes": 593900544,
+    "peak_reserved_bytes": 702545920
+  },
+  "status": "OK",
+  "captured": {
+    "forward_ms": 41.191051015630364,
+    "step_ms": 41.27232497557998,
+    "peak_allocated_bytes": 593900544,
+    "peak_reserved_bytes": 702545920
+  }
+}

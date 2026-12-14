@@ -1,0 +1,26 @@
+{
+  "model": "medium",
+  "length": 512,
+  "mode": "forward",
+  "batch_size": 4,
+  "seed": 42,
+  "warmup": 5,
+  "baseline_steps": 3,
+  "config": {
+    "vocab_size": 10000,
+    "context_length": 512,
+    "d_model": 1024,
+    "d_ff": 4096,
+    "num_layers": 24,
+    "num_heads": 16
+  },
+  "dtype": "float32",
+  "tf32": false,
+  "gpu": "NVIDIA RTX A4000",
+  "torch_version": "2.11.0+cu130",
+  "cuda_version": "13.0",
+  "model_source": "/home/ziang/src/work/CS336/assignment2-systems/cs336-basics/cs336_basics/model.py",
+  "gpu_total_bytes": 17170956288,
+  "gpu_free_before_bytes": 15954083840,
+  "optimizer": "staff AdamW"
+}

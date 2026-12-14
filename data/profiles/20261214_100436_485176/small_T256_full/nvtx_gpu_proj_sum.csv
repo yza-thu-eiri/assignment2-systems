@@ -1,0 +1,28 @@
+
+NOTICE: Existing SQLite export found: /home/ziang/src/work/CS336/assignment2-systems/data/profiles/20261214_100436_485176/small_T256_full/trace.sqlite
+        It is assumed file was previously exported from: /home/ziang/src/work/CS336/assignment2-systems/data/profiles/20261214_100436_485176/small_T256_full/trace.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [/home/ziang/src/work/CS336/assignment2-systems/data/profiles/20261214_100436_485176/small_T256_full/trace.sqlite] with [/home/ziang/.local/opt/nsight-systems-cli-2026.6.1.251/opt/nvidia/nsight-systems-cli/2026.6.1/target-linux-x64/reports/nvtx_gpu_proj_sum.py]... 
+Range,Style,Total Proj Time (ns),Total Range Time (ns),Range Instances,Proj Avg (ns),Proj Med (ns),Proj Min (ns),Proj Max (ns),Proj StdDev (ns),Total GPU Ops,Avg GPU Ops,Avg Range Lvl,Avg Num Child
+:step,PushPop,183652122,184756099,1,183652122.0,183652122.0,183652122,183652122,0.0,2479,2479.0,0.0,4.0
+cuBLAS:cublasLtSSSMatmul,PushPop,77094372,7869806,327,235762.6,130779.0,58909,1547360,199111.6,533,1.6,0.0,0.0
+:optimizer,PushPop,52014732,52258815,1,52014732.0,52014732.0,52014732,52014732,0.0,1776,1776.0,1.0,0.0
+:forward,PushPop,41149706,41508894,1,41149706.0,41149706.0,41149706,41149706,0.0,693,693.0,1.0,15.0
+:TransformerBlock,PushPop,39442608,34679064,12,3286884.0,3116432.5,3083553,4159926,343468.0,684,57.0,2.0,4.0
+:Linear,PushPop,24248320,8864546,85,285274.4,138650.0,113788,1547360,212894.4,146,1.7,4.0,0.0
+:SwiGLU,PushPop,19656603,4931852,12,1638050.3,1614190.0,1603934,1726393,46877.8,84,7.0,3.0,3.0
+:CausalMultiHeadSelfAttention,PushPop,16986409,23002439,12,1415534.1,1316218.5,1305451,1838836,200282.6,432,36.0,3.0,7.0
+:attention,PushPop,7143963,7452962,12,595330.3,575432.5,562281,737730,50013.9,132,11.0,4.0,5.0
+:attention/softmax,PushPop,3367381,2509118,12,280615.1,277556.5,276149,296628,6005.1,60,5.0,5.0,0.0
+:RotaryEmbedding,PushPop,2587638,6426993,24,107818.3,98124.0,96796,216375,28882.5,168,7.0,4.0,0.0
+:RMSNorm,PushPop,1846006,5495229,25,73840.2,58590.0,56350,262422,44449.8,150,6.0,3.0,0.0
+:attention/PV_matmul,PushPop,1406726,1852309,12,117227.2,103804.0,98556,255989,43886.3,24,2.0,5.0,0.0
+:loss,PushPop,1091315,1209366,1,1091315.0,1091315.0,1091315,1091315,0.0,9,9.0,1.0,0.0
+:attention/scale,PushPop,811164,526211,12,67597.0,66077.0,65117,83324,4992.4,12,1.0,5.0,0.0
+:attention/QK_matmul,PushPop,744931,1178862,12,62077.6,60525.5,58909,69981,3537.9,12,1.0,5.0,0.0
+:attention/mask,PushPop,717636,961029,12,59803.0,54461.5,53758,105372,14856.9,24,2.0,5.0,0.0
+:Embedding,PushPop,17344,202471,1,17344.0,17344.0,17344,17344,0.0,1,1.0,2.0,0.0
+CCCL:cub::DeviceRadixSort,PushPop,9504,15542,1,9504.0,9504.0,9504,9504,0.0,1,1.0,0.0,0.0
+:backward,PushPop,1376,88959625,1,1376.0,1376.0,1376,1376,0.0,1,1.0,1.0,0.0
+

@@ -1,0 +1,7 @@
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-ziang/nsys-report-b394.qdstrm'
+Processing events...
+[1/1] [0%                          ] trace.nsys-rep[1/1] [0%                          ] trace.nsys-rep[1/1] [1%                          ] trace.nsys-rep[1/1] [3%                          ] trace.nsys-rep[1/1] [======35%                   ] trace.nsys-rep[1/1] [====================85%     ] trace.nsys-rep[1/1] [========================98% ] trace.nsys-rep[1/1] [========================99% ] trace.nsys-rep[1/1] [========================100%] trace.nsys-rep[1/1] [========================100%] trace.nsys-rep
+Generated:
+	/home/ziang/src/work/CS336/assignment2-systems/data/profiles/20261214_100526_892085/small_T256_forward/trace.nsys-rep
