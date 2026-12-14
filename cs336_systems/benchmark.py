@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""CS336 Spring 2026 A2 §2.1.3: benchmark infrastructure, not written answers.
+"""CS336 Spring 2026 A2 §2.1.3 / §2.1.5: benchmark infrastructure, not written answers.
 
 Run from assignment2-systems with its uv environment:
   uv run --locked python /path/to/a2_benchmark.py --model small --mode full
   uv run --locked python /path/to/a2_benchmark.py --sweep --models small medium
+  python -m cs336_systems.benchmark --sweep --models small medium --modes forward_backward --warmups 5 --precisions fp32 bf16 --strict-capacity
 
 Default sweep: all three modes, warmups 5/0/1/2, ten measured steps.
 A separate process is used per case. No model weights or datasets are saved.
 """
 import argparse
 import csv
+from contextlib import nullcontext
 from datetime import datetime
 import json
 from pathlib import Path
@@ -27,6 +29,11 @@ MODELS = {
 }
 MODES = ("forward", "forward_backward", "full")
 TIMES = ("forward_ms", "backward_ms", "optimizer_ms", "step_ms")
+PRECISIONS = ("fp32", "bf16")
+
+
+class CapacityExceeded(RuntimeError):
+    """Observed reserved memory above the initial free device memory budget."""
 
 
 def write_json(path, obj):
@@ -58,7 +65,10 @@ def run_case(args, out):
     cfg = config(args)
     meta = dict(model=args.model, mode=args.mode, warmup=args.warmup,
                 steps=args.steps, batch_size=args.batch_size, seed=args.seed,
-                dtype="float32", tf32=False, lr=args.lr,
+                dtype="float32", precision=args.precision,
+                autocast_dtype="bfloat16" if args.precision == "bf16" else None,
+                loss_input_dtype="float32", strict_capacity=args.strict_capacity,
+                tf32=False, lr=args.lr,
                 optimizer="staff AdamW" if args.mode == "full" else None,
                 config=cfg, torch_version=torch.__version__,
                 cuda_version=torch.version.cuda, python=sys.version,
@@ -70,7 +80,8 @@ def run_case(args, out):
     rows = []
     summary = dict(model=args.model, mode=args.mode, warmup=args.warmup,
                    steps=args.steps, batch_size=args.batch_size,
-                   context_length=args.context_length, vocab_size=args.vocab_size)
+                   context_length=args.context_length, vocab_size=args.vocab_size,
+                   precision=args.precision)
     try:
         if not torch.cuda.is_available():
             raise RuntimeError("CUDA unavailable")
@@ -78,6 +89,8 @@ def run_case(args, out):
         if device.type != "cuda":
             raise ValueError("This assignment benchmark requires a CUDA device")
         torch.cuda.set_device(device)
+        if args.precision == "bf16" and not torch.cuda.is_bf16_supported(including_emulation=False):
+            raise RuntimeError("Native CUDA BF16 is not supported on this device")
         torch.manual_seed(args.seed)
         torch.cuda.manual_seed_all(args.seed)
         torch.set_default_dtype(torch.float32)
@@ -115,7 +128,12 @@ def run_case(args, out):
         def sync():
             torch.cuda.synchronize(device)
 
-        def step(i):
+        def precision_context():
+            if args.precision == "bf16":
+                return torch.autocast(device_type="cuda", dtype=torch.bfloat16)
+            return nullcontext()
+
+        def step(i, validate=False):
             sync()
             torch.cuda.reset_peak_memory_stats(device)
             t0 = timer()
@@ -123,13 +141,16 @@ def run_case(args, out):
                 model.zero_grad(set_to_none=True)
             sync()
             t1 = timer()
-            if args.mode == "forward":
-                with torch.no_grad():
+            with precision_context():
+                if args.mode == "forward":
+                    with torch.no_grad():
+                        logits = model(x)
+                    loss = None
+                else:
                     logits = model(x)
-                loss = None
-            else:
-                logits = model(x)
-                loss = cross_entropy(logits, y)
+                    # The staff loss is a custom function, not F.cross_entropy.
+                    # Keep the loss input FP32 for both comparison modes.
+                    loss = cross_entropy(logits.float(), y)
             sync()
             t2 = timer()
             if loss is not None:
@@ -147,13 +168,30 @@ def run_case(args, out):
                        peak_allocated_bytes=torch.cuda.max_memory_allocated(device),
                        peak_reserved_bytes=torch.cuda.max_memory_reserved(device),
                        tokens_per_s=x.numel()/(t4-t0))
+            if args.strict_capacity and row["peak_reserved_bytes"] > free:
+                summary.update(observed_peak_reserved_bytes=row["peak_reserved_bytes"],
+                               initial_free_bytes=free)
+                raise CapacityExceeded("Reserved memory exceeded initial free device memory; "
+                                       "possible oversubscription, not an observed CUDA OOM")
+            # Validation is outside the timed region and recorded memory peaks.
+            if validate:
+                param = next(model.parameters())
+                grad = param.grad
+                checks = dict(parameter_dtype=str(param.dtype), logits_dtype=str(logits.dtype),
+                              loss_dtype=str(loss.dtype) if loss is not None else None,
+                              sample_gradient_dtype=str(grad.dtype) if grad is not None else None,
+                              loss_finite=bool(torch.isfinite(loss).item()) if loss is not None else None,
+                              sample_gradient_finite=bool(torch.isfinite(grad).all().item()) if grad is not None else None)
+                summary["dtype_checks"] = checks
+                if checks["loss_finite"] is False or checks["sample_gradient_finite"] is False:
+                    raise RuntimeError("Non-finite loss or sampled parameter gradient")
             # Locals (including logits and loss) die before the next iteration.
             return row
 
         for i in range(args.warmup):
             step(i)
         for i in range(args.steps):
-            row = step(i)
+            row = step(i, validate=(i == args.steps - 1))
             rows.append(row)
             print(f"step {i+1}/{args.steps}: {row['step_ms']:.3f} ms", flush=True)
         summary["status"] = "OK"
@@ -164,6 +202,9 @@ def run_case(args, out):
                 summary[key + "_std"] = statistics.stdev(values) if len(values) > 1 else None
         for key in ("peak_allocated_bytes", "peak_reserved_bytes"):
             summary[key] = max(r[key] for r in rows)
+        return_code = 0
+    except CapacityExceeded as exc:
+        summary.update(status="CAPACITY_EXCEEDED", detail=str(exc))
         return_code = 0
     except torch.OutOfMemoryError as exc:
         summary.update(status="OOM", detail=str(exc))
@@ -184,32 +225,37 @@ def sweep(args, out):
     for model in args.models:
         for mode in args.modes:
             for warmup in args.warmups:
-                case = out / f"{model}_{mode}_w{warmup}"
-                case.mkdir()
-                cmd = [sys.executable, str(Path(__file__).resolve()), "--model", model,
-                       "--mode", mode, "--warmup", str(warmup),
-                       "--steps", str(args.steps), "--batch-size", str(args.batch_size),
-                       "--context-length", str(args.context_length),
-                       "--vocab-size", str(args.vocab_size), "--seed", str(args.seed),
-                       "--lr", str(args.lr), "--device", args.device, "--out", str(case)]
-                print(f"\n=== {case.name} ===", flush=True)
-                with (out / f"{case.name}.log").open("w") as log:
-                    p = subprocess.Popen(cmd, stdout=subprocess.PIPE,
-                                         stderr=subprocess.STDOUT, text=True, bufsize=1)
-                    for line in p.stdout:
-                        print(line, end="", flush=True)
-                        log.write(line)
-                        log.flush()
-                    rc = p.wait()
-                result_path = case / "summary.json"
-                if result_path.exists():
-                    row = json.loads(result_path.read_text())
-                else:
-                    row = dict(model=model, mode=mode, warmup=warmup, status="ERROR",
-                               detail=f"Child exited {rc} without summary; see run.log")
-                summaries.append(row)
-                write_csv(out / "summary.csv", summaries)
-                failed |= rc != 0 or row.get("status") == "ERROR"
+                for precision in (args.precisions or [args.precision]):
+                    suffix = f"_{precision}" if args.precisions or precision != "fp32" else ""
+                    case = out / f"{model}_{mode}_w{warmup}{suffix}"
+                    case.mkdir()
+                    cmd = [sys.executable, str(Path(__file__).resolve()), "--model", model,
+                           "--mode", mode, "--warmup", str(warmup),
+                           "--steps", str(args.steps), "--batch-size", str(args.batch_size),
+                           "--context-length", str(args.context_length),
+                           "--vocab-size", str(args.vocab_size), "--seed", str(args.seed),
+                           "--lr", str(args.lr), "--device", args.device, "--out", str(case),
+                           "--precision", precision]
+                    if args.strict_capacity:
+                        cmd.append("--strict-capacity")
+                    print(f"\n=== {case.name} ===", flush=True)
+                    with (out / f"{case.name}.log").open("w") as log:
+                        p = subprocess.Popen(cmd, stdout=subprocess.PIPE,
+                                             stderr=subprocess.STDOUT, text=True, bufsize=1)
+                        for line in p.stdout:
+                            print(line, end="", flush=True)
+                            log.write(line)
+                            log.flush()
+                        rc = p.wait()
+                    result_path = case / "summary.json"
+                    if result_path.exists():
+                        row = json.loads(result_path.read_text())
+                    else:
+                        row = dict(model=model, mode=mode, warmup=warmup, precision=precision, status="ERROR",
+                                   detail=f"Child exited {rc} without summary; see run.log")
+                    summaries.append(row)
+                    write_csv(out / "summary.csv", summaries)
+                    failed |= rc != 0 or row.get("status") == "ERROR"
     print(f"\nResults: {out / 'summary.csv'}")
     return int(failed)
 
@@ -218,6 +264,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--model", choices=MODELS, default="small")
     p.add_argument("--mode", choices=MODES, default="full")
+    p.add_argument("--precision", choices=PRECISIONS, default="fp32")
+    p.add_argument("--precisions", choices=PRECISIONS, nargs="+",
+                   help="Run each listed precision in a sweep")
+    p.add_argument("--strict-capacity", action="store_true",
+                   help="Reject a completed step if peak reserved memory exceeds initial free memory")
     p.add_argument("--warmup", type=int, default=5)
     p.add_argument("--steps", type=int, default=10)
     p.add_argument("--batch-size", type=int, default=4)
@@ -232,6 +283,10 @@ def main():
     p.add_argument("--modes", choices=MODES, nargs="+", default=list(MODES))
     p.add_argument("--warmups", type=int, nargs="+", default=[5, 0, 1, 2])
     args = p.parse_args()
+    if args.precisions and not args.sweep:
+        p.error("--precisions requires --sweep; use --precision for a single case")
+    if args.precisions and len(set(args.precisions)) != len(args.precisions):
+        p.error("--precisions must not contain duplicates")
     if min(args.steps, args.batch_size, args.context_length, args.vocab_size) <= 0:
         p.error("steps, batch size, context length and vocabulary must be positive")
     if args.warmup < 0 or min(args.warmups) < 0:
