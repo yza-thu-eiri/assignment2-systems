@@ -1,0 +1,19 @@
+{
+  "model": "small",
+  "mode": "full",
+  "warmup": 2,
+  "steps": 1,
+  "batch_size": 4,
+  "context_length": 2048,
+  "vocab_size": 10000,
+  "precision": "bf16",
+  "gpu": "NVIDIA RTX A4000",
+  "parameter_estimate": 128625408,
+  "state_lower_bound_bytes": 2058006528,
+  "parameters": 128625408,
+  "observed_peak_reserved_bytes": 26075987968,
+  "initial_free_bytes": 15983443968,
+  "status": "CAPACITY_EXCEEDED",
+  "detail": "Reserved memory exceeded initial free device memory; possible oversubscription, not an observed CUDA OOM",
+  "completed_steps": 0
+}

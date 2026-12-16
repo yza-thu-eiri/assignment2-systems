@@ -1,0 +1,2 @@
+step,forward_ms,backward_ms,optimizer_ms,step_ms,peak_allocated_bytes,peak_reserved_bytes,tokens_per_s
+0,25.836386950686574,41.79895098786801,55.62594602815807,123.74069902580231,2375070720,2659188736,4137.684723223021
