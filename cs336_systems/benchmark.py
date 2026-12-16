@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CS336 Spring 2026 A2 §2.1.3 / §2.1.5: benchmark infrastructure, not written answers.
+"""CS336 Spring 2026 A2 §2.1.3 / §2.1.5 / §2.1.6: benchmark infrastructure, not written answers.
 
 Run from assignment2-systems with its uv environment:
   uv run --locked python /path/to/a2_benchmark.py --model small --mode full
@@ -8,6 +8,8 @@ Run from assignment2-systems with its uv environment:
 
 Default sweep: all three modes, warmups 5/0/1/2, ten measured steps.
 A separate process is used per case. No model weights or datasets are saved.
+--memory-profile captures one additional warmed-up step in memory_snapshot.pickle;
+the snapshot is separate from the normal timing measurements.
 """
 import argparse
 import csv
@@ -68,6 +70,7 @@ def run_case(args, out):
                 dtype="float32", precision=args.precision,
                 autocast_dtype="bfloat16" if args.precision == "bf16" else None,
                 loss_input_dtype="float32", strict_capacity=args.strict_capacity,
+                memory_profile=args.memory_profile,
                 tf32=False, lr=args.lr,
                 optimizer="staff AdamW" if args.mode == "full" else None,
                 config=cfg, torch_version=torch.__version__,
@@ -194,7 +197,6 @@ def run_case(args, out):
             row = step(i, validate=(i == args.steps - 1))
             rows.append(row)
             print(f"step {i+1}/{args.steps}: {row['step_ms']:.3f} ms", flush=True)
-        summary["status"] = "OK"
         for key in (*TIMES, "tokens_per_s"):
             values = [r[key] for r in rows if r[key] is not None]
             if values:
@@ -202,6 +204,25 @@ def run_case(args, out):
                 summary[key + "_std"] = statistics.stdev(values) if len(values) > 1 else None
         for key in ("peak_allocated_bytes", "peak_reserved_bytes"):
             summary[key] = max(r[key] for r in rows)
+
+        if args.memory_profile:
+            # Capture an extra step, outside the ordinary timing samples.
+            # Warmup and the measured steps have already initialized AdamW state
+            # in full mode; the snapshot describes a steady-state training step.
+            snapshot = out / "memory_snapshot.pickle"
+            sync()
+            torch.cuda.memory._record_memory_history(max_entries=1000000)
+            try:
+                profile_row = step(args.steps)
+                sync()
+                torch.cuda.memory._dump_snapshot(str(snapshot))
+            finally:
+                torch.cuda.memory._record_memory_history(enabled=None)
+            summary.update(memory_snapshot=snapshot.name,
+                           profile_peak_allocated_bytes=profile_row["peak_allocated_bytes"],
+                           profile_peak_reserved_bytes=profile_row["peak_reserved_bytes"])
+            print(f"Memory snapshot: {snapshot}", flush=True)
+        summary["status"] = "OK"
         return_code = 0
     except CapacityExceeded as exc:
         summary.update(status="CAPACITY_EXCEEDED", detail=str(exc))
@@ -238,6 +259,8 @@ def sweep(args, out):
                            "--precision", precision]
                     if args.strict_capacity:
                         cmd.append("--strict-capacity")
+                    if args.memory_profile:
+                        cmd.append("--memory-profile")
                     print(f"\n=== {case.name} ===", flush=True)
                     with (out / f"{case.name}.log").open("w") as log:
                         p = subprocess.Popen(cmd, stdout=subprocess.PIPE,
@@ -269,6 +292,8 @@ def main():
                    help="Run each listed precision in a sweep")
     p.add_argument("--strict-capacity", action="store_true",
                    help="Reject a completed step if peak reserved memory exceeds initial free memory")
+    p.add_argument("--memory-profile", action="store_true",
+                   help="Save a PyTorch CUDA memory snapshot of one extra warmed-up step")
     p.add_argument("--warmup", type=int, default=5)
     p.add_argument("--steps", type=int, default=10)
     p.add_argument("--batch-size", type=int, default=4)
