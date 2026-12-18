@@ -1,9 +1,9 @@
-"""FlashAttention-2 forward practice: explicit-pointer baseline.
+"""FlashAttention-2 forward: block pointers, with causal attention exercise.
 
 Adapted from msa-lab, learn/phase3:
 runs/p3_c02_dense_fa2_learner/dense_fa2_forward_experiment.py
-The TODOs mark the memory-access code to convert to block pointers.
-Do not change the online softmax recurrence during that exercise.
+Part (b) block-pointer forward passed the learner GPU tests.
+Part (c): implement causal masking, then skip fully masked K/V tiles.
 """
 
 import math
@@ -24,6 +24,7 @@ def flash_forward_kernel(
     stride_lb, stride_lr,
     scale,
     Bq: tl.constexpr, Bk: tl.constexpr, Bd: tl.constexpr,
+    is_causal: tl.constexpr,
 ):
     # One program owns Bq query rows in a single batch element.
     q_tile = tl.program_id(0)
@@ -37,7 +38,9 @@ def flash_forward_kernel(
     l = tl.full((Bq,), 0.0, tl.float32)
     acc = tl.full((Bq, Bd), 0.0, tl.float32)
 
-    # TODO 1: Replace the explicit Q address tensor with a block pointer.
+    q_rows = q_tile * Bq + tl.arange(0, Bq)
+
+    # One Q tile is fixed for the lifetime of the program.
     q_block_ptr = tl.make_block_ptr(
         base=Q_base,
         shape=(Nq, d),
@@ -71,9 +74,11 @@ def flash_forward_kernel(
         order=(1, 0)
     )
 
-    # TODO 2: Create K/V block pointers outside the loop.
-    # Use tl.advance to visit the next tile instead of rebuilding addresses.
-    for k_start in range(0, Nk, Bk):
+    # Part (c), TODO 2 (optional optimization): choose the loop limit so
+    # wholly future K/V tiles are never loaded or computed in causal mode.
+    # Keep the non-causal loop covering all Nk rows.
+    loop_end = Nk
+    for k_start in range(0, loop_end, Bk):
 
         # K is loaded in a transposed logical layout: (Bd, Bk).
         kt = tl.load(
@@ -88,6 +93,10 @@ def flash_forward_kernel(
         # Keep this computation unchanged. Invalid key columns must NOT
         # participate in the softmax even if their K/V loads are zero padded.
         s = tl.dot(q, kt, input_precision="ieee") * scale
+        if is_causal:
+            # Part (c), TODO 1: form a (Bq, Bk) mask from q_rows and k_rows.
+            # Apply the causal mask here, before the padding mask and softmax.
+            s = s  # placeholder; causal tests should fail until implemented
         s = tl.where(k_mask[None, :], s, float("-inf"))
 
         m_new = tl.maximum(m, tl.max(s, axis=1))
@@ -118,7 +127,7 @@ def flash_forward_kernel(
     out = acc / l[:, None]
     lse = m + tl.log(l)
 
-    # TODO 3: Use block pointers for the O and L outputs.
+    # Store this program's O and L tiles.
     O_base = O + batch * stride_ob
     L_base = L + batch * stride_lb
 
@@ -156,10 +165,6 @@ def flash_forward_kernel(
 class FlashAttentionTriton(torch.autograd.Function):
     @staticmethod
     def forward(ctx, Q, K, V, is_causal=False):
-        # Part (b) only. Causal masking is the next exercise, part (c).
-        if is_causal:
-            raise NotImplementedError("Causal attention is part (c).")
-
         B, Nq, d = Q.shape
         Nk = K.shape[1]
         if Nk == 0 or Nq == 0 or d == 0:
@@ -179,6 +184,7 @@ class FlashAttentionTriton(torch.autograd.Function):
             *O.stride(), *L.stride(),
             1.0 / math.sqrt(d),
             Bq=Bq, Bk=Bk, Bd=Bd,
+            is_causal=is_causal,
             num_warps=4,
         )
 
