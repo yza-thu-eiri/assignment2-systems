@@ -32,38 +32,58 @@ def flash_forward_kernel(
     Q_base = Q + batch * stride_qb
     K_base = K + batch * stride_kb
     V_base = V + batch * stride_vb
-    O_base = O + batch * stride_ob
-    L_base = L + batch * stride_lb
 
     m = tl.full((Bq,), float("-inf"), tl.float32)
     l = tl.full((Bq,), 0.0, tl.float32)
     acc = tl.full((Bq, Bd), 0.0, tl.float32)
 
-    q_rows = q_tile * Bq + tl.arange(0, Bq)
-    cols = tl.arange(0, Bd)
-    q_mask = q_rows < Nq
-    d_mask = cols < d
-
     # TODO 1: Replace the explicit Q address tensor with a block pointer.
-    q_offsets = q_rows[:, None] * stride_qr + cols[None, :] * stride_qd
-    q = tl.load(Q_base + q_offsets,
-                mask=q_mask[:, None] & d_mask[None, :], other=0.0)
+    q_block_ptr = tl.make_block_ptr(
+        base=Q_base,
+        shape=(Nq, d),
+        strides=(stride_qr, stride_qd),
+        offsets=(q_tile * Bq, 0),
+        block_shape=(Bq, Bd),
+        order=(1, 0)
+    )
+
+    q = tl.load(
+        q_block_ptr,
+        boundary_check=(0, 1),
+        padding_option="zero"
+    )
+
+    kt_block_ptr = tl.make_block_ptr(
+        base=K_base,
+        shape=(d, Nk),
+        strides=(stride_kd, stride_kr),
+        offsets=(0, 0),
+        block_shape=(Bd, Bk),
+        order=(0, 1)
+    )
+
+    v_block_ptr = tl.make_block_ptr(
+        base=V_base,
+        shape=(Nk, d),
+        strides=(stride_vr, stride_vd),
+        offsets=(0, 0),
+        block_shape=(Bk, Bd),
+        order=(1, 0)
+    )
 
     # TODO 2: Create K/V block pointers outside the loop.
     # Use tl.advance to visit the next tile instead of rebuilding addresses.
     for k_start in range(0, Nk, Bk):
-        k_rows = k_start + tl.arange(0, Bk)
-        k_mask = k_rows < Nk
 
         # K is loaded in a transposed logical layout: (Bd, Bk).
-        kt_offsets = cols[:, None] * stride_kd + k_rows[None, :] * stride_kr
-        kt = tl.load(K_base + kt_offsets,
-                     mask=d_mask[:, None] & k_mask[None, :], other=0.0)
+        kt = tl.load(
+            kt_block_ptr,
+            boundary_check=(0, 1),
+            padding_option="zero"
+        )
 
-        # V is loaded in its original layout: (Bk, Bd).
-        v_offsets = k_rows[:, None] * stride_vr + cols[None, :] * stride_vd
-        v = tl.load(V_base + v_offsets,
-                    mask=k_mask[:, None] & d_mask[None, :], other=0.0)
+        k_rows = k_start + tl.arange(0, Bk)
+        k_mask = k_rows < Nk
 
         # Keep this computation unchanged. Invalid key columns must NOT
         # participate in the softmax even if their K/V loads are zero padded.
@@ -74,19 +94,63 @@ def flash_forward_kernel(
         p = tl.exp(s - m_new[:, None])
         alpha = tl.exp(m - m_new)
         l = alpha * l + tl.sum(p, axis=1)
+
+        # V is loaded in its original layout: (Bk, Bd).
+        v = tl.load(
+            v_block_ptr,
+            boundary_check=(0, 1),
+            padding_option="zero"
+        )
+
         acc = alpha[:, None] * acc + tl.dot(
             p.to(v.dtype), v, input_precision="ieee"
         )
         m = m_new
 
+        kt_block_ptr = tl.advance(
+            kt_block_ptr, (0, Bk)
+        )
+
+        v_block_ptr = tl.advance(
+            v_block_ptr, (Bk, 0)
+        )
+
     out = acc / l[:, None]
     lse = m + tl.log(l)
 
     # TODO 3: Use block pointers for the O and L outputs.
-    o_offsets = q_rows[:, None] * stride_or + cols[None, :] * stride_od
-    tl.store(O_base + o_offsets, out.to(O.dtype.element_ty),
-             mask=q_mask[:, None] & d_mask[None, :])
-    tl.store(L_base + q_rows * stride_lr, lse, mask=q_mask)
+    O_base = O + batch * stride_ob
+    L_base = L + batch * stride_lb
+
+    o_block_ptr = tl.make_block_ptr(
+        base=O_base,
+        shape=(Nq, d),
+        strides=(stride_or, stride_od),
+        offsets=(q_tile * Bq, 0),
+        block_shape=(Bq, Bd),
+        order=(1, 0)
+    )
+
+    l_block_ptr = tl.make_block_ptr(
+        base=L_base,
+        shape=(Nq,),
+        strides=(stride_lr,),
+        offsets=(q_tile * Bq,),
+        block_shape=(Bq,),
+        order=(0, )
+    )
+
+    tl.store(
+        o_block_ptr, 
+        out.to(O.dtype.element_ty),
+        boundary_check=(0, 1)
+    )
+
+    tl.store(
+        l_block_ptr, 
+        lse, 
+        boundary_check=(0, )
+    )
 
 
 class FlashAttentionTriton(torch.autograd.Function):
