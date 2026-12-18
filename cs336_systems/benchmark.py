@@ -67,6 +67,7 @@ def run_case(args, out):
     cfg = config(args)
     meta = dict(model=args.model, mode=args.mode, warmup=args.warmup,
                 steps=args.steps, batch_size=args.batch_size, seed=args.seed,
+                compiled=args.compile,
                 dtype="float32", precision=args.precision,
                 autocast_dtype="bfloat16" if args.precision == "bf16" else None,
                 loss_input_dtype="float32", strict_capacity=args.strict_capacity,
@@ -84,7 +85,7 @@ def run_case(args, out):
     summary = dict(model=args.model, mode=args.mode, warmup=args.warmup,
                    steps=args.steps, batch_size=args.batch_size,
                    context_length=args.context_length, vocab_size=args.vocab_size,
-                   precision=args.precision)
+                   precision=args.precision, compiled=args.compile)
     try:
         if not torch.cuda.is_available():
             raise RuntimeError("CUDA unavailable")
@@ -103,6 +104,13 @@ def run_case(args, out):
         free, total = torch.cuda.mem_get_info(device)
         meta.update(gpu=torch.cuda.get_device_name(device),
                     gpu_total_bytes=total, gpu_free_before_bytes=free)
+        limit = free
+        if args.allocator_cap:
+            fraction = min(0.90, 0.95 * free / total)
+            torch.cuda.set_per_process_memory_fraction(fraction, device)
+            limit = int(fraction * total)
+            meta["allocator_limit_bytes"] = limit
+            summary["allocator_limit_bytes"] = limit
         # Teacher model: untied embeddings, three SwiGLU projections, two norms/block.
         d, f, l, _ = MODELS[args.model]
         p = 2 * args.vocab_size * d + l * (4*d*d + 3*d*f + 2*d) + d
@@ -111,7 +119,7 @@ def run_case(args, out):
         write_json(out / "config.json", meta)
         summary.update(gpu=meta["gpu"], parameter_estimate=p,
                        state_lower_bound_bytes=lower)
-        if lower > free:
+        if lower > limit:
             summary.update(status="SKIP_CAPACITY_ESTIMATE",
                            detail="Minimum model state exceeds available GPU memory; not an observed OOM")
             write_json(out / "summary.json", summary)
@@ -127,6 +135,8 @@ def run_case(args, out):
         x = torch.randint(args.vocab_size, (args.batch_size, args.context_length), device=device)
         y = torch.randint(args.vocab_size, x.shape, device=device)
         opt = AdamW(model.parameters(), lr=args.lr) if args.mode == "full" else None
+
+        forward_model = torch.compile(model) if args.compile else model
 
         def sync():
             torch.cuda.synchronize(device)
@@ -147,10 +157,10 @@ def run_case(args, out):
             with precision_context():
                 if args.mode == "forward":
                     with torch.no_grad():
-                        logits = model(x)
+                        logits = forward_model(x)
                     loss = None
                 else:
-                    logits = model(x)
+                    logits = forward_model(x)
                     # The staff loss is a custom function, not F.cross_entropy.
                     # Keep the loss input FP32 for both comparison modes.
                     loss = cross_entropy(logits.float(), y)
@@ -191,8 +201,10 @@ def run_case(args, out):
             # Locals (including logits and loss) die before the next iteration.
             return row
 
+        warmup_start = timer()
         for i in range(args.warmup):
             step(i)
+        summary["warmup_wall_s"] = timer() - warmup_start
         for i in range(args.steps):
             row = step(i, validate=(i == args.steps - 1))
             rows.append(row)
@@ -228,7 +240,7 @@ def run_case(args, out):
         summary.update(status="CAPACITY_EXCEEDED", detail=str(exc))
         return_code = 0
     except torch.OutOfMemoryError as exc:
-        summary.update(status="OOM", detail=str(exc))
+        summary.update(status="OOM_UNDER_CAP" if args.allocator_cap else "OOM", detail=str(exc))
         return_code = 0
     except Exception as exc:
         summary.update(status="ERROR", detail=f"{type(exc).__name__}: {exc}")
@@ -257,6 +269,10 @@ def sweep(args, out):
                            "--vocab-size", str(args.vocab_size), "--seed", str(args.seed),
                            "--lr", str(args.lr), "--device", args.device, "--out", str(case),
                            "--precision", precision]
+                    if args.compile:
+                        cmd.append("--compile")
+                    if args.allocator_cap:
+                        cmd.append("--allocator-cap")
                     if args.strict_capacity:
                         cmd.append("--strict-capacity")
                     if args.memory_profile:
@@ -290,6 +306,8 @@ def main():
     p.add_argument("--precision", choices=PRECISIONS, default="fp32")
     p.add_argument("--precisions", choices=PRECISIONS, nargs="+",
                    help="Run each listed precision in a sweep")
+    p.add_argument("--compile", action="store_true", help="Compile the model, not loss or optimizer")
+    p.add_argument("--allocator-cap", action="store_true", help="Cap CUDA allocator below initial free memory")
     p.add_argument("--strict-capacity", action="store_true",
                    help="Reject a completed step if peak reserved memory exceeds initial free memory")
     p.add_argument("--memory-profile", action="store_true",
@@ -308,6 +326,8 @@ def main():
     p.add_argument("--modes", choices=MODES, nargs="+", default=list(MODES))
     p.add_argument("--warmups", type=int, nargs="+", default=[5, 0, 1, 2])
     args = p.parse_args()
+    if args.compile and (args.warmup < 1 or (args.sweep and min(args.warmups) < 1)):
+        p.error("compiled runs require warmup to exclude compilation")
     if args.precisions and not args.sweep:
         p.error("--precisions requires --sweep; use --precision for a single case")
     if args.precisions and len(set(args.precisions)) != len(args.precisions):
