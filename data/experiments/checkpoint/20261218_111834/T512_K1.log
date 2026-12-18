@@ -1,0 +1,42 @@
+Output: /home/ziang/src/work/CS336/assignment2-systems/data/experiments/checkpoint/20261218_111834/T512_K1
+step 1/5: 430.318 ms
+step 2/5: 404.467 ms
+step 3/5: 420.992 ms
+step 4/5: 411.743 ms
+step 5/5: 407.274 ms
+{
+  "model": "small",
+  "mode": "full",
+  "warmup": 3,
+  "steps": 5,
+  "batch_size": 4,
+  "context_length": 512,
+  "vocab_size": 10000,
+  "precision": "fp32",
+  "gpu": "NVIDIA RTX A4000",
+  "parameter_estimate": 128625408,
+  "state_lower_bound_bytes": 2058006528,
+  "parameters": 128625408,
+  "dtype_checks": {
+    "parameter_dtype": "torch.float32",
+    "logits_dtype": "torch.float32",
+    "loss_dtype": "torch.float32",
+    "sample_gradient_dtype": "torch.float32",
+    "loss_finite": true,
+    "sample_gradient_finite": true
+  },
+  "forward_ms_mean": 92.38391439430416,
+  "forward_ms_std": 3.9475183120265256,
+  "backward_ms_mean": 269.0461360383779,
+  "backward_ms_std": 9.038404253466158,
+  "optimizer_ms_mean": 53.057595202699304,
+  "optimizer_ms_std": 1.8796077772279285,
+  "step_ms_mean": 414.95870063081384,
+  "step_ms_std": 10.627479251541816,
+  "tokens_per_s_mean": 4937.992677350081,
+  "tokens_per_s_std": 125.04940744907888,
+  "peak_allocated_bytes": 2493401088,
+  "peak_reserved_bytes": 3019898880,
+  "status": "OK",
+  "completed_steps": 5
+}
