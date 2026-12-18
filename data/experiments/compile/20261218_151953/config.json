@@ -1,0 +1,10 @@
+{
+  "out": "/home/ziang/src/work/CS336/assignment2-systems/data/experiments/compile/20261218_151953",
+  "baseline": "data/experiments/attention/20261218_120251/summary.json",
+  "device": "cuda:0",
+  "attention_timeout": 120,
+  "attention_budget": 900,
+  "model_timeout": 180,
+  "model_budget": 480,
+  "section": "both"
+}

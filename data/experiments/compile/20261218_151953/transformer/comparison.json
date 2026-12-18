@@ -1,0 +1,40 @@
+[
+  {
+    "model": "small",
+    "mode": "forward",
+    "eager_status": "OK",
+    "compiled_status": "OK",
+    "eager_forward_ms_mean": 94.8810751317069,
+    "compiled_forward_ms_mean": 71.54425692278892,
+    "forward_speedup": 1.3261871632003004,
+    "eager_backward_ms_mean": null,
+    "compiled_backward_ms_mean": null,
+    "eager_optimizer_ms_mean": null,
+    "compiled_optimizer_ms_mean": null,
+    "eager_step_ms_mean": 94.93464294355363,
+    "compiled_step_ms_mean": 71.59035471267998,
+    "step_speedup": 1.326081471792721,
+    "eager_peak_allocated_bytes": 764099584,
+    "compiled_peak_allocated_bytes": 619031552
+  },
+  {
+    "model": "small",
+    "mode": "full",
+    "eager_status": "OK",
+    "compiled_status": "OK",
+    "eager_forward_ms_mean": 92.49786466825753,
+    "compiled_forward_ms_mean": 68.41938653960824,
+    "forward_speedup": 1.3519247883742742,
+    "eager_backward_ms_mean": 198.94077046774328,
+    "compiled_backward_ms_mean": 145.17149818129838,
+    "backward_speedup": 1.3703844966819505,
+    "eager_optimizer_ms_mean": 52.96449002344161,
+    "compiled_optimizer_ms_mean": 52.87511898204684,
+    "optimizer_speedup": 1.0016902286579272,
+    "eager_step_ms_mean": 344.8347099823877,
+    "compiled_step_ms_mean": 266.9470257591456,
+    "step_speedup": 1.2917720622724476,
+    "eager_peak_allocated_bytes": 5406131200,
+    "compiled_peak_allocated_bytes": 4634690560
+  }
+]
