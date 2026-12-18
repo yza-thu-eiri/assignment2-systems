@@ -17,6 +17,10 @@ from timeit import default_timer as timer
 from cs336_systems.benchmark import write_csv, write_json
 
 
+class CapacityExceeded(RuntimeError):
+    pass
+
+
 def run_case(args, out):
     import torch
     from cs336_basics.model import scaled_dot_product_attention
@@ -24,6 +28,7 @@ def run_case(args, out):
     t, d = args.seq_lens[0], args.head_dims[0]
     meta = dict(seq_len=t, head_dim=d, batch_size=8, dtype="float32",
                 mask=args.mask, warmup=args.warmup, steps=args.steps,
+                compiled=args.compile, strict_capacity=args.strict_capacity,
                 device=args.device, seed=args.seed, tf32=False,
                 implementation="cs336_basics.model.scaled_dot_product_attention",
                 model_source=sys.modules[scaled_dot_product_attention.__module__].__file__,
@@ -57,8 +62,14 @@ def run_case(args, out):
         free, total = torch.cuda.mem_get_info(device)
         meta.update(gpu=torch.cuda.get_device_name(device),
                     gpu_free_before_bytes=free, gpu_total_bytes=total)
+        if args.strict_capacity:
+            fraction = min(0.90, 0.95 * free / total)
+            torch.cuda.set_per_process_memory_fraction(fraction, device)
+            meta["allocator_limit_bytes"] = int(fraction * total)
         summary.update(meta)
         write_json(out / "config.json", meta)
+        attention = (torch.compile(scaled_dot_product_attention) if args.compile
+                     else scaled_dot_product_attention)
 
         shape = (8, t, d)
         q, k, v = (torch.randn(shape, device=device, requires_grad=True)
@@ -83,7 +94,7 @@ def run_case(args, out):
 
             stage = "forward"
             start = timer()
-            output = scaled_dot_product_attention(q, k, v, mask=mask)
+            output = attention(q, k, v, mask=mask)
             torch.cuda.synchronize(device)
             end = timer()
             forward_ms = (end - start) * 1000
@@ -103,13 +114,17 @@ def run_case(args, out):
                        forward_peak_allocated_bytes=forward_peak,
                        step_peak_allocated_bytes=torch.cuda.max_memory_allocated(device),
                        step_peak_reserved_bytes=torch.cuda.max_memory_reserved(device))
+            if args.strict_capacity and row["step_peak_reserved_bytes"] > free:
+                raise CapacityExceeded("Peak reserved exceeds initial free GPU memory")
             # No retain_graph: each measured backward uses a fresh forward graph.
             # Locals die before the next step. Gradient buffers are cleared above.
             return row
 
         phase = "warmup"
+        warmup_start = timer()
         for iteration in range(1, args.warmup + 1):
             one_step()
+        summary["warmup_wall_s"] = timer() - warmup_start
 
         phase = "measurement"
         for iteration in range(1, args.steps + 1):
@@ -121,8 +136,11 @@ def run_case(args, out):
                       flush=True)
 
         summary["status"] = "OK"
+    except CapacityExceeded as exc:
+        summary.update(status="CAPACITY_EXCEEDED", failure_phase=phase,
+                       failure_stage=stage, failure_iteration=iteration, detail=str(exc))
     except torch.OutOfMemoryError as exc:
-        summary.update(status="OOM", failure_phase=phase, failure_stage=stage,
+        summary.update(status="OOM_UNDER_CAP" if args.strict_capacity else "OOM", failure_phase=phase, failure_stage=stage,
                        failure_iteration=iteration, detail=str(exc))
     except Exception as exc:
         summary.update(status="ERROR", failure_phase=phase, failure_stage=stage,
@@ -167,6 +185,10 @@ def sweep(args, out):
                    "--warmup", str(args.warmup), "--steps", str(args.steps),
                    "--device", args.device, "--seed", str(args.seed),
                    "--mask", args.mask, "--out", str(case)]
+            if args.compile:
+                cmd.append("--compile")
+            if args.strict_capacity:
+                cmd.append("--strict-capacity")
             print(f"\n=== {case.name} ===", flush=True)
             with (out / f"{case.name}.log").open("w") as log:
                 with subprocess.Popen(cmd, stdout=subprocess.PIPE,
@@ -185,7 +207,7 @@ def sweep(args, out):
             write_json(out / "summary.json", summaries)
             failed |= rc != 0 or row["status"] == "ERROR"
     counts = {status: sum(r["status"] == status for r in summaries)
-              for status in ("OK", "OOM", "ERROR")}
+              for status in sorted({r["status"] for r in summaries})}
     print(f"\n{counts}\nResults: {out / 'summary.csv'}", flush=True)
     return int(failed)
 
@@ -201,6 +223,8 @@ def main():
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--compile", action="store_true", help="Use torch.compile on attention")
+    parser.add_argument("--strict-capacity", action="store_true", help="Cap CUDA allocator below initial free memory")
     parser.add_argument("--case", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if (args.warmup < 0 or args.steps <= 0
@@ -209,6 +233,8 @@ def main():
     if (len(set(args.seq_lens)) != len(args.seq_lens)
             or len(set(args.head_dims)) != len(args.head_dims)):
         parser.error("duplicate configurations are not supported")
+    if args.compile and args.warmup < 1:
+        parser.error("compiled runs require warmup to exclude compilation")
     if args.case and (len(args.seq_lens) != 1 or len(args.head_dims) != 1):
         parser.error("--case requires exactly one configuration")
     out = (args.out or Path("data/experiments/attention") /
