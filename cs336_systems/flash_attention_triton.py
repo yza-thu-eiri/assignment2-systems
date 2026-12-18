@@ -77,49 +77,62 @@ def flash_forward_kernel(
     # Part (c), TODO 2 (optional optimization): choose the loop limit so
     # wholly future K/V tiles are never loaded or computed in causal mode.
     # Keep the non-causal loop covering all Nk rows.
-    loop_end = Nk
-    for k_start in range(0, loop_end, Bk):
+    k_end = Nk
+    if is_causal:
+        q_end = tl.minimum(
+            (q_tile + 1) * Bq, Nq
+        )
 
+        k_end = tl.minimum(
+            q_end, Nk
+        )
+
+    for k_start in range(0, k_end, Bk):
+        
         # K is loaded in a transposed logical layout: (Bd, Bk).
         kt = tl.load(
             kt_block_ptr,
             boundary_check=(0, 1),
             padding_option="zero"
         )
-
+    
         k_rows = k_start + tl.arange(0, Bk)
         k_mask = k_rows < Nk
-
+    
         # Keep this computation unchanged. Invalid key columns must NOT
         # participate in the softmax even if their K/V loads are zero padded.
         s = tl.dot(q, kt, input_precision="ieee") * scale
         if is_causal:
             # Part (c), TODO 1: form a (Bq, Bk) mask from q_rows and k_rows.
             # Apply the causal mask here, before the padding mask and softmax.
-            s = s  # placeholder; causal tests should fail until implemented
+            s = tl.where(
+                q_rows[:, None] >= k_rows[None, :],
+                s,
+                -1e6
+            )
         s = tl.where(k_mask[None, :], s, float("-inf"))
-
+    
         m_new = tl.maximum(m, tl.max(s, axis=1))
         p = tl.exp(s - m_new[:, None])
         alpha = tl.exp(m - m_new)
         l = alpha * l + tl.sum(p, axis=1)
-
+    
         # V is loaded in its original layout: (Bk, Bd).
         v = tl.load(
             v_block_ptr,
             boundary_check=(0, 1),
             padding_option="zero"
         )
-
+    
         acc = alpha[:, None] * acc + tl.dot(
             p.to(v.dtype), v, input_precision="ieee"
         )
         m = m_new
-
+    
         kt_block_ptr = tl.advance(
             kt_block_ptr, (0, Bk)
         )
-
+    
         v_block_ptr = tl.advance(
             v_block_ptr, (Bk, 0)
         )
