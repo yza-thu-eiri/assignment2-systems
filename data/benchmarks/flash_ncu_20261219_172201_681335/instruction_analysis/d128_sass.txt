@@ -1,0 +1,879 @@
+------------------ ---------------------------------------------------------------- ------
+Kernel Name        flash_forward_kernel                                                   
+------------------ ---------------------------------------------------------------- ------
+Address            Source                                                           Instru
+                                                                                    ctions
+                                                                                     Execu
+                                                                                    ted   
+0x1100e8ab00             IMAD.MOV.U32 R1, RZ, RZ, c[0x0][0x28]                      2048  
+0x1100e8ab10             S2UR UR5, SR_CTAID.X                                       2048  
+0x1100e8ab20             S2R R0, SR_TID.X                                           2048  
+0x1100e8ab30             ULDC.64 UR6, c[0x0][0x188]                                 2048  
+0x1100e8ab40             USHF.R.S32.HI UR8, URZ, 0x1f, UR6                          2048  
+0x1100e8ab50             ULDC.64 UR10, c[0x0][0x198]                                2048  
+0x1100e8ab60             S2UR UR24, SR_CTAID.Y                                      2048  
+0x1100e8ab70             ULDC UR4, c[0x0][0x194]                                    2048  
+0x1100e8ab80             IMAD.U32 R4, RZ, RZ, UR8                                   2048  
+0x1100e8ab90             USHF.R.S32.HI UR8, URZ, 0x1f, UR10                         2048  
+0x1100e8aba0             ULDC.64 UR12, c[0x0][0x160]                                2048  
+0x1100e8abb0             ULDC.64 UR16, c[0x0][0x118]                                2048  
+0x1100e8abc0             ULDC.64 UR20, c[0x0][0x1a0]                                2048  
+0x1100e8abd0             ULDC UR19, c[0x0][0x1a8]                                   2048  
+0x1100e8abe0             ULDC.64 UR22, c[0x0][0x170]                                2048  
+0x1100e8abf0             USHF.L.U32 UR5, UR5, 0x4, URZ                              2048  
+0x1100e8ac00             SHF.R.U32.HI R73, RZ, 0x4, R0                              2048  
+0x1100e8ac10             LOP3.LUT R72, R0, 0xf, RZ, 0xc0, !PT                       2048  
+0x1100e8ac20             USHF.R.S32.HI UR9, URZ, 0x1f, UR5                          2048  
+0x1100e8ac30             SGXT.U32 R73, R73, 0x3                                     2048  
+0x1100e8ac40             IMAD.U32 R6, RZ, RZ, UR5                                   2048  
+0x1100e8ac50             IMAD.SHL.U32 R2, R72, 0x8, RZ                              2048  
+0x1100e8ac60             UIMAD UR14, UR9, UR10, URZ                                 2048  
+0x1100e8ac70             LOP3.LUT R8, R73, UR5, RZ, 0xfc, !PT                       2048  
+0x1100e8ac80             IMAD.U32 R5, RZ, RZ, UR9                                   2048  
+0x1100e8ac90             LOP3.LUT R3, R6, 0x8, R73, 0xfe, !PT                       2048  
+0x1100e8aca0             UIMAD UR4, UR24, UR4, URZ                                  2048  
+0x1100e8acb0             ISETP.GE.AND P3, PT, R2, c[0x0][0x190], PT                 2048  
+0x1100e8acc0             IMAD.U32 R10, RZ, RZ, UR14                                 2048  
+0x1100e8acd0             ISETP.LT.U32.AND P1, PT, R8, c[0x0][0x188], PT             2048  
+0x1100e8ace0             ULEA UR9, UP0, UR4, UR12, 0x1                              2048  
+0x1100e8acf0             IMAD.WIDE.U32 R6, R3, c[0x0][0x198], RZ                    2048  
+0x1100e8ad00             ISETP.LT.AND.EX P1, PT, R5, R4, !P3, P1                    2048  
+0x1100e8ad10             ULEA.HI.X.SX32 UR4, UR4, UR13, 0x1, UP0                    2048  
+0x1100e8ad20             IMAD.WIDE.U32 R4, R8, c[0x0][0x198], RZ                    2048  
+0x1100e8ad30             LEA R14, P2, R6, UR9, 0x1                                  2048  
+0x1100e8ad40             IMAD R9, R8, UR8, R10                                      2048  
+0x1100e8ad50             MOV R8, UR5                                                2048  
+0x1100e8ad60             IMAD R3, R3, UR8, R10                                      2048  
+0x1100e8ad70             LEA R12, P0, R4, UR9, 0x1                                  2048  
+0x1100e8ad80             IMAD.IADD R5, R5, 0x1, R9                                  2048  
+0x1100e8ad90             ISETP.GT.AND P1, PT, R8, -0x1, P1                          2048  
+0x1100e8ada0             IMAD.IADD R3, R7, 0x1, R3                                  2048  
+0x1100e8adb0             CS2R R8, SRZ                                               2048  
+0x1100e8adc0             CS2R R10, SRZ                                              2048  
+0x1100e8add0             LEA.HI.X R13, R4, UR4, R5, 0x1, P0                         2048  
+0x1100e8ade0             ULDC.64 UR8, c[0x0][0x168]                                 2048  
+0x1100e8adf0             LEA.HI.X R15, R6, UR4, R3, 0x1, P2                         2048  
+0x1100e8ae00             CS2R R4, SRZ                                               2048  
+0x1100e8ae10             CS2R R6, SRZ                                               2048  
+0x1100e8ae20             IMAD.WIDE.U32 R12, R2, 0x2, R12                            2048  
+0x1100e8ae30             IMAD.WIDE.U32 R14, R2, 0x2, R14                            2048  
+0x1100e8ae40       @P1   LDG.E.128 R4, [R12.64]                                     2048  
+0x1100e8ae50       @P1   LDG.E.128 R8, [R14.64]                                     2048  
+0x1100e8ae60             UIMAD UR4, UR24, UR11, URZ                                 2048  
+0x1100e8ae70             LOP3.LUT R20, R73, 0x8, RZ, 0xfc, !PT                      2048  
+0x1100e8ae80             USHF.R.S32.HI UR10, URZ, 0x1f, UR20                        2048  
+0x1100e8ae90             LOP3.LUT R26, R73, 0x18, RZ, 0xfc, !PT                     2048  
+0x1100e8aea0             USHF.L.U32 UR25, UR4, 0x1, URZ                             2048  
+0x1100e8aeb0             IMAD.WIDE.U32 R12, R73, c[0x0][0x1a0], RZ                  2048  
+0x1100e8aec0             USHF.R.S32.HI UR12, URZ, 0x1f, UR19                        2048  
+0x1100e8aed0             MOV R76, 0xff800000                                        2048  
+0x1100e8aee0             UIADD3 UR15, UP0, UR25, UR8, URZ                           2048  
+0x1100e8aef0             IMAD R3, R73, UR10, RZ                                     2048  
+0x1100e8af00             UIMAD UR8, UR24, UR21, URZ                                 2048  
+0x1100e8af10             LOP3.LUT R14, R73, 0x20, RZ, 0xfc, !PT                     2048  
+0x1100e8af20             ULEA.HI.X.SX32 UR18, UR4, UR9, 0x1, UP0                    2048  
+0x1100e8af30             IMAD.IADD R3, R13, 0x1, R3                                 2048  
+0x1100e8af40             USHF.L.U32 UR21, UR8, 0x1, URZ                             2048  
+0x1100e8af50             ISETP.GE.U32.AND P2, PT, R14, c[0x0][0x18c], PT            2048  
+0x1100e8af60             IMAD R13, R73, UR12, RZ                                    2048  
+0x1100e8af70             LEA R34, P0, R12, UR15, 0x1                                2048  
+0x1100e8af80             UIADD3 UR13, UP0, UR21, UR22, URZ                          2048  
+0x1100e8af90             IMAD.WIDE.U32 R14, R73, c[0x0][0x1a8], RZ                  2048  
+0x1100e8afa0             UIADD3 UR9, UR5, 0x10, URZ                                 2048  
+0x1100e8afb0             LEA.HI.X R35, R12, UR18, R3, 0x1, P0                       2048  
+0x1100e8afc0             ULEA.HI.X.SX32 UR14, UR8, UR23, 0x1, UP0                   2048  
+0x1100e8afd0             IMAD.IADD R15, R15, 0x1, R13                               2048  
+0x1100e8afe0             LOP3.LUT R3, R73, 0x10, RZ, 0xfc, !PT                      2048  
+0x1100e8aff0             IMAD R17, R20, UR10, RZ                                    2048  
+0x1100e8b000             LEA R28, P0, R14, UR13, 0x1                                2048  
+0x1100e8b010             IMAD.WIDE.U32 R12, R20, c[0x0][0x1a0], RZ                  2048  
+0x1100e8b020             LOP3.LUT R16, R3, 0x20, RZ, 0xfc, !PT                      2048  
+0x1100e8b030             UISETP.LT.AND UP0, UPT, UR9, UR6, UPT                      2048  
+0x1100e8b040             LEA.HI.X R29, R14, UR14, R15, 0x1, P0                      2048  
+0x1100e8b050             IMAD R23, R3, UR10, RZ                                     2048  
+0x1100e8b060             LEA R36, P4, R12, UR15, 0x1                                2048  
+0x1100e8b070             IMAD.WIDE.U32 R14, R3, c[0x0][0x1a0], RZ                   2048  
+0x1100e8b080             ISETP.GE.U32.AND P0, PT, R16, c[0x0][0x18c], PT            2048  
+0x1100e8b090             USEL UR6, UR9, UR6, UP0                                    2048  
+0x1100e8b0a0             LOP3.LUT R74, R0, 0x7f, RZ, 0xc0, !PT                      2048  
+0x1100e8b0b0             IMAD.IADD R17, R13, 0x1, R17                               2048  
+0x1100e8b0c0             IADD3 R23, R15, R23, RZ                                    2048  
+0x1100e8b0d0             IMAD.MOV.U32 R16, RZ, RZ, R12                              2048  
+0x1100e8b0e0             LEA R32, P5, R14, UR15, 0x1                                2048  
+0x1100e8b0f0             IMAD R15, R26, UR10, RZ                                    2048  
+0x1100e8b100             LEA.HI.X R37, R12, UR18, R17, 0x1, P4                      2048  
+0x1100e8b110             IMAD.WIDE.U32 R12, R26, c[0x0][0x1a0], RZ                  2048  
+0x1100e8b120             LEA.HI.X R33, R14, UR18, R23, 0x1, P5                      2048  
+0x1100e8b130             UISETP.LT.AND UP0, UPT, UR6, UR7, UPT                      2048  
+0x1100e8b140             ISETP.GE.AND P4, PT, R3, c[0x0][0x18c], PT                 2048  
+0x1100e8b150             IMAD R19, R20, UR12, RZ                                    2048  
+0x1100e8b160             LEA R38, P5, R12, UR15, 0x1                                2048  
+0x1100e8b170             IMAD.IADD R13, R13, 0x1, R15                               2048  
+0x1100e8b180             USEL UR6, UR6, UR7, UP0                                    2048  
+0x1100e8b190             IMAD.WIDE.U32 R20, R20, c[0x0][0x1a8], RZ                  2048  
+0x1100e8b1a0             USHF.R.S32.HI UR11, URZ, 0x1f, UR7                         2048  
+0x1100e8b1b0             LEA.HI.X R39, R12, UR18, R13, 0x1, P5                      2048  
+0x1100e8b1c0             IMAD.MOV.U32 R22, RZ, RZ, R14                              2048  
+0x1100e8b1d0             LEA R30, P5, R20, UR13, 0x1                                2048  
+0x1100e8b1e0             IMAD.IADD R21, R21, 0x1, R19                               2048  
+0x1100e8b1f0             ISETP.GE.AND.EX P2, PT, RZ, UR11, PT, P2                   2048  
+0x1100e8b200             IMAD R47, R3, UR12, RZ                                     2048  
+0x1100e8b210             UISETP.GT.AND UP0, UPT, UR6, 0x20, UPT                     2048  
+0x1100e8b220             IMAD.WIDE.U32 R14, R3, c[0x0][0x1a8], RZ                   2048  
+0x1100e8b230             LEA.HI.X R31, R20, UR14, R21, 0x1, P5                      2048  
+0x1100e8b240             USHF.L.U32 UR22, UR20, 0x6, URZ                            2048  
+0x1100e8b250             SEL R48, RZ, 0x10, P2                                      2048  
+0x1100e8b260             IMAD.IADD R47, R15, 0x1, R47                               2048  
+0x1100e8b270             LEA R24, P5, R14, UR13, 0x1                                2048  
+0x1100e8b280             IMAD R3, R26, UR12, RZ                                     2048  
+0x1100e8b290             MOV R46, R14                                               2048  
+0x1100e8b2a0             IMAD.WIDE.U32 R26, R26, c[0x0][0x1a8], RZ                  2048  
+0x1100e8b2b0             LEA.HI.X R25, R14, UR14, R47, 0x1, P5                      2048  
+0x1100e8b2c0             USHF.L.U32 UR23, UR19, 0x6, URZ                            2048  
+0x1100e8b2d0             ISETP.GE.AND P5, PT, R73, c[0x0][0x18c], PT                2048  
+0x1100e8b2e0             IMAD.MOV.U32 R40, RZ, RZ, c[0x0][0x1a0]                    2048  
+0x1100e8b2f0             LEA R18, P6, R26, UR13, 0x1                                2048  
+0x1100e8b300             IMAD.IADD R27, R27, 0x1, R3                                2048  
+0x1100e8b310             SEL R3, RZ, 0x10, P3                                       2048  
+0x1100e8b320             IMAD.WIDE R14, R40, 0x20, R16                              2048  
+0x1100e8b330             ISETP.GE.AND.EX P0, PT, RZ, UR11, PT, P0                   2048  
+0x1100e8b340             SEL R17, R3, RZ, !P5                                       2048  
+0x1100e8b350             IMAD.WIDE R22, R40, 0x20, R22                              2048  
+0x1100e8b360             ISETP.LT.AND P5, PT, RZ, UR6, PT                           2048  
+0x1100e8b370             SEL R41, R3, RZ, !P4                                       2048  
+0x1100e8b380             IMAD.WIDE R42, R40, 0x20, R12                              2048  
+0x1100e8b390             LEA R16, P4, R14, UR15, 0x1                                2048  
+0x1100e8b3a0             LEA.HI.X R19, R26, UR14, R27, 0x1, P6                      2048  
+0x1100e8b3b0             IMAD.MOV.U32 R3, RZ, RZ, c[0x0][0x1a8]                     2048  
+0x1100e8b3c0             SEL R13, R17, RZ, P5                                       2048  
+0x1100e8b3d0             IMAD.WIDE.U32 R34, R2, 0x2, R34                            2048  
+0x1100e8b3e0             LEA R12, P6, R22, UR15, 0x1                                2048  
+0x1100e8b3f0             LEA.HI.X R17, R14, UR18, R15, 0x1, P4                      2048  
+0x1100e8b400             IMAD.WIDE.U32 R36, R2, 0x2, R36                            2048  
+0x1100e8b410             ISETP.NE.U32.AND P4, PT, R13, RZ, PT                       2048  
+0x1100e8b420             LEA.HI.X R13, R22, UR18, R23, 0x1, P6                      2048  
+0x1100e8b430             IMAD.WIDE.U32 R32, R2, 0x2, R32                            2048  
+0x1100e8b440             LEA R14, P6, R42, UR15, 0x1                                2048  
+0x1100e8b450             SEL R41, R41, RZ, P5                                       2048  
+0x1100e8b460             IMAD.WIDE.U32 R38, R2, 0x2, R38                            2048  
+0x1100e8b470             LEA.HI.X R15, R42, UR18, R43, 0x1, P6                      2048  
+0x1100e8b480             ISETP.NE.U32.AND P2, PT, R41, RZ, PT                       2048  
+0x1100e8b490             IMAD.WIDE R42, R3, 0x20, R26                               2048  
+0x1100e8b4a0             SEL R41, RZ, 0x10, P0                                      2048  
+0x1100e8b4b0             SEL R48, R48, RZ, !P3                                      2048  
+0x1100e8b4c0             IMAD.SHL.U32 R27, R0, 0x10, RZ                             2048  
+0x1100e8b4d0             SEL R41, R41, RZ, !P3                                      2048  
+0x1100e8b4e0             IMAD.WIDE.U32 R28, R2, 0x2, R28                            2048  
+0x1100e8b4f0             LEA R26, P0, R42, UR13, 0x1                                2048  
+0x1100e8b500             LOP3.LUT R71, R27, 0x7f0, RZ, 0xc0, !PT                    2048  
+0x1100e8b510             IMAD.WIDE.U32 R30, R2, 0x2, R30                            2048  
+0x1100e8b520             LEA.HI.X R27, R42, UR14, R43, 0x1, P0                      2048  
+0x1100e8b530             LOP3.LUT R71, R71, 0x70, R0, 0x78, !PT                     2048  
+0x1100e8b540             IMAD.WIDE.U32 R24, R2, 0x2, R24                            2048  
+0x1100e8b550             IMAD.WIDE R44, R3, 0x20, R20                               2048  
+0x1100e8b560             IMAD.WIDE.U32 R18, R2, 0x2, R18                            2048  
+0x1100e8b570             LEA R20, P5, R44, UR13, 0x1                                2048  
+0x1100e8b580             IMAD.WIDE.U32 R16, R2, 0x2, R16                            2048  
+0x1100e8b590             LEA.HI.X R21, R44, UR14, R45, 0x1, P5                      2048  
+0x1100e8b5a0             PLOP3.LUT P5, PT, PT, PT, UP0, 0x80, 0x0                   2048  
+0x1100e8b5b0             IMAD.WIDE.U32 R12, R2, 0x2, R12                            2048  
+0x1100e8b5c0             UISETP.GE.AND UP0, UPT, UR6, 0x1, UPT                      2048  
+0x1100e8b5d0             SEL R48, R48, RZ, P5                                       2048  
+0x1100e8b5e0             IMAD.WIDE R46, R3, 0x20, R46                               2048  
+0x1100e8b5f0             SEL R41, R41, RZ, P5                                       2048  
+0x1100e8b600             ISETP.NE.U32.AND P0, PT, R48, RZ, PT                       2048  
+0x1100e8b610             IMAD.WIDE.U32 R14, R2, 0x2, R14                            2048  
+0x1100e8b620             ISETP.NE.U32.AND P3, PT, R41, RZ, PT                       2048  
+0x1100e8b630             IADD3 R42, P5, R34, UR22, RZ                               2048  
+0x1100e8b640             IMAD.WIDE.U32 R20, R2, 0x2, R20                            2048  
+0x1100e8b650             LEA R22, P6, R46, UR13, 0x1                                2048  
+0x1100e8b660             LEA.HI.X.SX32 R43, R40, R35, 0x6, P5                       2048  
+0x1100e8b670             IMAD.WIDE.U32 R26, R2, 0x2, R26                            2048  
+0x1100e8b680             LEA.HI.X R23, R46, UR14, R47, 0x1, P6                      2048  
+0x1100e8b690             CS2R R40, SRZ                                              2048  
+0x1100e8b6a0             IMAD.MOV.U32 R70, RZ, RZ, RZ                               2048  
+0x1100e8b6b0             IMAD.WIDE.U32 R22, R2, 0x2, R22                            2048  
+0x1100e8b6c0             IMAD.MOV.U32 R75, RZ, RZ, -0x800000                        2048  
+0x1100e8b6d0             IMAD.MOV.U32 R69, RZ, RZ, RZ                               2048  
+0x1100e8b6e0             STS.128 [R71+0x8000], R4                                   2048  
+0x1100e8b6f0             STS.128 [R71+0x8800], R8                                   2048  
+0x1100e8b700       @!PT  LDS RZ, [RZ]                                               2048  
+0x1100e8b710       @!PT  LDS RZ, [RZ]                                               2048  
+0x1100e8b720       @!PT  LDS RZ, [RZ]                                               2048  
+0x1100e8b730             LDGSTS.E.BYPASS.128 P4, [R71][R34.64]                      2048  
+0x1100e8b740             LDGSTS.E.BYPASS.128 P4, [R71+0x800][R36.64]                2048  
+0x1100e8b750             LDGSTS.E.BYPASS.128 P2, [R71+0x1000][R32.64]               2048  
+0x1100e8b760             IADD3 R4, P5, R28, UR23, RZ                                2048  
+0x1100e8b770             LDGSTS.E.BYPASS.128 P2, [R71+0x1800][R38.64]               2048  
+0x1100e8b780             LEA.HI.X.SX32 R5, R3, R29, 0x6, P5                         2048  
+0x1100e8b790             LDGDEPBAR                                                  2048  
+0x1100e8b7a0             CS2R R36, SRZ                                              2048  
+0x1100e8b7b0             LDGSTS.E.BYPASS.128 P4, [R71+0x4000][R28.64]               2048  
+0x1100e8b7c0             LDGSTS.E.BYPASS.128 P4, [R71+0x4800][R30.64]               2048  
+0x1100e8b7d0             CS2R R38, SRZ                                              2048  
+0x1100e8b7e0             LDGSTS.E.BYPASS.128 P2, [R71+0x5000][R24.64]               2048  
+0x1100e8b7f0             LDGSTS.E.BYPASS.128 P2, [R71+0x5800][R18.64]               2048  
+0x1100e8b800             LDGDEPBAR                                                  2048  
+0x1100e8b810             BAR.SYNC.DEFER_BLOCKING 0x0                                2048  
+0x1100e8b820             IMAD.SHL.U32 R24, R0, 0x8, RZ                              2048  
+0x1100e8b830             CS2R R18, SRZ                                              2048  
+0x1100e8b840       @!PT  LDS RZ, [RZ]                                               2048  
+0x1100e8b850       @!PT  LDS RZ, [RZ]                                               2048  
+0x1100e8b860       @!PT  LDS RZ, [RZ]                                               2048  
+0x1100e8b870             LDGSTS.E.BYPASS.128 P0, [R71+0x2000][R42.64]               2048  
+0x1100e8b880             LDGSTS.E.BYPASS.128 P0, [R71+0x2800][R16.64]               2048  
+0x1100e8b890             LDGSTS.E.BYPASS.128 P3, [R71+0x3000][R12.64]               2048  
+0x1100e8b8a0             LDGSTS.E.BYPASS.128 P3, [R71+0x3800][R14.64]               2048  
+0x1100e8b8b0             CS2R R42, SRZ                                              2048  
+0x1100e8b8c0             LDGDEPBAR                                                  2048  
+0x1100e8b8d0             CS2R R16, SRZ                                              2048  
+0x1100e8b8e0             LDGSTS.E.BYPASS.128 P0, [R71+0x6000][R4.64]                2048  
+0x1100e8b8f0             LOP3.LUT R12, R0, 0x3, RZ, 0xc0, !PT                       2048  
+0x1100e8b900             IMAD.SHL.U32 R13, R0, 0x2, RZ                              2048  
+0x1100e8b910             LDGSTS.E.BYPASS.128 P0, [R71+0x6800][R20.64]               2048  
+0x1100e8b920             PLOP3.LUT P0, PT, PT, PT, UP0, 0x80, 0x0                   2048  
+0x1100e8b930             LDGSTS.E.BYPASS.128 P3, [R71+0x7000][R22.64]               2048  
+0x1100e8b940             LDGSTS.E.BYPASS.128 P3, [R71+0x7800][R26.64]               2048  
+0x1100e8b950             LDGDEPBAR                                                  2048  
+0x1100e8b960             CS2R R20, SRZ                                              2048  
+0x1100e8b970             CS2R R22, SRZ                                              2048  
+0x1100e8b980       @!P0  BRA 0x1100e8d260                                           2048  
+0x1100e8b990             LOP3.LUT R11, R73, 0x58, RZ, 0xfc, !PT                     2048  
+0x1100e8b9a0             USHF.R.S32.HI UR7, URZ, 0x1f, UR8                          2048  
+0x1100e8b9b0             LOP3.LUT R45, R73, 0x48, RZ, 0xfc, !PT                     2048  
+0x1100e8b9c0             IMAD.SHL.U32 R51, R12, 0x2, RZ                             2048  
+0x1100e8b9d0             ISETP.GE.AND P2, PT, R2, c[0x0][0x190], PT                 2048  
+0x1100e8b9e0             IMAD.WIDE.U32 R4, R11, c[0x0][0x1a8], RZ                   2048  
+0x1100e8b9f0             USHF.L.U64.HI UR8, UR8, 0x1, UR7                           2048  
+0x1100e8ba00             LOP3.LUT R60, R0, 0x7, RZ, 0xc0, !PT                       2048  
+0x1100e8ba10             USHF.R.S32.HI UR7, URZ, 0x1f, UR4                          2048  
+0x1100e8ba20             IMAD R3, R11, UR12, R5                                     2048  
+0x1100e8ba30             LOP3.LUT R5, R73, 0x50, RZ, 0xfc, !PT                      2048  
+0x1100e8ba40             IMAD.WIDE.U32 R8, R11, c[0x0][0x1a0], RZ                   2048  
+0x1100e8ba50             LEA R10, P0, R4, UR21, 0x1                                 2048  
+0x1100e8ba60             USHF.L.U64.HI UR7, UR4, 0x1, UR7                           2048  
+0x1100e8ba70             SHF.R.U32.HI R66, RZ, 0x2, R0                              2048  
+0x1100e8ba80             IMAD.WIDE.U32 R14, R5, c[0x0][0x1a8], RZ                   2048  
+0x1100e8ba90             LEA.HI.X R3, R4, UR8, R3, 0x1, P0                          2048  
+0x1100e8baa0             CS2R R40, SRZ                                              2048  
+0x1100e8bab0             LEA R2, P0, R8, UR25, 0x1                                  2048  
+0x1100e8bac0             IMAD R7, R5, UR12, R15                                     2048  
+0x1100e8bad0             LEA R4, P3, R14, UR21, 0x1                                 2048  
+0x1100e8bae0             IMAD.WIDE.U32 R16, R5, c[0x0][0x1a0], RZ                   2048  
+0x1100e8baf0             LOP3.LUT R49, R73, 0x40, RZ, 0xfc, !PT                     2048  
+0x1100e8bb00             CS2R R42, SRZ                                              2048  
+0x1100e8bb10             LEA.HI.X R7, R14, UR8, R7, 0x1, P3                         2048  
+0x1100e8bb20             IMAD R11, R11, UR10, R9                                    2048  
+0x1100e8bb30             LEA R6, P4, R16, UR25, 0x1                                 2048  
+0x1100e8bb40             IMAD R9, R5, UR10, R17                                     2048  
+0x1100e8bb50             SGXT.U32 R66, R66, 0x3                                     2048  
+0x1100e8bb60             IMAD.WIDE.U32 R14, R45, c[0x0][0x1a8], RZ                  2048  
+0x1100e8bb70             LEA.HI.X R5, R8, UR7, R11, 0x1, P0                         2048  
+0x1100e8bb80             CS2R R36, SRZ                                              2048  
+0x1100e8bb90             LEA.HI.X R9, R16, UR7, R9, 0x1, P4                         2048  
+0x1100e8bba0             IMAD R11, R45, UR12, R15                                   2048  
+0x1100e8bbb0             LEA R8, P0, R14, UR21, 0x1                                 2048  
+0x1100e8bbc0             IMAD.WIDE.U32 R16, R45, c[0x0][0x1a0], RZ                  2048  
+0x1100e8bbd0             SHF.L.U32 R15, R60, 0x4, RZ                                2048  
+0x1100e8bbe0             CS2R R38, SRZ                                              2048  
+0x1100e8bbf0             LEA.HI.X R11, R14, UR8, R11, 0x1, P0                       2048  
+0x1100e8bc00             IMAD R45, R45, UR10, R17                                   2048  
+0x1100e8bc10             LEA R44, P3, R16, UR25, 0x1                                2048  
+0x1100e8bc20             IMAD.SHL.U32 R53, R0, 0x100, RZ                            2048  
+0x1100e8bc30             LOP3.LUT R14, R0, 0x60, RZ, 0xc0, !PT                      2048  
+0x1100e8bc40             IMAD.WIDE.U32 R18, R49, c[0x0][0x1a8], RZ                  2048  
+0x1100e8bc50             LEA.HI.X R45, R16, UR7, R45, 0x1, P3                       2048  
+0x1100e8bc60             CS2R R22, SRZ                                              2048  
+0x1100e8bc70             LOP3.LUT R17, R24, 0x30, RZ, 0xc0, !PT                     2048  
+0x1100e8bc80             IMAD R16, R14, 0x40, R15                                   2048  
+0x1100e8bc90             LEA.HI R51, R14, R51, RZ, 0x1e                             2048  
+0x1100e8bca0             IMAD R47, R49, UR12, R19                                   2048  
+0x1100e8bcb0             SHF.R.U32.HI R14, RZ, 0x1, R14                             2048  
+0x1100e8bcc0             IMAD.WIDE.U32 R20, R49, c[0x0][0x1a0], RZ                  2048  
+0x1100e8bcd0             LOP3.LUT R55, R17, 0x10, R0, 0x78, !PT                     2048  
+0x1100e8bce0             USHF.L.U64.HI UR14, UR20, 0x6, UR10                        2048  
+0x1100e8bcf0             LOP3.LUT R17, R16, 0x30, R13, 0x78, !PT                    2048  
+0x1100e8bd00             IMAD R49, R49, UR10, R21                                   2048  
+0x1100e8bd10             LOP3.LUT R56, R14, 0x30, R13, 0x78, !PT                    2048  
+0x1100e8bd20             IMAD.U32 R65, RZ, RZ, UR5                                  2048  
+0x1100e8bd30             LOP3.LUT R68, R0, 0x1c, RZ, 0xc0, !PT                      2048  
+0x1100e8bd40             IMAD R60, R60, 0x100, R17                                  2048  
+0x1100e8bd50             LOP3.LUT R13, R15, 0x10, R0, 0x78, !PT                     2048  
+0x1100e8bd60             IMAD R55, R72, 0x40, R55                                   2048  
+0x1100e8bd70             SHF.R.U32.HI R0, RZ, 0x3, R74                              2048  
+0x1100e8bd80             IMAD.SHL.U32 R19, R68, 0x4, RZ                             2048  
+0x1100e8bd90             LOP3.LUT R67, R66, 0x8, RZ, 0xfc, !PT                      2048  
+0x1100e8bda0             IMAD R64, R72, 0x100, R13                                  2048  
+0x1100e8bdb0             LOP3.LUT R0, R0, 0xc, RZ, 0xc0, !PT                        2048  
+0x1100e8bdc0             IMAD R21, R68, 0xc, R19                                    2048  
+0x1100e8bdd0             SHF.L.U32 R57, R67, 0x4, RZ                                2048  
+0x1100e8bde0             IMAD.MOV.U32 R33, RZ, RZ, -0x800000                        2048  
+0x1100e8bdf0             IADD3 R2, P0, R2, c[0x0][0x168], RZ                        2048  
+0x1100e8be00             IMAD.IADD R58, R19, 0x1, R0                                2048  
+0x1100e8be10             LEA R46, P4, R18, UR21, 0x1                                2048  
+0x1100e8be20             IMAD.IADD R57, R0, 0x1, R57                                2048  
+0x1100e8be30             IADD3 R0, P6, R10, c[0x0][0x170], RZ                       2048  
+0x1100e8be40             IMAD R21, R12, 0x4, R21                                    2048  
+0x1100e8be50             IADD3.X R5, R5, c[0x0][0x16c], RZ, P0, !PT                 2048  
+0x1100e8be60             IMAD.MOV.U32 R69, RZ, RZ, RZ                               2048  
+0x1100e8be70             IADD3.X R3, R3, c[0x0][0x174], RZ, P6, !PT                 2048  
+0x1100e8be80             IMAD.IADD R56, R56, 0x1, R21                               2048  
+0x1100e8be90             IADD3 R4, P6, R4, c[0x0][0x170], RZ                        2048  
+0x1100e8bea0             IMAD.MOV.U32 R32, RZ, RZ, -0x800000                        2048  
+0x1100e8beb0             IADD3 R6, P0, R6, c[0x0][0x168], RZ                        2048  
+0x1100e8bec0             CS2R R16, SRZ                                              2048  
+0x1100e8bed0             IADD3.X R7, R7, c[0x0][0x174], RZ, P6, !PT                 2048  
+0x1100e8bee0             UIADD3 UR20, UR6, -0x40, URZ                               2048  
+0x1100e8bef0             IADD3.X R9, R9, c[0x0][0x16c], RZ, P0, !PT                 2048  
+0x1100e8bf00             USHF.L.U64.HI UR15, UR19, 0x6, UR12                        2048  
+0x1100e8bf10             IADD3 R8, P6, R8, c[0x0][0x170], RZ                        2048  
+0x1100e8bf20             UMOV UR4, URZ                                              2048  
+0x1100e8bf30             IADD3 R44, P0, R44, c[0x0][0x168], RZ                      2048  
+0x1100e8bf40             LEA R48, P5, R20, UR25, 0x1                                2048  
+0x1100e8bf50             UMOV UR25, 0x40                                            2048  
+0x1100e8bf60             LOP3.LUT R14, R15, R14, RZ, 0x3c, !PT                      2048  
+0x1100e8bf70             IADD3.X R11, R11, c[0x0][0x174], RZ, P6, !PT               2048  
+0x1100e8bf80             IADD3.X R45, R45, c[0x0][0x16c], RZ, P0, !PT               2048  
+0x1100e8bf90             LEA.HI.X R47, R18, UR8, R47, 0x1, P4                       2048  
+0x1100e8bfa0             UMOV UR8, 0xffffffff                                       2048  
+0x1100e8bfb0             LEA.HI.X R49, R20, UR7, R49, 0x1, P5                       2048  
+0x1100e8bfc0             CS2R R18, SRZ                                              2048  
+0x1100e8bfd0             ISETP.NE.U32.AND P3, PT, R12, RZ, PT                       2048  
+0x1100e8bfe0             CS2R R20, SRZ                                              2048  
+0x1100e8bff0             LOP3.LUT R53, R14, 0x1f00, R53, 0xf8, !PT                  2048  
+0x1100e8c000             UMOV UR7, 0x1                                              2048  
+0x1100e8c010             IADD3 R46, P6, R46, c[0x0][0x170], RZ                      2048  
+0x1100e8c020             IADD3 R48, P0, R48, c[0x0][0x168], RZ                      2048  
+0x1100e8c030             LOP3.LUT R65, R65, 0x8, R66, 0xfe, !PT                     2048  
+0x1100e8c040             ISETP.GE.U32.AND P4, PT, R74, 0x40, PT                     2048  
+0x1100e8c050             MOV R70, RZ                                                2048  
+0x1100e8c060             ISETP.LT.U32.AND P5, PT, R74, 0x40, !P3                    2048  
+0x1100e8c070             LOP3.LUT R66, R66, UR5, RZ, 0xfc, !PT                      2048  
+0x1100e8c080             LOP3.LUT R54, R55, 0x20, RZ, 0x3c, !PT                     2048  
+0x1100e8c090             IADD3.X R47, R47, c[0x0][0x174], RZ, P6, !PT               2048  
+0x1100e8c0a0             IADD3.X R49, R49, c[0x0][0x16c], RZ, P0, !PT               2048  
+0x1100e8c0b0             LOP3.LUT R63, R64, 0x20, RZ, 0x3c, !PT                     2048  
+0x1100e8c0c0             LOP3.LUT R62, R64, 0x40, RZ, 0x3c, !PT                     2048  
+0x1100e8c0d0             LOP3.LUT R61, R64, 0x60, RZ, 0x3c, !PT                     2048  
+0x1100e8c0e0             LOP3.LUT R52, R53, 0x40, RZ, 0x3c, !PT                     2048  
+0x1100e8c0f0             LOP3.LUT R59, R60, 0x40, RZ, 0x3c, !PT                     2048  
+0x1100e8c100             DEPBAR.LE SB0, 0x2                                         263168
+0x1100e8c110             UIADD3 UR8, UR8, 0x1, URZ                                  263168
+0x1100e8c120             BAR.SYNC.DEFER_BLOCKING 0x0                                263168
+0x1100e8c130             UIADD3 UR9, UR25, -0x40, URZ                               263168
+0x1100e8c140             UISETP.GT.AND UP0, UPT, UR8, 0x1, UPT                      263168
+0x1100e8c150             UISETP.GE.AND UP1, UPT, UR9, UR20, UPT                     263168
+0x1100e8c160             BSSY B0, 0x1100e8c580                                      263168
+0x1100e8c170             USEL UR8, UR8, URZ, !UP0                                   263168
+0x1100e8c180             IMAD.U32 R35, RZ, RZ, UR8                                  263168
+0x1100e8c190             IMAD.U32 R34, RZ, RZ, UR8                                  263168
+0x1100e8c1a0             LEA R35, R35, R60, 0xd                                     263168
+0x1100e8c1b0             IMAD R34, R34, 0x2000, R59                                 263168
+0x1100e8c1c0             LDSM.16.M88.4 R28, [R64+0x8000]                            263168
+0x1100e8c1d0             LDSM.16.M88.4 R12, [R35]                                   263168
+0x1100e8c1e0             LDSM.16.M88.4 R24, [R63+0x8000]                            263168
+0x1100e8c1f0             HMMA.16816.F32.BF16 R28, R28, R12, RZ                      263168
+0x1100e8c200             NOP                                                        263168
+0x1100e8c210             HMMA.16816.F32.BF16 R24, R24, R14, R28                     263168
+0x1100e8c220             LDSM.16.M88.4 R28, [R62+0x8000]                            263168
+0x1100e8c230             LDSM.16.M88.4 R12, [R34]                                   263168
+0x1100e8c240             NOP                                                        263168
+0x1100e8c250             HMMA.16816.F32.BF16 R24, R28, R12, R24                     263168
+0x1100e8c260             LDSM.16.M88.4 R28, [R61+0x8000]                            263168
+0x1100e8c270             NOP                                                        263168
+0x1100e8c280             HMMA.16816.F32.BF16 R24, R28, R14, R24                     263168
+0x1100e8c290             LDSM.16.M88.4 R12, [R35+0x80]                              263168
+0x1100e8c2a0             LDSM.16.M88.4 R28, [R64+0x8080]                            263168
+0x1100e8c2b0             NOP                                                        263168
+0x1100e8c2c0             HMMA.16816.F32.BF16 R24, R28, R12, R24                     263168
+0x1100e8c2d0             LDSM.16.M88.4 R28, [R63+0x8080]                            263168
+0x1100e8c2e0             NOP                                                        263168
+0x1100e8c2f0             HMMA.16816.F32.BF16 R24, R28, R14, R24                     263168
+0x1100e8c300             LDSM.16.M88.4 R12, [R34+0x80]                              263168
+0x1100e8c310             LDSM.16.M88.4 R28, [R62+0x8080]                            263168
+0x1100e8c320             NOP                                                        263168
+0x1100e8c330             HMMA.16816.F32.BF16 R24, R28, R12, R24                     263168
+0x1100e8c340             LDSM.16.M88.4 R28, [R61+0x8080]                            263168
+0x1100e8c350             IMAD.U32 R12, RZ, RZ, UR25                                 263168
+0x1100e8c360             IADD3 R12, R51, -0x40, R12                                 263168
+0x1100e8c370             ISETP.GE.AND P0, PT, R66, R12, PT                          263168
+0x1100e8c380             ISETP.GT.AND P6, PT, R66, R12, PT                          263168
+0x1100e8c390             HMMA.16816.F32.BF16 R24, R28, R14, R24                     263168
+0x1100e8c3a0             NOP                                                        263168
+0x1100e8c3b0             FMUL R24, R24, c[0x0][0x1b8]                               263168
+0x1100e8c3c0             FMUL R25, R25, c[0x0][0x1b8]                               263168
+0x1100e8c3d0             FMUL R26, R26, c[0x0][0x1b8]                               263168
+0x1100e8c3e0             FMUL R27, R27, c[0x0][0x1b8]                               263168
+0x1100e8c3f0             FSEL R14, R24, -1000000, P0                                263168
+0x1100e8c400             ISETP.GE.AND P0, PT, R65, R12, PT                          263168
+0x1100e8c410             FSEL R15, R25, -1000000, P6                                263168
+0x1100e8c420             ISETP.GT.AND P6, PT, R65, R12, PT                          263168
+0x1100e8c430             FSEL R26, R26, -1000000, P0                                263168
+0x1100e8c440             ISETP.GE.AND P0, PT, R12, c[0x0][0x18c], PT                263168
+0x1100e8c450             FSEL R13, R27, -1000000, P6                                263168
+0x1100e8c460             FSEL R14, R14, -INF , !P0                                  263168
+0x1100e8c470             FSEL R15, R15, -INF , !P0                                  263168
+0x1100e8c480             FSEL R12, R26, -INF , !P0                                  263168
+0x1100e8c490             FSEL R13, R13, -INF , !P0                                  263168
+0x1100e8c4a0             FMNMX R24, R14, R15, !PT                                   263168
+0x1100e8c4b0             FMNMX R25, R12, R13, !PT                                   263168
+0x1100e8c4c0             SHFL.BFLY PT, R27, R24, 0x2, 0x1f                          263168
+0x1100e8c4d0             SHFL.BFLY PT, R26, R25, 0x2, 0x1f                          263168
+0x1100e8c4e0             FMNMX R27, R24, R27, !PT                                   263168
+0x1100e8c4f0             FMNMX R28, R25, R26, !PT                                   263168
+0x1100e8c500             SHFL.BFLY PT, R26, R27, 0x1, 0x1f                          263168
+0x1100e8c510             SHFL.BFLY PT, R29, R28, 0x1, 0x1f                          263168
+0x1100e8c520             FMNMX R31, R27, R26, !PT                                   263168
+0x1100e8c530             FMNMX R26, R28, R29, !PT                                   263168
+0x1100e8c540       @P3   BRA 0x1100e8c570                                           263168
+0x1100e8c550             STS [R58+0x9000], R31                                      263168
+0x1100e8c560             STS [R57+0x9000], R26                                      263168
+0x1100e8c570             BSYNC B0                                                   526336
+0x1100e8c580             BAR.SYNC.DEFER_BLOCKING 0x0                                263168
+0x1100e8c590             BSSY B0, 0x1100e8c980                                      263168
+0x1100e8c5a0       @!P4  LDS R50, [R74.X4+0x9000]                                   263168
+0x1100e8c5b0             SHFL.BFLY PT, R25, R50, 0x2, 0x1f                          263168
+0x1100e8c5c0             FMNMX R25, R50, R25, !PT                                   263168
+0x1100e8c5d0             SHFL.BFLY PT, R24, R25, 0x1, 0x1f                          263168
+0x1100e8c5e0             FMNMX R27, R25, R24, !PT                                   263168
+0x1100e8c5f0       @P5   STS [R74.X4+0x9000], R27                                   263168
+0x1100e8c600             BAR.SYNC.DEFER_BLOCKING 0x0                                263168
+0x1100e8c610             LDS R76, [R68.X4+0x9000]                                   263168
+0x1100e8c620             LDS R75, [R67.X16+0x9000]                                  263168
+0x1100e8c630             FMNMX R76, R76, R33, !PT                                   263168
+0x1100e8c640             FMNMX R75, R75, R32, !PT                                   263168
+0x1100e8c650             FADD R14, R14, -R76                                        263168
+0x1100e8c660             FADD R15, R15, -R76                                        263168
+0x1100e8c670             FADD R33, -R76, R33                                        263168
+0x1100e8c680             FMUL R24, R14, 1.4426950216293334961                       263168
+0x1100e8c690             FMUL R26, R15, 1.4426950216293334961                       263168
+0x1100e8c6a0             FADD R12, R12, -R75                                        263168
+0x1100e8c6b0             FADD R13, R13, -R75                                        263168
+0x1100e8c6c0             FADD R32, -R75, R32                                        263168
+0x1100e8c6d0             BAR.SYNC.DEFER_BLOCKING 0x0                                263168
+0x1100e8c6e0             FSETP.GEU.AND P6, PT, R24, -126, PT                        263168
+0x1100e8c6f0             FMUL R25, R12, 1.4426950216293334961                       263168
+0x1100e8c700             FSETP.GEU.AND P0, PT, R26, -126, PT                        263168
+0x1100e8c710             FMUL R27, R13, 1.4426950216293334961                       263168
+0x1100e8c720             FMUL R32, R32, 1.4426950216293334961                       263168
+0x1100e8c730       @!P6  FMUL R24, R24, 0.5                                         263168
+0x1100e8c740       @!P0  FMUL R26, R26, 0.5                                         263168
+0x1100e8c750             MUFU.EX2 R14, R24                                          263168
+0x1100e8c760             MUFU.EX2 R15, R26                                          263168
+0x1100e8c770             FMUL R24, R33, 1.4426950216293334961                       263168
+0x1100e8c780       @!P6  FMUL R14, R14, R14                                         263168
+0x1100e8c790             FSETP.GEU.AND P6, PT, R25, -126, PT                        263168
+0x1100e8c7a0       @!P0  FMUL R15, R15, R15                                         263168
+0x1100e8c7b0             FSETP.GEU.AND P0, PT, R27, -126, PT                        263168
+0x1100e8c7c0             FADD R26, R14, R15                                         263168
+0x1100e8c7d0       @!P6  FMUL R25, R25, 0.5                                         263168
+0x1100e8c7e0             SHFL.BFLY PT, R29, R26, 0x2, 0x1f                          263168
+0x1100e8c7f0             MUFU.EX2 R12, R25                                          263168
+0x1100e8c800       @!P0  FMUL R27, R27, 0.5                                         263168
+0x1100e8c810             MUFU.EX2 R13, R27                                          263168
+0x1100e8c820       @!P6  FMUL R12, R12, R12                                         263168
+0x1100e8c830             FSETP.GEU.AND P6, PT, R32, -126, PT                        263168
+0x1100e8c840             FADD R29, R26, R29                                         263168
+0x1100e8c850       @!P0  FMUL R13, R13, R13                                         263168
+0x1100e8c860             FSETP.GEU.AND P0, PT, R24, -126, PT                        263168
+0x1100e8c870             FADD R28, R12, R13                                         263168
+0x1100e8c880             SHFL.BFLY PT, R30, R29, 0x1, 0x1f                          263168
+0x1100e8c890       @!P6  FMUL R32, R32, 0.5                                         263168
+0x1100e8c8a0             SHFL.BFLY PT, R31, R28, 0x2, 0x1f                          263168
+0x1100e8c8b0             MUFU.EX2 R77, R32                                          263168
+0x1100e8c8c0       @!P0  FMUL R24, R24, 0.5                                         263168
+0x1100e8c8d0             MUFU.EX2 R33, R24                                          263168
+0x1100e8c8e0       @!P6  FMUL R77, R77, R77                                         263168
+0x1100e8c8f0             FADD R25, R29, R30                                         263168
+0x1100e8c900             FADD R31, R28, R31                                         263168
+0x1100e8c910       @!P0  FMUL R33, R33, R33                                         263168
+0x1100e8c920             SHFL.BFLY PT, R26, R31, 0x1, 0x1f                          263168
+0x1100e8c930             FADD R26, R31, R26                                         263168
+0x1100e8c940       @P3   BRA 0x1100e8c970                                           263168
+0x1100e8c950             STS [R58+0x9000], R25                                      263168
+0x1100e8c960             STS [R57+0x9000], R26                                      263168
+0x1100e8c970             BSYNC B0                                                   526336
+0x1100e8c980             BAR.SYNC.DEFER_BLOCKING 0x0                                263168
+0x1100e8c990             F2FP.BF16.PACK_AB R31, R15, R14                            263168
+0x1100e8c9a0             IMAD.U32 R34, RZ, RZ, UR8                                  263168
+0x1100e8c9b0             F2FP.BF16.PACK_AB R35, R13, R12                            263168
+0x1100e8c9c0             FMUL R40, R33, R40                                         263168
+0x1100e8c9d0             FMUL R41, R33, R41                                         263168
+0x1100e8c9e0             IMAD R34, R34, 0x2000, R53                                 263168
+0x1100e8c9f0             FMUL R36, R33, R36                                         263168
+0x1100e8ca00             FMUL R37, R33, R37                                         263168
+0x1100e8ca10             FMUL R16, R33, R16                                         263168
+0x1100e8ca20             FMUL R17, R33, R17                                         263168
+0x1100e8ca30             FMUL R20, R33, R20                                         263168
+0x1100e8ca40             FMUL R21, R33, R21                                         263168
+0x1100e8ca50             FMUL R42, R77, R42                                         263168
+0x1100e8ca60             FMUL R43, R77, R43                                         263168
+0x1100e8ca70             FMUL R38, R77, R38                                         263168
+0x1100e8ca80             FMUL R39, R77, R39                                         263168
+0x1100e8ca90             FMUL R18, R77, R18                                         263168
+0x1100e8caa0             FMUL R19, R77, R19                                         263168
+0x1100e8cab0             FMUL R22, R77, R22                                         263168
+0x1100e8cac0             FMUL R23, R77, R23                                         263168
+0x1100e8cad0             UISETP.GT.U32.AND UP0, UPT, UR25, -0x1, UPT                263168
+0x1100e8cae0             UIADD3 UR7, UR7, 0x1, URZ                                  263168
+0x1100e8caf0       @!P4  LDS R10, [R74.X4+0x9000]                                   263168
+0x1100e8cb00             UISETP.GT.AND.EX UP0, UPT, UR4, -0x1, UPT, UP0             263168
+0x1100e8cb10             UISETP.GT.AND UP2, UPT, UR7, 0x1, UPT                      263168
+0x1100e8cb20             USEL UR7, UR7, URZ, !UP2                                   263168
+0x1100e8cb30             SHFL.BFLY PT, R25, R10, 0x2, 0x1f                          263168
+0x1100e8cb40             FADD R25, R10, R25                                         263168
+0x1100e8cb50             SHFL.BFLY PT, R24, R25, 0x1, 0x1f                          263168
+0x1100e8cb60             FADD R29, R25, R24                                         263168
+0x1100e8cb70       @P5   STS [R74.X4+0x9000], R29                                   263168
+0x1100e8cb80             BAR.SYNC.DEFER_BLOCKING 0x0                                263168
+0x1100e8cb90             LDS R28, [R68.X4+0x9000]                                   263168
+0x1100e8cba0             LDS R32, [R67.X16+0x9000]                                  263168
+0x1100e8cbb0             BAR.SYNC.DEFER_BLOCKING 0x0                                263168
+0x1100e8cbc0             STS [R56+0x9000], R31                                      263168
+0x1100e8cbd0             STS [R56+0x9200], R35                                      263168
+0x1100e8cbe0             BAR.SYNC.DEFER_BLOCKING 0x0                                263168
+0x1100e8cbf0             FFMA R70, R33, R70, R28                                    263168
+0x1100e8cc00             FFMA R69, R77, R69, R32                                    263168
+0x1100e8cc10             LDSM.16.M88.4 R24, [R55+0x9000]                            263168
+0x1100e8cc20             LDSM.16.MT88.4 R12, [R34+0x4000]                           263168
+0x1100e8cc30             LDSM.16.MT88.4 R28, [R34+0x4080]                           263168
+0x1100e8cc40             LDSM.16.M88.4 R32, [R54+0x9000]                            263168
+0x1100e8cc50             HMMA.16816.F32.BF16 R40, R24, R12, R40                     263168
+0x1100e8cc60             MOV R13, UR8                                               263168
+0x1100e8cc70             HMMA.16816.F32.BF16 R36, R24, R28, R36                     263168
+0x1100e8cc80             IMAD R28, R13, 0x2000, R52                                 263168
+0x1100e8cc90             HMMA.16816.F32.BF16 R40, R32, R14, R40                     263168
+0x1100e8cca0             LDSM.16.MT88.4 R12, [R28+0x4000]                           263168
+0x1100e8ccb0             HMMA.16816.F32.BF16 R36, R32, R30, R36                     263168
+0x1100e8ccc0             HMMA.16816.F32.BF16 R16, R24, R12, R16                     263168
+0x1100e8ccd0             NOP                                                        263168
+0x1100e8cce0             HMMA.16816.F32.BF16 R16, R32, R14, R16                     263168
+0x1100e8ccf0             LDSM.16.MT88.4 R12, [R28+0x4080]                           263168
+0x1100e8cd00             IMAD.WIDE.U32 R28, R72, 0x10, R44                          263168
+0x1100e8cd10             HMMA.16816.F32.BF16 R20, R24, R12, R20                     263168
+0x1100e8cd20             IADD3 R13, P6, R73, UR25, RZ                               263168
+0x1100e8cd30             IMAD.U32 R26, RZ, RZ, UR7                                  263168
+0x1100e8cd40             ISETP.GE.U32.AND P0, PT, R13, c[0x0][0x18c], PT            263168
+0x1100e8cd50             IMAD.X R24, RZ, RZ, UR4, P6                                263168
+0x1100e8cd60             IADD3 R13, P6, R13, 0x10, RZ                               263168
+0x1100e8cd70             IMAD R25, R26, 0x2000, R71                                 263168
+0x1100e8cd80             ISETP.GE.AND.EX P0, PT, R24, UR11, PT, P0                  263168
+0x1100e8cd90             IMAD.X R24, RZ, RZ, R24, P6                                263168
+0x1100e8cda0             PLOP3.LUT P6, PT, PT, PT, UP0, 0x80, 0x0                   263168
+0x1100e8cdb0             SEL R12, RZ, 0x10, P0                                      263168
+0x1100e8cdc0             ISETP.GE.U32.AND P0, PT, R13, c[0x0][0x18c], PT            263168
+0x1100e8cdd0             HMMA.16816.F32.BF16 R20, R32, R14, R20                     263168
+0x1100e8cde0             SEL R12, R12, RZ, P6                                       263168
+0x1100e8cdf0             ISETP.GE.AND.EX P0, PT, R24, UR11, PT, P0                  263168
+0x1100e8ce00             PLOP3.LUT P6, PT, PT, PT, UP1, 0x40, 0x0                   263168
+0x1100e8ce10             SEL R12, R12, RZ, !P2                                      263168
+0x1100e8ce20             IMAD.MOV.U32 R15, RZ, RZ, R9                               263168
+0x1100e8ce30             SEL R13, RZ, 0x10, P0                                      263168
+0x1100e8ce40             IMAD.WIDE.U32 R32, R72, 0x10, R46                          263168
+0x1100e8ce50             PLOP3.LUT P0, PT, PT, PT, UP0, 0x80, 0x0                   263168
+0x1100e8ce60             SEL R12, R12, RZ, P6                                       263168
+0x1100e8ce70             SEL R13, R13, RZ, P0                                       263168
+0x1100e8ce80             ISETP.NE.U32.AND P6, PT, R12, RZ, PT                       263168
+0x1100e8ce90             PLOP3.LUT P0, PT, PT, PT, UP1, 0x40, 0x0                   263168
+0x1100e8cea0             UIADD3 UR25, UP1, UR25, 0x20, URZ                          263168
+0x1100e8ceb0             SEL R24, R13, RZ, !P2                                      263168
+0x1100e8cec0             IMAD.WIDE.U32 R12, R72, 0x10, R48                          263168
+0x1100e8ced0             MOV R14, R6                                                263168
+0x1100e8cee0             UIADD3 UR9, UR25, -0x40, URZ                               263168
+0x1100e8cef0             SEL R24, R24, RZ, P0                                       263168
+0x1100e8cf00             UIADD3.X UR4, URZ, UR4, URZ, UP1, !UPT                     263168
+0x1100e8cf10             IMAD.WIDE.U32 R26, R72, 0x10, R14                          263168
+0x1100e8cf20             ISETP.NE.U32.AND P0, PT, R24, RZ, PT                       263168
+0x1100e8cf30       @!PT  LDS RZ, [RZ]                                               263168
+0x1100e8cf40       @!PT  LDS RZ, [RZ]                                               263168
+0x1100e8cf50       @!PT  LDS RZ, [RZ]                                               263168
+0x1100e8cf60             LDGSTS.E.BYPASS.128 P6, [R25][R12.64]                      263168
+0x1100e8cf70             UISETP.GE.AND UP0, UPT, UR9, UR6, UPT                      263168
+0x1100e8cf80             LDGSTS.E.BYPASS.128 P6, [R25+0x800][R28.64]                263168
+0x1100e8cf90             IMAD.MOV.U32 R12, RZ, RZ, R2                               263168
+0x1100e8cfa0             LDGSTS.E.BYPASS.128 P0, [R25+0x1000][R26.64]               263168
+0x1100e8cfb0             IMAD.MOV.U32 R13, RZ, RZ, R5                               263168
+0x1100e8cfc0             IMAD.WIDE.U32 R14, R72, 0x10, R12                          263168
+0x1100e8cfd0             IMAD.MOV.U32 R12, RZ, RZ, R8                               263168
+0x1100e8cfe0             LDGSTS.E.BYPASS.128 P0, [R25+0x1800][R14.64]               263168
+0x1100e8cff0             IMAD.MOV.U32 R13, RZ, RZ, R11                              263168
+0x1100e8d000             LDGDEPBAR                                                  263168
+0x1100e8d010             IMAD.WIDE.U32 R30, R72, 0x10, R12                          263168
+0x1100e8d020             BAR.SYNC.DEFER_BLOCKING 0x0                                263168
+0x1100e8d030             IMAD.MOV.U32 R12, RZ, RZ, R0                               263168
+0x1100e8d040             IMAD.MOV.U32 R13, RZ, RZ, R3                               263168
+0x1100e8d050             MOV R14, R4                                                263168
+0x1100e8d060             IMAD.MOV.U32 R15, RZ, RZ, R7                               263168
+0x1100e8d070             IMAD.WIDE.U32 R12, R72, 0x10, R12                          263168
+0x1100e8d080             IMAD.WIDE.U32 R28, R72, 0x10, R14                          263168
+0x1100e8d090       @!PT  LDS RZ, [RZ]                                               263168
+0x1100e8d0a0       @!PT  LDS RZ, [RZ]                                               263168
+0x1100e8d0b0       @!PT  LDS RZ, [RZ]                                               263168
+0x1100e8d0c0             LDGSTS.E.BYPASS.128 P6, [R25+0x4000][R32.64]               263168
+0x1100e8d0d0             LDGSTS.E.BYPASS.128 P6, [R25+0x4800][R30.64]               263168
+0x1100e8d0e0             IADD3 R0, P6, R0, UR23, RZ                                 263168
+0x1100e8d0f0             LDGSTS.E.BYPASS.128 P0, [R25+0x5000][R28.64]               263168
+0x1100e8d100             IADD3.X R3, R3, UR15, RZ, P6, !PT                          263168
+0x1100e8d110             IADD3 R4, P6, R4, UR23, RZ                                 263168
+0x1100e8d120             LDGSTS.E.BYPASS.128 P0, [R25+0x5800][R12.64]               263168
+0x1100e8d130             IADD3 R2, P0, R2, UR22, RZ                                 263168
+0x1100e8d140             IMAD.MOV.U32 R33, RZ, RZ, R76                              263168
+0x1100e8d150             IADD3.X R7, R7, UR15, RZ, P6, !PT                          263168
+0x1100e8d160             LDGDEPBAR                                                  263168
+0x1100e8d170             IADD3 R8, P6, R8, UR23, RZ                                 263168
+0x1100e8d180             IMAD.MOV.U32 R32, RZ, RZ, R75                              263168
+0x1100e8d190             IADD3.X R5, R5, UR14, RZ, P0, !PT                          263168
+0x1100e8d1a0             IADD3.X R11, R11, UR15, RZ, P6, !PT                        263168
+0x1100e8d1b0             IADD3 R46, P6, R46, UR23, RZ                               263168
+0x1100e8d1c0             IADD3 R6, P0, R6, UR22, RZ                                 263168
+0x1100e8d1d0             IADD3.X R47, R47, UR15, RZ, P6, !PT                        263168
+0x1100e8d1e0             PLOP3.LUT P6, PT, PT, PT, UP0, 0x80, 0x0                   263168
+0x1100e8d1f0             IADD3.X R9, R9, UR14, RZ, P0, !PT                          263168
+0x1100e8d200             IADD3 R44, P0, R44, UR22, RZ                               263168
+0x1100e8d210             IADD3.X R45, R45, UR14, RZ, P0, !PT                        263168
+0x1100e8d220             IADD3 R48, P0, R48, UR22, RZ                               263168
+0x1100e8d230             IADD3.X R49, R49, UR14, RZ, P0, !PT                        263168
+0x1100e8d240       @P6   CALL.REL.NOINC 0x1100e8d260                                263168
+0x1100e8d250             BRA 0x1100e8c100                                           261120
+0x1100e8d260             S2R R0, SR_TID.X                                           2048  
+0x1100e8d270             ULDC UR9, c[0x0][0x188]                                    2048  
+0x1100e8d280             MOV R3, UR5                                                2048  
+0x1100e8d290             USHF.R.S32.HI UR26, URZ, 0x1f, UR5                         2048  
+0x1100e8d2a0             ISETP.GE.U32.AND P2, PT, R74, 0x20, PT                     2048  
+0x1100e8d2b0             USHF.R.S32.HI UR9, URZ, 0x1f, UR9                          2048  
+0x1100e8d2c0             FMUL R9, R70, 8388608                                      2048  
+0x1100e8d2d0             FSETP.GEU.AND P5, PT, R70, 1.175494350822287508e-38, PT    2048  
+0x1100e8d2e0             FMUL R10, R69, 8388608                                     2048  
+0x1100e8d2f0             IMAD.U32 R4, RZ, RZ, UR26                                  2048  
+0x1100e8d300             FSETP.GT.AND P3, PT, |R69|, 8.50705917302346158658e+37, PT 2048  
+0x1100e8d310             IMAD.MOV.U32 R27, RZ, RZ, R20                              2048  
+0x1100e8d320             FSETP.GEU.AND P6, PT, R69, 1.175494350822287508e-38, PT    2048  
+0x1100e8d330             IMAD.MOV.U32 R30, RZ, RZ, 0x3e055027                       2048  
+0x1100e8d340             FSEL R9, R9, R70, !P5                                      2048  
+0x1100e8d350             DEPBAR.LE SB0, 0x0                                         2048  
+0x1100e8d360             FSETP.GEU.AND P0, PT, |R69|, 1.175494350822287508e-38, PT  2048  
+0x1100e8d370             ULDC.64 UR12, c[0x0][0x1b0]                                2048  
+0x1100e8d380             FSEL R10, R10, R69, !P6                                    2048  
+0x1100e8d390             UIMAD UR10, UR24, UR13, URZ                                2048  
+0x1100e8d3a0             FSEL R12, RZ, -23, P5                                      2048  
+0x1100e8d3b0             IMAD.SHL.U32 R6, R0, 0x8, RZ                               2048  
+0x1100e8d3c0             LOP3.LUT R2, R3, 0xf, R0, 0xf8, !PT                        2048  
+0x1100e8d3d0             IMAD.U32 R3, RZ, RZ, UR9                                   2048  
+0x1100e8d3e0             LOP3.LUT R5, R0, 0x10, RZ, 0xc0, !PT                       2048  
+0x1100e8d3f0       @P3   FMUL R69, R69, 0.25                                        2048  
+0x1100e8d400             ISETP.GE.U32.AND P4, PT, R2, c[0x0][0x188], PT             2048  
+0x1100e8d410       @P3   FMUL R18, R18, 0.25                                        2048  
+0x1100e8d420             ISETP.EQ.U32.AND P2, PT, R5, RZ, !P2                       2048  
+0x1100e8d430       @!P0  FMUL R69, R69, 16777216                                    2048  
+0x1100e8d440             ISETP.GE.AND.EX P4, PT, R4, R3, PT, P4                     2048  
+0x1100e8d450             IMAD.SHL.U32 R3, R0, 0x40, RZ                              2048  
+0x1100e8d460             SHF.R.U32.HI R5, RZ, 0x3, R0                               2048  
+0x1100e8d470       @P3   FMUL R23, R23, 0.25                                        2048  
+0x1100e8d480             SHF.L.U32 R4, R0, 0x2, RZ                                  2048  
+0x1100e8d490       @P3   FMUL R22, R22, 0.25                                        2048  
+0x1100e8d4a0             LOP3.LUT R3, R3, 0x300, RZ, 0xc0, !PT                      2048  
+0x1100e8d4b0       @P3   FMUL R39, R39, 0.25                                        2048  
+0x1100e8d4c0             SGXT.U32 R5, R5, 0x2                                       2048  
+0x1100e8d4d0       @P3   FMUL R38, R38, 0.25                                        2048  
+0x1100e8d4e0             LOP3.LUT R11, R3, 0xf8, R6, 0xf8, !PT                      2048  
+0x1100e8d4f0             IMAD.SHL.U32 R6, R0, 0x10, RZ                              2048  
+0x1100e8d500             LOP3.LUT R3, R5, 0x1c, R4, 0xf8, !PT                       2048  
+0x1100e8d510       @P3   FMUL R19, R19, 0.25                                        2048  
+0x1100e8d520             IADD3 R4, R9, -0x3f2aaaab, RZ                              2048  
+0x1100e8d530       @P3   FMUL R43, R43, 0.25                                        2048  
+0x1100e8d540             IADD3 R5, R10, -0x3f2aaaab, RZ                             2048  
+0x1100e8d550       @P3   FMUL R42, R42, 0.25                                        2048  
+0x1100e8d560             FSETP.GT.AND P5, PT, |R70|, 8.50705917302346158658e+37, PT 2048  
+0x1100e8d570       @!P0  FMUL R18, R18, 16777216                                    2048  
+0x1100e8d580             LOP3.LUT R4, R4, 0xff800000, RZ, 0xc0, !PT                 2048  
+0x1100e8d590             IMAD.SHL.U32 R15, R0, 0x2, RZ                              2048  
+0x1100e8d5a0             FSEL R13, RZ, -23, P6                                      2048  
+0x1100e8d5b0       @!P0  FMUL R23, R23, 16777216                                    2048  
+0x1100e8d5c0             LOP3.LUT R7, R5, 0xff800000, RZ, 0xc0, !PT                 2048  
+0x1100e8d5d0       @!P0  FMUL R22, R22, 16777216                                    2048  
+0x1100e8d5e0             FSETP.GEU.AND P6, PT, |R70|, 1.175494350822287508e-38, PT  2048  
+0x1100e8d5f0       @!P0  FMUL R39, R39, 16777216                                    2048  
+0x1100e8d600             I2FP.F32.S32 R5, R4                                        2048  
+0x1100e8d610       @!P0  FMUL R38, R38, 16777216                                    2048  
+0x1100e8d620             LOP3.LUT R14, R0, 0x3, RZ, 0xc0, !PT                       2048  
+0x1100e8d630       @P5   FMUL R70, R70, 0.25                                        2048  
+0x1100e8d640             LOP3.LUT R6, R6, 0x300, RZ, 0xc0, !PT                      2048  
+0x1100e8d650             FFMA.FTZ R12, R5, 1.1920928955078125e-07, R12              2048  
+0x1100e8d660             IADD3 R4, R9, -R4, RZ                                      2048  
+0x1100e8d670             MUFU.RCP R5, R69                                           2048  
+0x1100e8d680             LOP3.LUT R11, R11, 0x60, R0, 0x78, !PT                     2048  
+0x1100e8d690             IMAD R8, R14, 0x20, R6                                     2048  
+0x1100e8d6a0             I2FP.F32.S32 R6, R7                                        2048  
+0x1100e8d6b0       @!P6  FMUL R70, R70, 16777216                                    2048  
+0x1100e8d6c0       @!P0  FMUL R19, R19, 16777216                                    2048  
+0x1100e8d6d0       @!P0  FMUL R43, R43, 16777216                                    2048  
+0x1100e8d6e0       @!P0  FMUL R42, R42, 16777216                                    2048  
+0x1100e8d6f0             FFMA.FTZ R13, R6, 1.1920928955078125e-07, R13              2048  
+0x1100e8d700             IMAD.IADD R7, R10, 0x1, -R7                                2048  
+0x1100e8d710             MUFU.RCP R6, R70                                           2048  
+0x1100e8d720             LOP3.LUT R8, R8, 0xf8, R15, 0x78, !PT                      2048  
+0x1100e8d730             IMAD R11, R14, 0x400, R11                                  2048  
+0x1100e8d740       @P5   FMUL R21, R21, 0.25                                        2048  
+0x1100e8d750       @P5   FMUL R27, R27, 0.25                                        2048  
+0x1100e8d760       @P5   FMUL R37, R37, 0.25                                        2048  
+0x1100e8d770             FMUL R25, R5, R18                                          2048  
+0x1100e8d780             FADD R18, R4, -1                                           2048  
+0x1100e8d790             FMUL R14, R5, R23                                          2048  
+0x1100e8d7a0             FMUL R15, R5, R22                                          2048  
+0x1100e8d7b0             FMUL R22, R5, R39                                          2048  
+0x1100e8d7c0             FMUL R23, R5, R38                                          2048  
+0x1100e8d7d0             FMUL R24, R5, R19                                          2048  
+0x1100e8d7e0             FMUL R28, R5, R43                                          2048  
+0x1100e8d7f0             FMUL R29, R5, R42                                          2048  
+0x1100e8d800       @P5   FMUL R36, R36, 0.25                                        2048  
+0x1100e8d810       @P5   FMUL R17, R17, 0.25                                        2048  
+0x1100e8d820       @P5   FMUL R16, R16, 0.25                                        2048  
+0x1100e8d830       @P5   FMUL R41, R41, 0.25                                        2048  
+0x1100e8d840       @P5   FMUL R40, R40, 0.25                                        2048  
+0x1100e8d850             FADD R19, R7, -1                                           2048  
+0x1100e8d860             FFMA.FTZ R5, R18, -R30, 0.14084610342979431152             2048  
+0x1100e8d870       @!P6  FMUL R21, R21, 16777216                                    2048  
+0x1100e8d880       @!P6  FMUL R27, R27, 16777216                                    2048  
+0x1100e8d890       @!P6  FMUL R37, R37, 16777216                                    2048  
+0x1100e8d8a0       @!P6  FMUL R36, R36, 16777216                                    2048  
+0x1100e8d8b0       @!P6  FMUL R17, R17, 16777216                                    2048  
+0x1100e8d8c0       @!P6  FMUL R16, R16, 16777216                                    2048  
+0x1100e8d8d0       @!P6  FMUL R41, R41, 16777216                                    2048  
+0x1100e8d8e0       @!P6  FMUL R40, R40, 16777216                                    2048  
+0x1100e8d8f0             FFMA.FTZ R4, R19, -R30, 0.14084610342979431152             2048  
+0x1100e8d900             FFMA.FTZ R5, R18, R5, -0.12148627638816833496              2048  
+0x1100e8d910             FMUL R20, R6, R21                                          2048  
+0x1100e8d920             FMUL R21, R6, R27                                          2048  
+0x1100e8d930             FMUL R37, R6, R37                                          2048  
+0x1100e8d940             FMUL R36, R6, R36                                          2048  
+0x1100e8d950             FMUL R26, R6, R17                                          2048  
+0x1100e8d960             FMUL R41, R6, R41                                          2048  
+0x1100e8d970             FMUL R40, R6, R40                                          2048  
+0x1100e8d980             FMUL R27, R6, R16                                          2048  
+0x1100e8d990             FFMA.FTZ R6, R19, R4, -0.12148627638816833496              2048  
+0x1100e8d9a0             FFMA.FTZ R7, R18, R5, 0.13980610668659210205               2048  
+0x1100e8d9b0             F2FP.BF16.PACK_AB R5, R28, R29                             2048  
+0x1100e8d9c0             UIMAD UR13, UR26, UR12, URZ                                2048  
+0x1100e8d9d0             FFMA.FTZ R16, R19, R6, 0.13980610668659210205              2048  
+0x1100e8d9e0             FFMA.FTZ R17, R18, R7, -0.16684235632419586182             2048  
+0x1100e8d9f0             F2FP.BF16.PACK_AB R4, R41, R40                             2048  
+0x1100e8da00             BAR.SYNC.DEFER_BLOCKING 0x0                                2048  
+0x1100e8da10             FFMA.FTZ R16, R19, R16, -0.16684235632419586182            2048  
+0x1100e8da20             FFMA.FTZ R17, R18, R17, 0.20012299716472625732             2048  
+0x1100e8da30             F2FP.BF16.PACK_AB R7, R24, R25                             2048  
+0x1100e8da40             USHF.R.S32.HI UR21, URZ, 0x1f, UR12                        2048  
+0x1100e8da50             FFMA.FTZ R16, R19, R16, 0.20012299716472625732             2048  
+0x1100e8da60             FFMA.FTZ R17, R18, R17, -0.24999669194221496582            2048  
+0x1100e8da70             ISETP.GE.U32.AND P0, PT, R9, 0x7f800000, PT                2048  
+0x1100e8da80             ULDC UR9, c[0x0][0x1ac]                                    2048  
+0x1100e8da90             FFMA.FTZ R16, R19, R16, -0.24999669194221496582            2048  
+0x1100e8daa0             FFMA.FTZ R17, R18, R17, 0.33333182334899902344             2048  
+0x1100e8dab0             ISETP.GE.U32.AND P3, PT, R10, 0x7f800000, PT               2048  
+0x1100e8dac0             UIMAD UR9, UR24, UR9, URZ                                  2048  
+0x1100e8dad0             FFMA.FTZ R16, R19, R16, 0.33333182334899902344             2048  
+0x1100e8dae0             FFMA.FTZ R17, R18, R17, -0.5                               2048  
+0x1100e8daf0             F2FP.BF16.PACK_AB R6, R26, R27                             2048  
+0x1100e8db00             ULDC.64 UR18, c[0x0][0x178]                                2048  
+0x1100e8db10             F2FP.BF16.PACK_AB R23, R22, R23                            2048  
+0x1100e8db20             FFMA.FTZ R16, R19, R16, -0.5                               2048  
+0x1100e8db30             LOP3.LUT R24, R11, 0x8, RZ, 0x3c, !PT                      2048  
+0x1100e8db40             FMUL R17, R18, R17                                         2048  
+0x1100e8db50             F2FP.BF16.PACK_AB R22, R37, R36                            2048  
+0x1100e8db60             FMUL R16, R19, R16                                         2048  
+0x1100e8db70             LOP3.LUT R25, R11, 0x10, RZ, 0x3c, !PT                     2048  
+0x1100e8db80             STS.64 [R11], R4                                           2048  
+0x1100e8db90             F2FP.BF16.PACK_AB R15, R14, R15                            2048  
+0x1100e8dba0             FFMA.FTZ R17, R18, R17, R18                                2048  
+0x1100e8dbb0             F2FP.BF16.PACK_AB R14, R20, R21                            2048  
+0x1100e8dbc0             STS.64 [R24], R6                                           2048  
+0x1100e8dbd0             FFMA.FTZ R16, R19, R16, R19                                2048  
+0x1100e8dbe0             FFMA.FTZ R12, R12, 0.69314718246459960938, R17             2048  
+0x1100e8dbf0       @P0   IMAD.MOV.U32 R18, RZ, RZ, 0x7f800000                       2048  
+0x1100e8dc00             STS.64 [R25], R22                                          2048  
+0x1100e8dc10       @P3   IMAD.MOV.U32 R17, RZ, RZ, 0x7f800000                       2048  
+0x1100e8dc20             FFMA.FTZ R13, R13, 0.69314718246459960938, R16             2048  
+0x1100e8dc30       @P0   FFMA.FTZ R12, R9, R18, +INF                                2048  
+0x1100e8dc40             LOP3.LUT R11, R11, 0x18, RZ, 0x3c, !PT                     2048  
+0x1100e8dc50       @P3   FFMA.FTZ R13, R10, R17, +INF                               2048  
+0x1100e8dc60             FSETP.NEU.AND P0, PT, R10, RZ, PT                          2048  
+0x1100e8dc70             IMAD.U32 R18, RZ, RZ, UR5                                  2048  
+0x1100e8dc80             FSETP.NEU.AND P5, PT, R9, RZ, PT                           2048  
+0x1100e8dc90             STS.64 [R11], R14                                          2048  
+0x1100e8dca0             FSEL R4, R13, -INF , P0                                    2048  
+0x1100e8dcb0             IMAD.U32 R21, RZ, RZ, UR13                                 2048  
+0x1100e8dcc0             FSEL R5, R12, -INF , P5                                    2048  
+0x1100e8dcd0             ULEA UR12, UP0, UR9, UR18, 0x1                             2048  
+0x1100e8dce0             LOP3.LUT R6, R8, 0x10, RZ, 0x3c, !PT                       2048  
+0x1100e8dcf0             BAR.SYNC.DEFER_BLOCKING 0x0                                2048  
+0x1100e8dd00             FADD R12, R4, R75                                          2048  
+0x1100e8dd10             LOP3.LUT R4, R8, 0x8, RZ, 0x3c, !PT                        2048  
+0x1100e8dd20             FADD R17, R5, R76                                          2048  
+0x1100e8dd30             LOP3.LUT R10, R8, 0x18, RZ, 0x3c, !PT                      2048  
+0x1100e8dd40             ULEA.HI.X.SX32 UR13, UR9, UR19, 0x1, UP0                   2048  
+0x1100e8dd50             SHF.R.U32.HI R13, RZ, 0x4, R0                              2048  
+0x1100e8dd60             R2P PR, R0, 0x9                                            2048  
+0x1100e8dd70             ULDC.64 UR18, c[0x0][0x180]                                2048  
+0x1100e8dd80             SGXT.U32 R13, R13, 0x3                                     2048  
+0x1100e8dd90             ULEA UR9, UP0, UR10, UR18, 0x2                             2048  
+0x1100e8dda0             LOP3.LUT R20, R3, 0x1, RZ, 0x3c, !PT                       2048  
+0x1100e8ddb0             LOP3.LUT R14, R18, 0x8, R13, 0xfe, !PT                     2048  
+0x1100e8ddc0             ULEA.HI.X.SX32 UR10, UR10, UR19, 0x2, UP0                  2048  
+0x1100e8ddd0             LOP3.LUT R13, R13, UR5, RZ, 0xfc, !PT                      2048  
+0x1100e8dde0             FSEL R16, R12, R17, P0                                     2048  
+0x1100e8ddf0             FSEL R17, R17, R12, P0                                     2048  
+0x1100e8de00             IMAD R23, R13, UR21, R21                                   2048  
+0x1100e8de10             LOP3.LUT R0, R0, 0xf, RZ, 0xc0, !PT                        2048  
+0x1100e8de20             IMAD R21, R14, UR21, R21                                   2048  
+0x1100e8de30             LDS.64 R8, [R8]                                            2048  
+0x1100e8de40             IMAD.WIDE.U32 R14, R14, c[0x0][0x1b0], RZ                  2048  
+0x1100e8de50             LDS.64 R4, [R4+0x400]                                      2048  
+0x1100e8de60             IMAD.WIDE.U32 R12, R13, c[0x0][0x1b0], RZ                  2048  
+0x1100e8de70             LDS.64 R6, [R6+0x800]                                      2048  
+0x1100e8de80             IMAD.IADD R21, R15, 0x1, R21                               2048  
+0x1100e8de90             LEA R15, P5, R14, UR12, 0x1                                2048  
+0x1100e8dea0             LDS.64 R10, [R10+0xc00]                                    2048  
+0x1100e8deb0             IADD3 R23, R13, R23, RZ                                    2048  
+0x1100e8dec0             LEA R13, P0, R12, UR12, 0x1                                2048  
+0x1100e8ded0             SHFL.IDX PT, R19, R17, R20, 0x1f                           2048  
+0x1100e8dee0             SHFL.IDX PT, R18, R16, R3, 0x1f                            2048  
+0x1100e8def0             IMAD.U32 R20, RZ, RZ, UR5                                  2048  
+0x1100e8df00             IMAD.U32 R17, RZ, RZ, UR26                                 2048  
+0x1100e8df10             IMAD.SHL.U32 R16, R0, 0x8, RZ                              2048  
+0x1100e8df20             LEA.HI.X R0, R14, UR13, R21, 0x1, P5                       2048  
+0x1100e8df30             ISETP.GT.AND P4, PT, R20, -0x1, !P4                        2048  
+0x1100e8df40             IMAD.SHL.U32 R14, R16, 0x2, RZ                             2048  
+0x1100e8df50             LEA.HI.X R3, R12, UR13, R23, 0x1, P0                       2048  
+0x1100e8df60             PLOP3.LUT P2, PT, P2, P4, PT, 0x80, 0x0                    2048  
+0x1100e8df70             IADD3 R12, P5, R14, R13, RZ                                2048  
+0x1100e8df80             IMAD.MOV.U32 R20, RZ, RZ, R8                               2048  
+0x1100e8df90             IADD3 R14, P0, R14, R15, RZ                                2048  
+0x1100e8dfa0             IMAD.MOV.U32 R8, RZ, RZ, R9                                2048  
+0x1100e8dfb0             IADD3.X R13, RZ, R3, RZ, P5, !PT                           2048  
+0x1100e8dfc0             IMAD.MOV.U32 R21, RZ, RZ, R4                               2048  
+0x1100e8dfd0             MOV R9, R5                                                 2048  
+0x1100e8dfe0             IMAD.X R15, RZ, RZ, R0, P0                                 2048  
+0x1100e8dff0             LEA R16, P6, R2, UR9, 0x2                                  2048  
+0x1100e8e000             IMAD.MOV.U32 R22, RZ, RZ, R6                               2048  
+0x1100e8e010             SEL R19, R18, R19, !P3                                     2048  
+0x1100e8e020             LEA.HI.X R17, R2, UR10, R17, 0x2, P6                       2048  
+0x1100e8e030             IMAD.MOV.U32 R23, RZ, RZ, R10                              2048  
+0x1100e8e040             IMAD.MOV.U32 R10, RZ, RZ, R7                               2048  
+0x1100e8e050       @P1   STG.E.128 [R12.64], R20                                    2048  
+0x1100e8e060       @P1   STG.E.128 [R14.64], R8                                     2048  
+0x1100e8e070       @!P2  EXIT                                                       2048  
+0x1100e8e080             STG.E [R16.64], R19                                        512   
+0x1100e8e090             EXIT                                                       512   
+0x1100e8e0a0             BRA 0x1100e8e0a0                                           0     
+0x1100e8e0b0             NOP                                                        0     
+0x1100e8e0c0             NOP                                                        0     
+0x1100e8e0d0             NOP                                                        0     
+0x1100e8e0e0             NOP                                                        0     
+0x1100e8e0f0             NOP                                                        0     
+0x1100e8e100             NOP                                                        0     
+0x1100e8e110             NOP                                                        0     
+0x1100e8e120             NOP                                                        0     
+0x1100e8e130             NOP                                                        0     
+0x1100e8e140             NOP                                                        0     
+0x1100e8e150             NOP                                                        0     
+0x1100e8e160             NOP                                                        0     
+0x1100e8e170             NOP                                                        0     

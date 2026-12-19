@@ -1,0 +1,1045 @@
+--------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Line No   Source                                                                                                                                                               
+--------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1                                                                                                                                                                              
+2                                                                                                                                                                              
+3                                                                                                                                                                              
+4                                                                                                                                                                              
+5         .version 8.7                                                                                                                                                         
+6         .target sm_86                                                                                                                                                        
+7         .address_size 64                                                                                                                                                     
+8                                                                                                                                                                              
+9                                                                                                                                                                              
+10        .extern .shared .align 16 .b8 global_smem[];                                                                                                                         
+11        .global .align 1 .b8 _$_str[11] = {95, 95, 67, 85, 68, 65, 95, 70, 84, 90};                                                                                          
+12                                                                                                                                                                             
+13        .visible .entry flash_forward_kernel(                                                                                                                                
+14        .param .u64 .ptr .global .align 1 flash_forward_kernel_param_0,                                                                                                      
+15        .param .u64 .ptr .global .align 1 flash_forward_kernel_param_1,                                                                                                      
+16        .param .u64 .ptr .global .align 1 flash_forward_kernel_param_2,                                                                                                      
+17        .param .u64 .ptr .global .align 1 flash_forward_kernel_param_3,                                                                                                      
+18        .param .u64 .ptr .global .align 1 flash_forward_kernel_param_4,                                                                                                      
+19        .param .u32 flash_forward_kernel_param_5,                                                                                                                            
+20        .param .u32 flash_forward_kernel_param_6,                                                                                                                            
+21        .param .u32 flash_forward_kernel_param_7,                                                                                                                            
+22        .param .u32 flash_forward_kernel_param_8,                                                                                                                            
+23        .param .u32 flash_forward_kernel_param_9,                                                                                                                            
+24        .param .u32 flash_forward_kernel_param_10,                                                                                                                           
+25        .param .u32 flash_forward_kernel_param_11,                                                                                                                           
+26        .param .u32 flash_forward_kernel_param_12,                                                                                                                           
+27        .param .u32 flash_forward_kernel_param_13,                                                                                                                           
+28        .param .u32 flash_forward_kernel_param_14,                                                                                                                           
+29        .param .u32 flash_forward_kernel_param_15,                                                                                                                           
+30        .param .u32 flash_forward_kernel_param_16,                                                                                                                           
+31        .param .f32 flash_forward_kernel_param_17,                                                                                                                           
+32        .param .u64 .ptr .global .align 1 flash_forward_kernel_param_18,                                                                                                     
+33        .param .u64 .ptr .global .align 1 flash_forward_kernel_param_19                                                                                                      
+34        )                                                                                                                                                                    
+35        .reqntid 128                                                                                                                                                         
+36        {                                                                                                                                                                    
+37        .reg .pred 	%p<50>;                                                                                                                                                  
+38        .reg .b32 	%r<409>;                                                                                                                                                  
+39        .reg .b64 	%rd<69>;                                                                                                                                                  
+40                                                                                                                                                                             
+41        $L__func_begin0:                                                                                                                                                     
+42                                                                                                                                                                             
+43                                                                                                                                                                             
+44                                                                                                                                                                             
+45        ld.param.b32 	%r22, [flash_forward_kernel_param_7];                                                                                                                  
+46        ld.param.b32 	%r21, [flash_forward_kernel_param_6];                                                                                                                  
+47        ld.param.b64 	%rd15, [flash_forward_kernel_param_2];                                                                                                                 
+48        ld.param.b64 	%rd14, [flash_forward_kernel_param_1];                                                                                                                 
+49        ld.param.b64 	%rd23, [flash_forward_kernel_param_0];                                                                                                                 
+50        $L__tmp0:                                                                                                                                                            
+51                                                                                                                                                                             
+52        mov.u32 	%r35, %ctaid.x;                                                                                                                                             
+53                                                                                                                                                                             
+54        mov.u32 	%r1, %ctaid.y;                                                                                                                                              
+55        ld.param.b32 	%r36, [flash_forward_kernel_param_8];                                                                                                                  
+56                                                                                                                                                                             
+57        mul.lo.s32 	%r37, %r36, %r1;                                                                                                                                         
+58                                                                                                                                                                             
+59        mad.wide.s32 	%rd24, %r37, 2, %rd23;                                                                                                                                 
+60        ld.param.b32 	%r38, [flash_forward_kernel_param_5];                                                                                                                  
+61        ld.param.b32 	%r39, [flash_forward_kernel_param_10];                                                                                                                 
+62                                                                                                                                                                             
+63        mul.lo.s32 	%r40, %r39, %r1;                                                                                                                                         
+64                                                                                                                                                                             
+65        mad.wide.s32 	%rd25, %r40, 2, %rd14;                                                                                                                                 
+66        ld.param.b32 	%r41, [flash_forward_kernel_param_12];                                                                                                                 
+67                                                                                                                                                                             
+68        mul.lo.s32 	%r42, %r41, %r1;                                                                                                                                         
+69        ld.param.s32 	%rd26, [flash_forward_kernel_param_9];                                                                                                                 
+70                                                                                                                                                                             
+71        mad.wide.s32 	%rd27, %r42, 2, %rd15;                                                                                                                                 
+72        ld.param.b32 	%r43, [flash_forward_kernel_param_11];                                                                                                                 
+73                                                                                                                                                                             
+74        shl.b32 	%r44, %r35, 4;                                                                                                                                              
+75                                                                                                                                                                             
+76        mov.u32 	%r2, %tid.x;                                                                                                                                                
+77        ld.param.b32 	%r45, [flash_forward_kernel_param_13];                                                                                                                 
+78        bfe.u32 	%r46, %r2, 3, 4;                                                                                                                                            
+79        and.b32 	%r4, %r2, 3;                                                                                                                                                
+80        shl.b32 	%r5, %r4, 2;                                                                                                                                                
+81        shl.b32 	%r7, %r2, 1;                                                                                                                                                
+82        and.b32 	%r48, %r7, 14;                                                                                                                                              
+83                                                                                                                                                                             
+84        cvt.s64.s32 	%rd3, %r38;                                                                                                                                             
+85        cvt.s64.s32 	%rd4, %r44;                                                                                                                                             
+86                                                                                                                                                                             
+87        cvt.u64.u32 	%rd28, %r46;                                                                                                                                            
+88        or.b64 	%rd6, %rd28, %rd4;                                                                                                                                           
+89        mul.lo.s64 	%rd29, %rd6, %rd26;                                                                                                                                      
+90        shl.b64 	%rd30, %rd29, 1;                                                                                                                                            
+91        add.s64 	%rd31, %rd24, %rd30;                                                                                                                                        
+92        mad.wide.u32 	%rd18, %r48, 2, %rd31;                                                                                                                                 
+93        setp.gt.s32 	%p1, %r44, -1;                                                                                                                                          
+94        setp.lt.s64 	%p2, %rd6, %rd3;                                                                                                                                        
+95        setp.lt.s32 	%p3, %r48, %r22;                                                                                                                                        
+96        setp.lt.s32 	%p4, %r5, %r22;                                                                                                                                         
+97        and.pred 	%p5, %p2, %p3;                                                                                                                                             
+98        and.pred 	%p38, %p1, %p5;                                                                                                                                            
+99        mov.b32 	%r28, 0;                                                                                                                                                    
+100                                                                                                                                                                            
+101       mov.u32 %r27, %r28;                                                                                                                                                  
+102       @%p38 ld.global.b32 { %r27 }, [ %rd18 + 0 ];                                                                                                                         
+103                                                                                                                                                                            
+104       shl.b32 	%r10, %r2, 2;                                                                                                                                               
+105       and.b32 	%r49, %r10, 380;                                                                                                                                            
+106       bfe.s32 	%r50, %r2, 5, 1;                                                                                                                                            
+107       and.b32 	%r51, %r50, 144;                                                                                                                                            
+108       xor.b32 	%r52, %r51, %r49;                                                                                                                                           
+109       mov.b32 	%r53, global_smem;                                                                                                                                          
+110       add.s32 	%r54, %r53, %r52;                                                                                                                                           
+111       st.shared.b32 	[%r54+4096], %r27;                                                                                                                                    
+112                                                                                                                                                                            
+113       cvt.s64.s32 	%rd7, %r21;                                                                                                                                             
+114       cvt.s64.s32 	%rd8, %r43;                                                                                                                                             
+115                                                                                                                                                                            
+116       cvt.s64.s32 	%rd9, %r45;                                                                                                                                             
+117                                                                                                                                                                            
+118       add.s32 	%r55, %r44, 16;                                                                                                                                             
+119                                                                                                                                                                            
+120       min.s32 	%r56, %r55, %r38;                                                                                                                                           
+121                                                                                                                                                                            
+122       min.s32 	%r12, %r56, %r21;                                                                                                                                           
+123                                                                                                                                                                            
+124       bfe.u32 	%r57, %r2, 2, 5;                                                                                                                                            
+125       cvt.u64.u32 	%rd10, %r57;                                                                                                                                            
+126                                                                                                                                                                            
+127       setp.lt.s32 	%p6, %r12, 1;                                                                                                                                           
+128       setp.gt.s32 	%p7, %r12, 0;                                                                                                                                           
+129                                                                                                                                                                            
+130       mul.lo.s64 	%rd32, %rd8, %rd10;                                                                                                                                      
+131       shl.b64 	%rd33, %rd32, 1;                                                                                                                                            
+132       add.s64 	%rd34, %rd25, %rd33;                                                                                                                                        
+133       mul.wide.u32 	%rd35, %r5, 2;                                                                                                                                         
+134       add.s64 	%rd19, %rd34, %rd35;                                                                                                                                        
+135       setp.lt.s32 	%p8, %r57, %r21;                                                                                                                                        
+136       shl.b32 	%r58, %r2, 3;                                                                                                                                               
+137       and.b32 	%r59, %r58, 888;                                                                                                                                            
+138       and.b32 	%r13, %r2, 16;                                                                                                                                              
+139       bfe.s32 	%r60, %r2, 4, 1;                                                                                                                                            
+140       and.b32 	%r61, %r60, 144;                                                                                                                                            
+141       xor.b32 	%r62, %r61, %r59;                                                                                                                                           
+142       add.s32 	%r29, %r53, %r62;                                                                                                                                           
+143       selp.b32 	%r63, 8, 0, %p7;                                                                                                                                           
+144       selp.b32 	%r64, %r63, 0, %p8;                                                                                                                                        
+145       selp.b32 	%r31, %r64, 0, %p4;                                                                                                                                        
+146                                                                                                                                                                            
+147       cp.async.ca.shared.global [ %r29 + 0 ], [ %rd19 + 0 ], 0x8, %r31;                                                                                                    
+148                                                                                                                                                                            
+149       cp.async.commit_group;                                                                                                                                               
+150                                                                                                                                                                            
+151       mul.lo.s64 	%rd36, %rd9, %rd10;                                                                                                                                      
+152       shl.b64 	%rd37, %rd36, 1;                                                                                                                                            
+153       add.s64 	%rd38, %rd27, %rd37;                                                                                                                                        
+154       add.s64 	%rd20, %rd38, %rd35;                                                                                                                                        
+155       add.s32 	%r30, %r29, 2048;                                                                                                                                           
+156                                                                                                                                                                            
+157       cp.async.ca.shared.global [ %r30 + 0 ], [ %rd20 + 0 ], 0x8, %r31;                                                                                                    
+158                                                                                                                                                                            
+159       cp.async.commit_group;                                                                                                                                               
+160                                                                                                                                                                            
+161       setp.gt.s32 	%p9, %r12, 32;                                                                                                                                          
+162                                                                                                                                                                            
+163       or.b64 	%rd39, %rd10, 32;                                                                                                                                            
+164       mad.wide.s32 	%rd21, %r43, 64, %rd19;                                                                                                                                
+165       setp.lt.s64 	%p10, %rd39, %rd7;                                                                                                                                      
+166       bar.sync 	0;                                                                                                                                                         
+167       add.s32 	%r32, %r29, 1024;                                                                                                                                           
+168       selp.b32 	%r65, 8, 0, %p9;                                                                                                                                           
+169       selp.b32 	%r66, %r65, 0, %p10;                                                                                                                                       
+170       selp.b32 	%r34, %r66, 0, %p4;                                                                                                                                        
+171                                                                                                                                                                            
+172       cp.async.ca.shared.global [ %r32 + 0 ], [ %rd21 + 0 ], 0x8, %r34;                                                                                                    
+173                                                                                                                                                                            
+174       cp.async.commit_group;                                                                                                                                               
+175                                                                                                                                                                            
+176       mad.wide.s32 	%rd22, %r45, 64, %rd20;                                                                                                                                
+177       add.s32 	%r33, %r29, 3072;                                                                                                                                           
+178                                                                                                                                                                            
+179       cp.async.ca.shared.global [ %r33 + 0 ], [ %rd22 + 0 ], 0x8, %r34;                                                                                                    
+180                                                                                                                                                                            
+181       cp.async.commit_group;                                                                                                                                               
+182       mov.b32 	%r405, 0f00000000;                                                                                                                                          
+183       mov.b32 	%r403, 0fFF800000;                                                                                                                                          
+184       shl.b32 	%r390, %r4, 5;                                                                                                                                              
+185       mov.b32 	%r404, %r403;                                                                                                                                               
+186       mov.b32 	%r406, %r405;                                                                                                                                               
+187       mov.b32 	%r393, %r405;                                                                                                                                               
+188       mov.b32 	%r394, %r405;                                                                                                                                               
+189       mov.b32 	%r395, %r405;                                                                                                                                               
+190       mov.b32 	%r396, %r405;                                                                                                                                               
+191       mov.b32 	%r397, %r405;                                                                                                                                               
+192       mov.b32 	%r398, %r405;                                                                                                                                               
+193       mov.b32 	%r399, %r405;                                                                                                                                               
+194       mov.b32 	%r400, %r405;                                                                                                                                               
+195                                                                                                                                                                            
+196       @%p6 bra 	$L__BB0_3;                                                                                                                                                 
+197                                                                                                                                                                            
+198                                                                                                                                                                            
+199       ld.param.b32 	%r26, [flash_forward_kernel_param_17];                                                                                                                 
+200       cvt.s64.s32 	%rd1, %r40;                                                                                                                                             
+201       cvt.s64.s32 	%rd2, %r42;                                                                                                                                             
+202       bfe.u32 	%r47, %r2, 2, 3;                                                                                                                                            
+203       or.b32 	%r8, %r47, %r44;                                                                                                                                             
+204       or.b32 	%r9, %r8, 8;                                                                                                                                                 
+205       add.s32 	%r14, %r12, -64;                                                                                                                                            
+206       shl.b32 	%r67, %r2, 5;                                                                                                                                               
+207       and.b32 	%r68, %r67, 352;                                                                                                                                            
+208       bfe.s32 	%r69, %r2, 2, 1;                                                                                                                                            
+209       and.b32 	%r70, %r69, 144;                                                                                                                                            
+210       xor.b32 	%r71, %r70, %r13;                                                                                                                                           
+211       add.s32 	%r72, %r53, %r68;                                                                                                                                           
+212       add.s32 	%r73, %r72, %r71;                                                                                                                                           
+213       add.s32 	%r15, %r73, 4096;                                                                                                                                           
+214       and.b32 	%r74, %r7, 16;                                                                                                                                              
+215       shl.b32 	%r75, %r13, 4;                                                                                                                                              
+216       or.b32 	%r76, %r70, %r390;                                                                                                                                           
+217       xor.b32 	%r77, %r76, %r74;                                                                                                                                           
+218                                                                                                                                                                            
+219       add.s32 	%r78, %r53, %r75;                                                                                                                                           
+220       add.s32 	%r16, %r78, %r77;                                                                                                                                           
+221       and.b32 	%r79, %r67, 864;                                                                                                                                            
+222       or.b32 	%r17, %r70, %r79;                                                                                                                                            
+223       xor.b32 	%r18, %r17, 16;                                                                                                                                             
+224       or.b64 	%rd40, %rd10, 64;                                                                                                                                            
+225       mul.lo.s64 	%rd41, %rd40, %rd9;                                                                                                                                      
+226       shl.b64 	%rd42, %rd41, 1;                                                                                                                                            
+227       mul.wide.u32 	%rd43, %r4, 8;                                                                                                                                         
+228       add.s64 	%rd44, %rd42, %rd43;                                                                                                                                        
+229       shl.b64 	%rd45, %rd2, 1;                                                                                                                                             
+230       add.s64 	%rd46, %rd44, %rd45;                                                                                                                                        
+231       add.s64 	%rd67, %rd15, %rd46;                                                                                                                                        
+232       shl.b64 	%rd11, %rd9, 6;                                                                                                                                             
+233       mul.lo.s64 	%rd47, %rd40, %rd8;                                                                                                                                      
+234       shl.b64 	%rd48, %rd47, 1;                                                                                                                                            
+235       add.s64 	%rd49, %rd48, %rd43;                                                                                                                                        
+236       shl.b64 	%rd50, %rd1, 1;                                                                                                                                             
+237       add.s64 	%rd51, %rd49, %rd50;                                                                                                                                        
+238       add.s64 	%rd66, %rd14, %rd51;                                                                                                                                        
+239       shl.b64 	%rd12, %rd8, 6;                                                                                                                                             
+240       mul.wide.u32 	%rd13, %r4, 2;                                                                                                                                         
+241       mov.b32 	%r401, 0fFF800000;                                                                                                                                          
+242       mov.b32 	%r393, 0f00000000;                                                                                                                                          
+243       mov.b32 	%r392, 1;                                                                                                                                                   
+244       mov.b32 	%r391, -1;                                                                                                                                                  
+245       mov.b64 	%rd68, 64;                                                                                                                                                  
+246       mov.b32 	%r394, %r393;                                                                                                                                               
+247       mov.b32 	%r395, %r393;                                                                                                                                               
+248       mov.b32 	%r396, %r393;                                                                                                                                               
+249       mov.b32 	%r397, %r393;                                                                                                                                               
+250       mov.b32 	%r398, %r393;                                                                                                                                               
+251       mov.b32 	%r399, %r393;                                                                                                                                               
+252       mov.b32 	%r400, %r393;                                                                                                                                               
+253       mov.b32 	%r405, %r393;                                                                                                                                               
+254       mov.b32 	%r406, %r393;                                                                                                                                               
+255       mov.b32 	%r402, %r401;                                                                                                                                               
+256       $L__BB0_2:                              // =>This Inner Loop Header: Depth=1                                                                                         
+257                                                                                                                                                                            
+258       cvt.u32.u64 	%r127, %rd68;                                                                                                                                           
+259       add.s32 	%r128, %r127, -64;                                                                                                                                          
+260                                                                                                                                                                            
+261       setp.lt.s32 	%p11, %r128, %r14;                                                                                                                                      
+262       add.s32 	%r129, %r391, 1;                                                                                                                                            
+263       setp.gt.s32 	%p12, %r129, 1;                                                                                                                                         
+264       selp.b32 	%r391, 0, %r129, %p12;                                                                                                                                     
+265                                                                                                                                                                            
+266       cp.async.wait_group 	2;                                                                                                                                              
+267       bar.sync 	0;                                                                                                                                                         
+268                                                                                                                                                                            
+269       add.s64 	%rd52, %rd13, %rd68;                                                                                                                                        
+270       cvt.u32.u64 	%r130, %rd52;                                                                                                                                           
+271       add.s32 	%r131, %r130, -64;                                                                                                                                          
+272                                                                                                                                                                            
+273       setp.lt.s32 	%p13, %r131, %r21;                                                                                                                                      
+274       add.s32 	%r132, %r130, -48;                                                                                                                                          
+275       setp.lt.s32 	%p14, %r132, %r21;                                                                                                                                      
+276                                                                                                                                                                            
+277       ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r84, %r85, %r86, %r87}, [%r15];                                                                                           
+278                                                                                                                                                                            
+279       shl.b32 	%r133, %r391, 10;                                                                                                                                           
+280       add.s32 	%r134, %r16, %r133;                                                                                                                                         
+281       ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r88, %r89, %r94, %r95}, [%r134];                                                                                          
+282       ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r100, %r101, %r106, %r107}, [%r134+512];                                                                                  
+283       mov.b32 	%r102, 0;                                                                                                                                                   
+284                                                                                                                                                                            
+285       mov.b32 	%r80, %r102;                                                                                                                                                
+286       mov.b32 	%r81, %r102;                                                                                                                                                
+287       mov.b32 	%r82, %r102;                                                                                                                                                
+288       mov.b32 	%r83, %r102;                                                                                                                                                
+289                                                                                                                                                                            
+290       mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 { %r80, %r81, %r82, %r83 }, { %r84, %r85, %r86, %r87 }, { %r88, %r89 }, { %r80, %r81, %r82, %r83 };              
+291                                                                                                                                                                            
+292       mov.b32 	%r90, %r102;                                                                                                                                                
+293       mov.b32 	%r91, %r102;                                                                                                                                                
+294       mov.b32 	%r92, %r102;                                                                                                                                                
+295       mov.b32 	%r93, %r102;                                                                                                                                                
+296                                                                                                                                                                            
+297       mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 { %r90, %r91, %r92, %r93 }, { %r84, %r85, %r86, %r87 }, { %r94, %r95 }, { %r90, %r91, %r92, %r93 };              
+298                                                                                                                                                                            
+299       mov.b32 	%r96, %r102;                                                                                                                                                
+300       mov.b32 	%r97, %r102;                                                                                                                                                
+301       mov.b32 	%r98, %r102;                                                                                                                                                
+302       mov.b32 	%r99, %r102;                                                                                                                                                
+303                                                                                                                                                                            
+304       mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 { %r96, %r97, %r98, %r99 }, { %r84, %r85, %r86, %r87 }, { %r100, %r101 }, { %r96, %r97, %r98, %r99 };            
+305                                                                                                                                                                            
+306       mov.b32 	%r103, %r102;                                                                                                                                               
+307       mov.b32 	%r104, %r102;                                                                                                                                               
+308       mov.b32 	%r105, %r102;                                                                                                                                               
+309                                                                                                                                                                            
+310       mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 { %r102, %r103, %r104, %r105 }, { %r84, %r85, %r86, %r87 }, { %r106, %r107 }, { %r102, %r103, %r104, %r105 };    
+311                                                                                                                                                                            
+312                                                                                                                                                                            
+313       mul.f32 	%r135, %r26, %r80;                                                                                                                                          
+314       mul.f32 	%r136, %r26, %r81;                                                                                                                                          
+315       mul.f32 	%r137, %r26, %r82;                                                                                                                                          
+316       mul.f32 	%r138, %r26, %r83;                                                                                                                                          
+317       mul.f32 	%r139, %r26, %r90;                                                                                                                                          
+318       mul.f32 	%r140, %r26, %r91;                                                                                                                                          
+319       mul.f32 	%r141, %r26, %r92;                                                                                                                                          
+320       mul.f32 	%r142, %r26, %r93;                                                                                                                                          
+321       mul.f32 	%r143, %r26, %r96;                                                                                                                                          
+322       mul.f32 	%r144, %r26, %r97;                                                                                                                                          
+323       mul.f32 	%r145, %r26, %r98;                                                                                                                                          
+324       mul.f32 	%r146, %r26, %r99;                                                                                                                                          
+325       mul.f32 	%r147, %r26, %r102;                                                                                                                                         
+326       mul.f32 	%r148, %r26, %r103;                                                                                                                                         
+327       mul.f32 	%r149, %r26, %r104;                                                                                                                                         
+328       mul.f32 	%r150, %r26, %r105;                                                                                                                                         
+329                                                                                                                                                                            
+330       setp.lt.s32 	%p15, %r8, %r131;                                                                                                                                       
+331       setp.gt.s32 	%p16, %r8, %r131;                                                                                                                                       
+332       setp.lt.s32 	%p17, %r9, %r131;                                                                                                                                       
+333       setp.gt.s32 	%p18, %r9, %r131;                                                                                                                                       
+334       add.s32 	%r151, %r130, -56;                                                                                                                                          
+335       setp.lt.s32 	%p19, %r8, %r151;                                                                                                                                       
+336       add.s32 	%r152, %r130, -55;                                                                                                                                          
+337       setp.lt.s32 	%p20, %r8, %r152;                                                                                                                                       
+338       setp.lt.s32 	%p21, %r9, %r152;                                                                                                                                       
+339       setp.lt.s32 	%p22, %r8, %r132;                                                                                                                                       
+340       add.s32 	%r153, %r130, -47;                                                                                                                                          
+341       setp.lt.s32 	%p23, %r8, %r153;                                                                                                                                       
+342       setp.lt.s32 	%p24, %r9, %r132;                                                                                                                                       
+343       setp.lt.s32 	%p25, %r9, %r153;                                                                                                                                       
+344       add.s32 	%r154, %r130, -40;                                                                                                                                          
+345       setp.lt.s32 	%p26, %r8, %r154;                                                                                                                                       
+346       add.s32 	%r155, %r130, -39;                                                                                                                                          
+347       setp.lt.s32 	%p27, %r8, %r155;                                                                                                                                       
+348       setp.lt.s32 	%p28, %r9, %r154;                                                                                                                                       
+349       setp.lt.s32 	%p29, %r9, %r155;                                                                                                                                       
+350                                                                                                                                                                            
+351       selp.f32 	%r156, 0fC9742400, %r135, %p15;                                                                                                                            
+352       selp.f32 	%r157, %r136, 0fC9742400, %p16;                                                                                                                            
+353       selp.f32 	%r158, 0fC9742400, %r137, %p17;                                                                                                                            
+354       selp.f32 	%r159, %r138, 0fC9742400, %p18;                                                                                                                            
+355       selp.f32 	%r160, 0fC9742400, %r139, %p19;                                                                                                                            
+356       selp.f32 	%r161, 0fC9742400, %r140, %p20;                                                                                                                            
+357       selp.f32 	%r162, 0fC9742400, %r141, %p15;                                                                                                                            
+358       selp.f32 	%r163, 0fC9742400, %r142, %p21;                                                                                                                            
+359       selp.f32 	%r164, 0fC9742400, %r143, %p22;                                                                                                                            
+360       selp.f32 	%r165, 0fC9742400, %r144, %p23;                                                                                                                            
+361       selp.f32 	%r166, 0fC9742400, %r145, %p24;                                                                                                                            
+362       selp.f32 	%r167, 0fC9742400, %r146, %p25;                                                                                                                            
+363       selp.f32 	%r168, 0fC9742400, %r147, %p26;                                                                                                                            
+364       selp.f32 	%r169, 0fC9742400, %r148, %p27;                                                                                                                            
+365       selp.f32 	%r170, 0fC9742400, %r149, %p28;                                                                                                                            
+366       selp.f32 	%r171, 0fC9742400, %r150, %p29;                                                                                                                            
+367                                                                                                                                                                            
+368       selp.f32 	%r172, %r156, 0fFF800000, %p13;                                                                                                                            
+369       selp.f32 	%r173, %r157, 0fFF800000, %p13;                                                                                                                            
+370       selp.f32 	%r174, %r158, 0fFF800000, %p13;                                                                                                                            
+371       selp.f32 	%r175, %r159, 0fFF800000, %p13;                                                                                                                            
+372       selp.f32 	%r176, %r160, 0fFF800000, %p13;                                                                                                                            
+373       selp.f32 	%r177, %r161, 0fFF800000, %p13;                                                                                                                            
+374       selp.f32 	%r178, %r162, 0fFF800000, %p13;                                                                                                                            
+375       selp.f32 	%r179, %r163, 0fFF800000, %p13;                                                                                                                            
+376       selp.f32 	%r180, %r164, 0fFF800000, %p14;                                                                                                                            
+377       selp.f32 	%r181, %r165, 0fFF800000, %p14;                                                                                                                            
+378       selp.f32 	%r182, %r166, 0fFF800000, %p14;                                                                                                                            
+379       selp.f32 	%r183, %r167, 0fFF800000, %p14;                                                                                                                            
+380       selp.f32 	%r184, %r168, 0fFF800000, %p14;                                                                                                                            
+381       selp.f32 	%r185, %r169, 0fFF800000, %p14;                                                                                                                            
+382       selp.f32 	%r186, %r170, 0fFF800000, %p14;                                                                                                                            
+383       selp.f32 	%r187, %r171, 0fFF800000, %p14;                                                                                                                            
+384       $L__tmp1:                                                                                                                                                            
+385                                                                                                                                                                            
+386       max.f32 	%r188, %r172, %r173;                                                                                                                                        
+387       max.f32 	%r189, %r174, %r175;                                                                                                                                        
+388       max.f32 	%r190, %r188, %r176;                                                                                                                                        
+389       max.f32 	%r191, %r190, %r177;                                                                                                                                        
+390       max.f32 	%r192, %r189, %r178;                                                                                                                                        
+391       max.f32 	%r193, %r192, %r179;                                                                                                                                        
+392       max.f32 	%r194, %r191, %r180;                                                                                                                                        
+393       max.f32 	%r195, %r194, %r181;                                                                                                                                        
+394       max.f32 	%r196, %r193, %r182;                                                                                                                                        
+395       max.f32 	%r197, %r196, %r183;                                                                                                                                        
+396       max.f32 	%r198, %r195, %r184;                                                                                                                                        
+397       max.f32 	%r199, %r198, %r185;                                                                                                                                        
+398       max.f32 	%r200, %r197, %r186;                                                                                                                                        
+399       max.f32 	%r201, %r200, %r187;                                                                                                                                        
+400       $L__tmp2:                                                                                                                                                            
+401                                                                                                                                                                            
+402       shfl.sync.bfly.b32 	%r202, %r199, 2, 31, -1;                                                                                                                         
+403       $L__tmp3:                                                                                                                                                            
+404                                                                                                                                                                            
+405       max.f32 	%r203, %r199, %r202;                                                                                                                                        
+406       $L__tmp4:                                                                                                                                                            
+407                                                                                                                                                                            
+408       shfl.sync.bfly.b32 	%r204, %r203, 1, 31, -1;                                                                                                                         
+409       $L__tmp5:                                                                                                                                                            
+410                                                                                                                                                                            
+411       max.f32 	%r205, %r203, %r204;                                                                                                                                        
+412       $L__tmp6:                                                                                                                                                            
+413                                                                                                                                                                            
+414       shfl.sync.bfly.b32 	%r206, %r201, 2, 31, -1;                                                                                                                         
+415       $L__tmp7:                                                                                                                                                            
+416                                                                                                                                                                            
+417       max.f32 	%r207, %r201, %r206;                                                                                                                                        
+418       $L__tmp8:                                                                                                                                                            
+419                                                                                                                                                                            
+420       shfl.sync.bfly.b32 	%r208, %r207, 1, 31, -1;                                                                                                                         
+421       $L__tmp9:                                                                                                                                                            
+422                                                                                                                                                                            
+423       max.f32 	%r209, %r207, %r208;                                                                                                                                        
+424       $L__tmp10:                                                                                                                                                           
+425                                                                                                                                                                            
+426       max.f32 	%r403, %r401, %r205;                                                                                                                                        
+427       max.f32 	%r404, %r402, %r209;                                                                                                                                        
+428                                                                                                                                                                            
+429       sub.f32 	%r210, %r172, %r403;                                                                                                                                        
+430       sub.f32 	%r211, %r173, %r403;                                                                                                                                        
+431       sub.f32 	%r212, %r174, %r404;                                                                                                                                        
+432       sub.f32 	%r213, %r175, %r404;                                                                                                                                        
+433       sub.f32 	%r214, %r176, %r403;                                                                                                                                        
+434       sub.f32 	%r215, %r177, %r403;                                                                                                                                        
+435       sub.f32 	%r216, %r178, %r404;                                                                                                                                        
+436       sub.f32 	%r217, %r179, %r404;                                                                                                                                        
+437       sub.f32 	%r218, %r180, %r403;                                                                                                                                        
+438       sub.f32 	%r219, %r181, %r403;                                                                                                                                        
+439       sub.f32 	%r220, %r182, %r404;                                                                                                                                        
+440       sub.f32 	%r221, %r183, %r404;                                                                                                                                        
+441       sub.f32 	%r222, %r184, %r403;                                                                                                                                        
+442       sub.f32 	%r223, %r185, %r403;                                                                                                                                        
+443       sub.f32 	%r224, %r186, %r404;                                                                                                                                        
+444       sub.f32 	%r225, %r187, %r404;                                                                                                                                        
+445                                                                                                                                                                            
+446       mul.f32 	%r226, %r210, 0f3FB8AA3B;                                                                                                                                   
+447       ex2.approx.f32 	%r227, %r226;                                                                                                                                        
+448       mul.f32 	%r228, %r211, 0f3FB8AA3B;                                                                                                                                   
+449       ex2.approx.f32 	%r229, %r228;                                                                                                                                        
+450       mul.f32 	%r230, %r212, 0f3FB8AA3B;                                                                                                                                   
+451       ex2.approx.f32 	%r231, %r230;                                                                                                                                        
+452       mul.f32 	%r232, %r213, 0f3FB8AA3B;                                                                                                                                   
+453       ex2.approx.f32 	%r233, %r232;                                                                                                                                        
+454       mul.f32 	%r234, %r214, 0f3FB8AA3B;                                                                                                                                   
+455       ex2.approx.f32 	%r235, %r234;                                                                                                                                        
+456       mul.f32 	%r236, %r215, 0f3FB8AA3B;                                                                                                                                   
+457       ex2.approx.f32 	%r237, %r236;                                                                                                                                        
+458       mul.f32 	%r238, %r216, 0f3FB8AA3B;                                                                                                                                   
+459       ex2.approx.f32 	%r239, %r238;                                                                                                                                        
+460       mul.f32 	%r240, %r217, 0f3FB8AA3B;                                                                                                                                   
+461       ex2.approx.f32 	%r241, %r240;                                                                                                                                        
+462       mul.f32 	%r242, %r218, 0f3FB8AA3B;                                                                                                                                   
+463       ex2.approx.f32 	%r243, %r242;                                                                                                                                        
+464       mul.f32 	%r244, %r219, 0f3FB8AA3B;                                                                                                                                   
+465       ex2.approx.f32 	%r245, %r244;                                                                                                                                        
+466       mul.f32 	%r246, %r220, 0f3FB8AA3B;                                                                                                                                   
+467       ex2.approx.f32 	%r247, %r246;                                                                                                                                        
+468       mul.f32 	%r248, %r221, 0f3FB8AA3B;                                                                                                                                   
+469       ex2.approx.f32 	%r249, %r248;                                                                                                                                        
+470       mul.f32 	%r250, %r222, 0f3FB8AA3B;                                                                                                                                   
+471       ex2.approx.f32 	%r251, %r250;                                                                                                                                        
+472       mul.f32 	%r252, %r223, 0f3FB8AA3B;                                                                                                                                   
+473       ex2.approx.f32 	%r253, %r252;                                                                                                                                        
+474       mul.f32 	%r254, %r224, 0f3FB8AA3B;                                                                                                                                   
+475       ex2.approx.f32 	%r255, %r254;                                                                                                                                        
+476       mul.f32 	%r256, %r225, 0f3FB8AA3B;                                                                                                                                   
+477       ex2.approx.f32 	%r257, %r256;                                                                                                                                        
+478                                                                                                                                                                            
+479       sub.f32 	%r258, %r401, %r403;                                                                                                                                        
+480       sub.f32 	%r259, %r402, %r404;                                                                                                                                        
+481                                                                                                                                                                            
+482       mul.f32 	%r260, %r258, 0f3FB8AA3B;                                                                                                                                   
+483       ex2.approx.f32 	%r261, %r260;                                                                                                                                        
+484       mul.f32 	%r262, %r259, 0f3FB8AA3B;                                                                                                                                   
+485       ex2.approx.f32 	%r263, %r262;                                                                                                                                        
+486       $L__tmp11:                                                                                                                                                           
+487                                                                                                                                                                            
+488       add.f32 	%r264, %r227, %r229;                                                                                                                                        
+489       add.f32 	%r265, %r231, %r233;                                                                                                                                        
+490       add.f32 	%r266, %r264, %r235;                                                                                                                                        
+491       add.f32 	%r267, %r266, %r237;                                                                                                                                        
+492       add.f32 	%r268, %r265, %r239;                                                                                                                                        
+493       add.f32 	%r269, %r268, %r241;                                                                                                                                        
+494       add.f32 	%r270, %r267, %r243;                                                                                                                                        
+495       add.f32 	%r271, %r270, %r245;                                                                                                                                        
+496       add.f32 	%r272, %r269, %r247;                                                                                                                                        
+497       add.f32 	%r273, %r272, %r249;                                                                                                                                        
+498       add.f32 	%r274, %r271, %r251;                                                                                                                                        
+499       add.f32 	%r275, %r274, %r253;                                                                                                                                        
+500       add.f32 	%r276, %r273, %r255;                                                                                                                                        
+501       add.f32 	%r277, %r276, %r257;                                                                                                                                        
+502       $L__tmp12:                                                                                                                                                           
+503                                                                                                                                                                            
+504       shfl.sync.bfly.b32 	%r278, %r275, 2, 31, -1;                                                                                                                         
+505       $L__tmp13:                                                                                                                                                           
+506                                                                                                                                                                            
+507       add.f32 	%r279, %r275, %r278;                                                                                                                                        
+508       $L__tmp14:                                                                                                                                                           
+509                                                                                                                                                                            
+510       shfl.sync.bfly.b32 	%r280, %r279, 1, 31, -1;                                                                                                                         
+511       $L__tmp15:                                                                                                                                                           
+512                                                                                                                                                                            
+513       add.f32 	%r281, %r279, %r280;                                                                                                                                        
+514       $L__tmp16:                                                                                                                                                           
+515                                                                                                                                                                            
+516       shfl.sync.bfly.b32 	%r282, %r277, 2, 31, -1;                                                                                                                         
+517       $L__tmp17:                                                                                                                                                           
+518                                                                                                                                                                            
+519       add.f32 	%r283, %r277, %r282;                                                                                                                                        
+520       $L__tmp18:                                                                                                                                                           
+521                                                                                                                                                                            
+522       shfl.sync.bfly.b32 	%r284, %r283, 1, 31, -1;                                                                                                                         
+523       $L__tmp19:                                                                                                                                                           
+524                                                                                                                                                                            
+525       add.f32 	%r285, %r283, %r284;                                                                                                                                        
+526       $L__tmp20:                                                                                                                                                           
+527                                                                                                                                                                            
+528       fma.rn.f32 	%r405, %r405, %r261, %r281;                                                                                                                              
+529       fma.rn.f32 	%r406, %r406, %r263, %r285;                                                                                                                              
+530                                                                                                                                                                            
+531       add.s32 	%r286, %r53, %r133;                                                                                                                                         
+532       add.s32 	%r287, %r286, %r17;                                                                                                                                         
+533       ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%r108, %r109, %r116, %r117}, [%r287+2048];                                                                           
+534       add.s32 	%r288, %r286, %r18;                                                                                                                                         
+535       ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%r114, %r115, %r122, %r123}, [%r288+2048];                                                                           
+536                                                                                                                                                                            
+537       mul.f32 	%r393, %r393, %r261;                                                                                                                                        
+538       mul.f32 	%r394, %r394, %r261;                                                                                                                                        
+539       mul.f32 	%r395, %r395, %r263;                                                                                                                                        
+540       mul.f32 	%r396, %r396, %r263;                                                                                                                                        
+541       mul.f32 	%r397, %r397, %r261;                                                                                                                                        
+542       mul.f32 	%r398, %r398, %r261;                                                                                                                                        
+543       mul.f32 	%r399, %r399, %r263;                                                                                                                                        
+544       mul.f32 	%r400, %r400, %r263;                                                                                                                                        
+545                                                                                                                                                                            
+546       cvt.rn.bf16x2.f32 	%r110, %r229, %r227;                                                                                                                              
+547       cvt.rn.bf16x2.f32 	%r111, %r233, %r231;                                                                                                                              
+548       cvt.rn.bf16x2.f32 	%r112, %r237, %r235;                                                                                                                              
+549       cvt.rn.bf16x2.f32 	%r113, %r241, %r239;                                                                                                                              
+550       cvt.rn.bf16x2.f32 	%r118, %r245, %r243;                                                                                                                              
+551       cvt.rn.bf16x2.f32 	%r119, %r249, %r247;                                                                                                                              
+552       cvt.rn.bf16x2.f32 	%r120, %r253, %r251;                                                                                                                              
+553       cvt.rn.bf16x2.f32 	%r121, %r257, %r255;                                                                                                                              
+554                                                                                                                                                                            
+555                                                                                                                                                                            
+556       mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 { %r393, %r394, %r395, %r396 }, { %r110, %r111, %r112, %r113 }, { %r108, %r109 }, { %r393, %r394, %r395, %r396 };
+557                                                                                                                                                                            
+558                                                                                                                                                                            
+559       mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 { %r397, %r398, %r399, %r400 }, { %r110, %r111, %r112, %r113 }, { %r114, %r115 }, { %r397, %r398, %r399, %r400 };
+560                                                                                                                                                                            
+561                                                                                                                                                                            
+562       mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 { %r393, %r394, %r395, %r396 }, { %r118, %r119, %r120, %r121 }, { %r116, %r117 }, { %r393, %r394, %r395, %r396 };
+563                                                                                                                                                                            
+564                                                                                                                                                                            
+565       mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 { %r397, %r398, %r399, %r400 }, { %r118, %r119, %r120, %r121 }, { %r122, %r123 }, { %r397, %r398, %r399, %r400 };
+566                                                                                                                                                                            
+567                                                                                                                                                                            
+568       add.s32 	%r289, %r392, 1;                                                                                                                                            
+569       setp.gt.s32 	%p30, %r289, 1;                                                                                                                                         
+570       selp.b32 	%r392, 0, %r289, %p30;                                                                                                                                     
+571                                                                                                                                                                            
+572       add.s64 	%rd53, %rd10, %rd68;                                                                                                                                        
+573       setp.gt.s64 	%p31, %rd68, -1;                                                                                                                                        
+574       setp.lt.s64 	%p32, %rd53, %rd7;                                                                                                                                      
+575       bar.sync 	0;                                                                                                                                                         
+576       shl.b32 	%r290, %r392, 10;                                                                                                                                           
+577       add.s32 	%r124, %r29, %r290;                                                                                                                                         
+578       selp.b32 	%r291, 8, 0, %p32;                                                                                                                                         
+579       selp.b32 	%r292, %r291, 0, %p31;                                                                                                                                     
+580       selp.b32 	%r293, %r292, 0, %p11;                                                                                                                                     
+581       selp.b32 	%r126, %r293, 0, %p4;                                                                                                                                      
+582                                                                                                                                                                            
+583       cp.async.ca.shared.global [ %r124 + 0 ], [ %rd66 + 0 ], 0x8, %r126;                                                                                                  
+584                                                                                                                                                                            
+585       cp.async.commit_group;                                                                                                                                               
+586                                                                                                                                                                            
+587       add.s32 	%r125, %r124, 2048;                                                                                                                                         
+588                                                                                                                                                                            
+589       cp.async.ca.shared.global [ %r125 + 0 ], [ %rd67 + 0 ], 0x8, %r126;                                                                                                  
+590                                                                                                                                                                            
+591       cp.async.commit_group;                                                                                                                                               
+592                                                                                                                                                                            
+593       add.s64 	%rd68, %rd68, 32;                                                                                                                                           
+594       add.s64 	%rd67, %rd67, %rd11;                                                                                                                                        
+595       add.s64 	%rd66, %rd66, %rd12;                                                                                                                                        
+596       cvt.u32.u64 	%r294, %rd68;                                                                                                                                           
+597       add.s32 	%r295, %r294, -64;                                                                                                                                          
+598       setp.lt.s32 	%p33, %r295, %r12;                                                                                                                                      
+599       mov.b32 	%r401, %r403;                                                                                                                                               
+600       mov.b32 	%r402, %r404;                                                                                                                                               
+601       @%p33 bra 	$L__BB0_2;                                                                                                                                                
+602       $L__BB0_3:                              // %._crit_edge                                                                                                              
+603       cp.async.wait_group 	0;                                                                                                                                              
+604       bar.sync 	0;                                                                                                                                                         
+605                                                                                                                                                                            
+606       setp.lt.f32 	%p34, %r405, 0f00800000;                                                                                                                                
+607       mul.f32 	%r296, %r405, 0f4B000000;                                                                                                                                   
+608       selp.f32 	%r19, %r296, %r405, %p34;                                                                                                                                  
+609       selp.f32 	%r297, 0fC1B80000, 0f00000000, %p34;                                                                                                                       
+610       add.s32 	%r298, %r19, -1059760811;                                                                                                                                   
+611       and.b32 	%r299, %r298, -8388608;                                                                                                                                     
+612       sub.s32 	%r300, %r19, %r299;                                                                                                                                         
+613       cvt.rn.f32.s32 	%r301, %r299;                                                                                                                                        
+614       mov.b32 	%r302, 0f34000000;                                                                                                                                          
+615       fma.rn.ftz.f32 	%r303, %r301, %r302, %r297;                                                                                                                          
+616       add.f32 	%r304, %r300, 0fBF800000;                                                                                                                                   
+617       mov.b32 	%r305, 0f3E1039F6;                                                                                                                                          
+618       mov.b32 	%r306, 0fBE055027;                                                                                                                                          
+619       fma.rn.ftz.f32 	%r307, %r306, %r304, %r305;                                                                                                                          
+620       mov.b32 	%r308, 0fBDF8CDCC;                                                                                                                                          
+621       fma.rn.ftz.f32 	%r309, %r307, %r304, %r308;                                                                                                                          
+622       mov.b32 	%r310, 0f3E0F2955;                                                                                                                                          
+623       fma.rn.ftz.f32 	%r311, %r309, %r304, %r310;                                                                                                                          
+624       mov.b32 	%r312, 0fBE2AD8B9;                                                                                                                                          
+625       fma.rn.ftz.f32 	%r313, %r311, %r304, %r312;                                                                                                                          
+626       mov.b32 	%r314, 0f3E4CED0B;                                                                                                                                          
+627       fma.rn.ftz.f32 	%r315, %r313, %r304, %r314;                                                                                                                          
+628       mov.b32 	%r316, 0fBE7FFF22;                                                                                                                                          
+629       fma.rn.ftz.f32 	%r317, %r315, %r304, %r316;                                                                                                                          
+630       mov.b32 	%r318, 0f3EAAAA78;                                                                                                                                          
+631       fma.rn.ftz.f32 	%r319, %r317, %r304, %r318;                                                                                                                          
+632       mov.b32 	%r320, 0fBF000000;                                                                                                                                          
+633       fma.rn.ftz.f32 	%r321, %r319, %r304, %r320;                                                                                                                          
+634       mul.f32 	%r322, %r304, %r321;                                                                                                                                        
+635       fma.rn.ftz.f32 	%r323, %r322, %r304, %r304;                                                                                                                          
+636       mov.b32 	%r324, 0f3F317218;                                                                                                                                          
+637       fma.rn.ftz.f32 	%r407, %r303, %r324, %r323;                                                                                                                          
+638       setp.lt.u32 	%p35, %r19, 2139095040;                                                                                                                                 
+639       mov.b32 	%r325, 0f7F800000;                                                                                                                                          
+640       @%p35 bra 	$L__BB0_5;                                                                                                                                                
+641                                                                                                                                                                            
+642                                                                                                                                                                            
+643       fma.rn.ftz.f32 	%r407, %r19, %r325, %r325;                                                                                                                           
+644       $L__BB0_5:                              // %__nv_logf.exit                                                                                                           
+645       ld.param.b32 	%r25, [flash_forward_kernel_param_16];                                                                                                                 
+646       ld.param.b32 	%r24, [flash_forward_kernel_param_15];                                                                                                                 
+647       ld.param.b32 	%r23, [flash_forward_kernel_param_14];                                                                                                                 
+648       ld.param.b64 	%rd17, [flash_forward_kernel_param_4];                                                                                                                 
+649       ld.param.b64 	%rd16, [flash_forward_kernel_param_3];                                                                                                                 
+650       shr.u32 	%r3, %r2, 3;                                                                                                                                                
+651       and.b32 	%r6, %r2, 28;                                                                                                                                               
+652       cvt.u64.u32 	%rd5, %r48;                                                                                                                                             
+653       and.b32 	%r11, %r2, 32;                                                                                                                                              
+654                                                                                                                                                                            
+655       setp.lt.f32 	%p36, %r406, 0f00800000;                                                                                                                                
+656       mul.f32 	%r326, %r406, 0f4B000000;                                                                                                                                   
+657       selp.f32 	%r20, %r326, %r406, %p36;                                                                                                                                  
+658       selp.f32 	%r327, 0fC1B80000, 0f00000000, %p36;                                                                                                                       
+659       add.s32 	%r328, %r20, -1059760811;                                                                                                                                   
+660       and.b32 	%r329, %r328, -8388608;                                                                                                                                     
+661       sub.s32 	%r330, %r20, %r329;                                                                                                                                         
+662       cvt.rn.f32.s32 	%r331, %r329;                                                                                                                                        
+663       fma.rn.ftz.f32 	%r332, %r331, %r302, %r327;                                                                                                                          
+664       add.f32 	%r333, %r330, 0fBF800000;                                                                                                                                   
+665       fma.rn.ftz.f32 	%r334, %r306, %r333, %r305;                                                                                                                          
+666       fma.rn.ftz.f32 	%r335, %r334, %r333, %r308;                                                                                                                          
+667       fma.rn.ftz.f32 	%r336, %r335, %r333, %r310;                                                                                                                          
+668       fma.rn.ftz.f32 	%r337, %r336, %r333, %r312;                                                                                                                          
+669       fma.rn.ftz.f32 	%r338, %r337, %r333, %r314;                                                                                                                          
+670       fma.rn.ftz.f32 	%r339, %r338, %r333, %r316;                                                                                                                          
+671       fma.rn.ftz.f32 	%r340, %r339, %r333, %r318;                                                                                                                          
+672       fma.rn.ftz.f32 	%r341, %r340, %r333, %r320;                                                                                                                          
+673       mul.f32 	%r342, %r333, %r341;                                                                                                                                        
+674       fma.rn.ftz.f32 	%r343, %r342, %r333, %r333;                                                                                                                          
+675       fma.rn.ftz.f32 	%r408, %r332, %r324, %r343;                                                                                                                          
+676       setp.lt.u32 	%p37, %r20, 2139095040;                                                                                                                                 
+677       @%p37 bra 	$L__BB0_7;                                                                                                                                                
+678                                                                                                                                                                            
+679                                                                                                                                                                            
+680       fma.rn.ftz.f32 	%r408, %r20, %r325, %r325;                                                                                                                           
+681       $L__BB0_7:                              // %__nv_logf.exit47                                                                                                         
+682       cvt.u32.u64 	%r346, %rd4;                                                                                                                                            
+683                                                                                                                                                                            
+684       setp.eq.b32 	%p40, %r13, 0;                                                                                                                                          
+685                                                                                                                                                                            
+686       setp.eq.b32 	%p41, %r11, 0;                                                                                                                                          
+687       setp.gt.s32 	%p42, %r346, -1;                                                                                                                                        
+688                                                                                                                                                                            
+689       setp.eq.f32 	%p43, %r19, 0f00000000;                                                                                                                                 
+690       selp.f32 	%r347, 0fFF800000, %r407, %p43;                                                                                                                            
+691                                                                                                                                                                            
+692       div.full.f32 	%r348, %r400, %r406;                                                                                                                                   
+693       div.full.f32 	%r349, %r399, %r406;                                                                                                                                   
+694       div.full.f32 	%r350, %r398, %r405;                                                                                                                                   
+695       div.full.f32 	%r351, %r397, %r405;                                                                                                                                   
+696       div.full.f32 	%r352, %r396, %r406;                                                                                                                                   
+697       div.full.f32 	%r353, %r395, %r406;                                                                                                                                   
+698       div.full.f32 	%r354, %r394, %r405;                                                                                                                                   
+699       div.full.f32 	%r355, %r393, %r405;                                                                                                                                   
+700                                                                                                                                                                            
+701       and.b32 	%r356, %r2, 15;                                                                                                                                             
+702                                                                                                                                                                            
+703       cvt.u64.u32 	%rd56, %r356;                                                                                                                                           
+704       or.b64 	%rd57, %rd4, %rd56;                                                                                                                                          
+705                                                                                                                                                                            
+706       setp.eq.f32 	%p44, %r20, 0f00000000;                                                                                                                                 
+707       selp.f32 	%r357, 0fFF800000, %r408, %p44;                                                                                                                            
+708                                                                                                                                                                            
+709       add.f32 	%r358, %r403, %r347;                                                                                                                                        
+710       add.f32 	%r359, %r404, %r357;                                                                                                                                        
+711                                                                                                                                                                            
+712       mul.lo.s32 	%r360, %r23, %r1;                                                                                                                                        
+713                                                                                                                                                                            
+714       mad.wide.s32 	%rd58, %r360, 2, %rd16;                                                                                                                                
+715                                                                                                                                                                            
+716       mul.lo.s32 	%r361, %r25, %r1;                                                                                                                                        
+717                                                                                                                                                                            
+718       mad.wide.s32 	%rd59, %r361, 4, %rd17;                                                                                                                                
+719                                                                                                                                                                            
+720       cvt.s64.s32 	%rd60, %r24;                                                                                                                                            
+721                                                                                                                                                                            
+722       cvt.rn.bf16x2.f32 	%r362, %r354, %r355;                                                                                                                              
+723       cvt.rn.bf16x2.f32 	%r363, %r352, %r353;                                                                                                                              
+724       cvt.rn.bf16x2.f32 	%r364, %r350, %r351;                                                                                                                              
+725       cvt.rn.bf16x2.f32 	%r365, %r348, %r349;                                                                                                                              
+726                                                                                                                                                                            
+727       mul.lo.s64 	%rd61, %rd6, %rd60;                                                                                                                                      
+728       shl.b64 	%rd62, %rd61, 1;                                                                                                                                            
+729       add.s64 	%rd63, %rd58, %rd62;                                                                                                                                        
+730       shl.b64 	%rd64, %rd5, 1;                                                                                                                                             
+731       add.s64 	%rd54, %rd63, %rd64;                                                                                                                                        
+732       and.b32 	%r366, %r7, 24;                                                                                                                                             
+733       selp.b32 	%r367, 0, 260, %p40;                                                                                                                                       
+734       or.b32 	%r368, %r366, %r367;                                                                                                                                         
+735       or.b32 	%r369, %r368, %r390;                                                                                                                                         
+736       add.s32 	%r370, %r53, %r369;                                                                                                                                         
+737       st.shared.b32 	[%r370], %r362;                                                                                                                                       
+738       st.shared.b32 	[%r370+128], %r363;                                                                                                                                   
+739       xor.b32 	%r371, %r369, 4;                                                                                                                                            
+740       add.s32 	%r372, %r53, %r371;                                                                                                                                         
+741       st.shared.b32 	[%r372], %r364;                                                                                                                                       
+742       st.shared.b32 	[%r372+128], %r365;                                                                                                                                   
+743       bar.sync 	0;                                                                                                                                                         
+744       selp.b32 	%r373, 0, 260, %p41;                                                                                                                                       
+745       and.b32 	%r374, %r7, 128;                                                                                                                                            
+746       xor.b32 	%r375, %r373, %r6;                                                                                                                                          
+747       add.s32 	%r376, %r53, %r374;                                                                                                                                         
+748       add.s32 	%r377, %r376, %r375;                                                                                                                                        
+749       add.s32 	%r378, %r377, %r390;                                                                                                                                        
+750       ld.shared.b32 	%r344, [%r378];                                                                                                                                       
+751                                                                                                                                                                            
+752       @%p38 st.global.b32 [ %rd54 + 0 ], { %r344 };                                                                                                                        
+753                                                                                                                                                                            
+754                                                                                                                                                                            
+755       shl.b64 	%rd65, %rd57, 2;                                                                                                                                            
+756       add.s64 	%rd55, %rd59, %rd65;                                                                                                                                        
+757       setp.lt.s64 	%p45, %rd57, %rd3;                                                                                                                                      
+758       and.b32 	%r379, %r2, 1;                                                                                                                                              
+759       setp.ne.b32 	%p46, %r379, 0;                                                                                                                                         
+760       selp.f32 	%r380, %r359, %r358, %p46;                                                                                                                                 
+761       selp.f32 	%r381, %r358, %r359, %p46;                                                                                                                                 
+762       and.b32 	%r382, %r10, 28;                                                                                                                                            
+763       and.b32 	%r383, %r3, 3;                                                                                                                                              
+764       or.b32 	%r384, %r382, %r383;                                                                                                                                         
+765       shfl.sync.idx.b32 	%r385, %r380, %r384, 31, -1;                                                                                                                      
+766       xor.b32 	%r386, %r384, 1;                                                                                                                                            
+767       shfl.sync.idx.b32 	%r387, %r381, %r386, 31, -1;                                                                                                                      
+768       and.b32 	%r388, %r2, 8;                                                                                                                                              
+769       setp.eq.b32 	%p47, %r388, 0;                                                                                                                                         
+770       selp.b32 	%r345, %r385, %r387, %p47;                                                                                                                                 
+771       and.b32 	%r389, %r2, 112;                                                                                                                                            
+772       setp.eq.b32 	%p48, %r389, 0;                                                                                                                                         
+773       and.pred 	%p49, %p48, %p45;                                                                                                                                          
+774       and.pred 	%p39, %p42, %p49;                                                                                                                                          
+775                                                                                                                                                                            
+776       @%p39 st.global.b32 [ %rd55 + 0 ], { %r345 };                                                                                                                        
+777                                                                                                                                                                            
+778                                                                                                                                                                            
+779       ret;                                                                                                                                                                 
+780       $L__tmp21:                                                                                                                                                           
+781       $L__func_end0:                                                                                                                                                       
+782                                                                                                                                                                            
+783       }                                                                                                                                                                    
+784                                                                                                                                                                            
+785                                                                                                                                                                            
+786       .section	.debug_abbrev                                                                                                                                               
+787       {                                                                                                                                                                    
+788                                                                                                                                                                            
+789                                                                                                                                                                            
+790                                                                                                                                                                            
+791                                                                                                                                                                            
+792                                                                                                                                                                            
+793                                                                                                                                                                            
+794                                                                                                                                                                            
+795                                                                                                                                                                            
+796                                                                                                                                                                            
+797                                                                                                                                                                            
+798                                                                                                                                                                            
+799                                                                                                                                                                            
+800                                                                                                                                                                            
+801                                                                                                                                                                            
+802                                                                                                                                                                            
+803                                                                                                                                                                            
+804                                                                                                                                                                            
+805                                                                                                                                                                            
+806                                                                                                                                                                            
+807                                                                                                                                                                            
+808                                                                                                                                                                            
+809                                                                                                                                                                            
+810                                                                                                                                                                            
+811                                                                                                                                                                            
+812                                                                                                                                                                            
+813                                                                                                                                                                            
+814                                                                                                                                                                            
+815                                                                                                                                                                            
+816                                                                                                                                                                            
+817                                                                                                                                                                            
+818                                                                                                                                                                            
+819                                                                                                                                                                            
+820                                                                                                                                                                            
+821                                                                                                                                                                            
+822                                                                                                                                                                            
+823                                                                                                                                                                            
+824                                                                                                                                                                            
+825                                                                                                                                                                            
+826                                                                                                                                                                            
+827                                                                                                                                                                            
+828                                                                                                                                                                            
+829                                                                                                                                                                            
+830                                                                                                                                                                            
+831                                                                                                                                                                            
+832                                                                                                                                                                            
+833                                                                                                                                                                            
+834                                                                                                                                                                            
+835                                                                                                                                                                            
+836                                                                                                                                                                            
+837                                                                                                                                                                            
+838                                                                                                                                                                            
+839                                                                                                                                                                            
+840                                                                                                                                                                            
+841                                                                                                                                                                            
+842                                                                                                                                                                            
+843                                                                                                                                                                            
+844                                                                                                                                                                            
+845                                                                                                                                                                            
+846                                                                                                                                                                            
+847                                                                                                                                                                            
+848                                                                                                                                                                            
+849                                                                                                                                                                            
+850                                                                                                                                                                            
+851                                                                                                                                                                            
+852                                                                                                                                                                            
+853                                                                                                                                                                            
+854                                                                                                                                                                            
+855                                                                                                                                                                            
+856                                                                                                                                                                            
+857                                                                                                                                                                            
+858                                                                                                                                                                            
+859                                                                                                                                                                            
+860                                                                                                                                                                            
+861                                                                                                                                                                            
+862                                                                                                                                                                            
+863                                                                                                                                                                            
+864                                                                                                                                                                            
+865                                                                                                                                                                            
+866                                                                                                                                                                            
+867                                                                                                                                                                            
+868                                                                                                                                                                            
+869                                                                                                                                                                            
+870                                                                                                                                                                            
+871                                                                                                                                                                            
+872                                                                                                                                                                            
+873                                                                                                                                                                            
+874                                                                                                                                                                            
+875       }                                                                                                                                                                    
+876       .section	.debug_info                                                                                                                                                 
+877       {                                                                                                                                                                    
+878                                                                                                                                                                            
+879                                                                                                                                                                            
+880                                                                                                                                                                            
+881                                                                                                                                                                            
+882                                                                                                                                                                            
+883                                                                                                                                                                            
+884                                                                                                                                                                            
+885                                                                                                                                                                            
+886                                                                                                                                                                            
+887                                                                                                                                                                            
+888                                                                                                                                                                            
+889                                                                                                                                                                            
+890                                                                                                                                                                            
+891                                                                                                                                                                            
+892                                                                                                                                                                            
+893                                                                                                                                                                            
+894                                                                                                                                                                            
+895                                                                                                                                                                            
+896                                                                                                                                                                            
+897                                                                                                                                                                            
+898                                                                                                                                                                            
+899                                                                                                                                                                            
+900                                                                                                                                                                            
+901                                                                                                                                                                            
+902                                                                                                                                                                            
+903                                                                                                                                                                            
+904                                                                                                                                                                            
+905                                                                                                                                                                            
+906                                                                                                                                                                            
+907                                                                                                                                                                            
+908                                                                                                                                                                            
+909                                                                                                                                                                            
+910                                                                                                                                                                            
+911                                                                                                                                                                            
+912                                                                                                                                                                            
+913                                                                                                                                                                            
+914                                                                                                                                                                            
+915                                                                                                                                                                            
+916                                                                                                                                                                            
+917                                                                                                                                                                            
+918                                                                                                                                                                            
+919                                                                                                                                                                            
+920                                                                                                                                                                            
+921                                                                                                                                                                            
+922                                                                                                                                                                            
+923                                                                                                                                                                            
+924                                                                                                                                                                            
+925                                                                                                                                                                            
+926                                                                                                                                                                            
+927                                                                                                                                                                            
+928                                                                                                                                                                            
+929                                                                                                                                                                            
+930                                                                                                                                                                            
+931                                                                                                                                                                            
+932                                                                                                                                                                            
+933                                                                                                                                                                            
+934                                                                                                                                                                            
+935                                                                                                                                                                            
+936                                                                                                                                                                            
+937                                                                                                                                                                            
+938                                                                                                                                                                            
+939                                                                                                                                                                            
+940                                                                                                                                                                            
+941                                                                                                                                                                            
+942                                                                                                                                                                            
+943                                                                                                                                                                            
+944                                                                                                                                                                            
+945                                                                                                                                                                            
+946                                                                                                                                                                            
+947                                                                                                                                                                            
+948                                                                                                                                                                            
+949                                                                                                                                                                            
+950                                                                                                                                                                            
+951                                                                                                                                                                            
+952                                                                                                                                                                            
+953                                                                                                                                                                            
+954                                                                                                                                                                            
+955                                                                                                                                                                            
+956                                                                                                                                                                            
+957                                                                                                                                                                            
+958                                                                                                                                                                            
+959                                                                                                                                                                            
+960                                                                                                                                                                            
+961                                                                                                                                                                            
+962                                                                                                                                                                            
+963                                                                                                                                                                            
+964                                                                                                                                                                            
+965                                                                                                                                                                            
+966                                                                                                                                                                            
+967                                                                                                                                                                            
+968                                                                                                                                                                            
+969                                                                                                                                                                            
+970                                                                                                                                                                            
+971                                                                                                                                                                            
+972                                                                                                                                                                            
+973                                                                                                                                                                            
+974                                                                                                                                                                            
+975                                                                                                                                                                            
+976                                                                                                                                                                            
+977                                                                                                                                                                            
+978                                                                                                                                                                            
+979                                                                                                                                                                            
+980                                                                                                                                                                            
+981                                                                                                                                                                            
+982                                                                                                                                                                            
+983                                                                                                                                                                            
+984                                                                                                                                                                            
+985                                                                                                                                                                            
+986                                                                                                                                                                            
+987                                                                                                                                                                            
+988                                                                                                                                                                            
+989                                                                                                                                                                            
+990                                                                                                                                                                            
+991                                                                                                                                                                            
+992                                                                                                                                                                            
+993                                                                                                                                                                            
+994                                                                                                                                                                            
+995                                                                                                                                                                            
+996                                                                                                                                                                            
+997                                                                                                                                                                            
+998                                                                                                                                                                            
+999                                                                                                                                                                            
+1000                                                                                                                                                                           
+1001                                                                                                                                                                           
+1002                                                                                                                                                                           
+1003                                                                                                                                                                           
+1004                                                                                                                                                                           
+1005                                                                                                                                                                           
+1006                                                                                                                                                                           
+1007                                                                                                                                                                           
+1008                                                                                                                                                                           
+1009                                                                                                                                                                           
+1010                                                                                                                                                                           
+1011                                                                                                                                                                           
+1012                                                                                                                                                                           
+1013                                                                                                                                                                           
+1014                                                                                                                                                                           
+1015                                                                                                                                                                           
+1016                                                                                                                                                                           
+1017                                                                                                                                                                           
+1018                                                                                                                                                                           
+1019                                                                                                                                                                           
+1020                                                                                                                                                                           
+1021                                                                                                                                                                           
+1022                                                                                                                                                                           
+1023                                                                                                                                                                           
+1024                                                                                                                                                                           
+1025                                                                                                                                                                           
+1026                                                                                                                                                                           
+1027                                                                                                                                                                           
+1028                                                                                                                                                                           
+1029                                                                                                                                                                           
+1030                                                                                                                                                                           
+1031                                                                                                                                                                           
+1032                                                                                                                                                                           
+1033                                                                                                                                                                           
+1034                                                                                                                                                                           
+1035                                                                                                                                                                           
+1036                                                                                                                                                                           
+1037                                                                                                                                                                           
+1038                                                                                                                                                                           
+1039                                                                                                                                                                           
+1040                                                                                                                                                                           
+1041      }                                                                                                                                                                    
+1042      .section	.debug_macinfo	{	}                                                                                                                                          
