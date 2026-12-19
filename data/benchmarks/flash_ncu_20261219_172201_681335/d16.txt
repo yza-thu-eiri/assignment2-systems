@@ -1,0 +1,5 @@
+==PROF== Connected to process 1767731 (/home/ziang/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12)
+==PROF== Profiling "flash_forward_kernel": 0%....50%....100% - 17 passes
+GPU=NVIDIA RTX A4000 torch=2.11.0+cu130 N=8192 d=16 dtype=bf16 output=(1, 8192, 16)
+==PROF== Disconnected from process 1767731
+==PROF== Report: /home/ziang/src/work/CS336/assignment2-systems/data/benchmarks/flash_ncu_20261219_172201_681335/d16.ncu-rep

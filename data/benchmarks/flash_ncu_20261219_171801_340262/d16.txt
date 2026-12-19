@@ -1,0 +1,4 @@
+==PROF== Connected to process 1767220 (/home/ziang/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+GPU=NVIDIA RTX A4000 torch=2.11.0+cu130 N=8192 d=16 dtype=bf16 output=(1, 8192, 16)
+==PROF== Disconnected from process 1767220

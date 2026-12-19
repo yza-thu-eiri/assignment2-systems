@@ -1,0 +1,27 @@
+{
+  "seq_len": 8192,
+  "head_dims": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "batch_size": 1,
+  "dtype": "bf16",
+  "causal": true,
+  "device": "cuda:0",
+  "warmup_launches": 3,
+  "kernel": "flash_forward_kernel",
+  "sections": [
+    "SpeedOfLight",
+    "ComputeWorkloadAnalysis",
+    "MemoryWorkloadAnalysis",
+    "LaunchStats",
+    "Occupancy",
+    "SchedulerStats",
+    "WarpStateStats",
+    "InstructionStats"
+  ],
+  "ncu_version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.1.1.0 (build 35528883) (public-release)\n",
+  "git_commit": "440b23306c4cf9e7ef421b216189bf791d00aeec"
+}
