@@ -4,11 +4,15 @@ import math
 
 import torch
 
+from cs336_systems.flash_attention_backward import backward_from_ctx
+
 
 class FlashAttentionPyTorch(torch.autograd.Function):
     @staticmethod
     def forward(ctx, Q, K, V, is_causal=False):
-        # Part (a) is non-causal; causal masking is introduced in part (c).
+        # Part (a) is non-causal; part (c) adds causal support to the Triton class.
+        if is_causal:
+            raise NotImplementedError("The PyTorch forward reference is non-causal.")
         B, Nq, d = Q.shape
         Nk = K.shape[1]
         Bq, Bk = 16, 16
@@ -45,8 +49,9 @@ class FlashAttentionPyTorch(torch.autograd.Function):
             L[:, i:i+Bq] = (m + torch.log(l)).squeeze(-1)
 
         ctx.save_for_backward(L, Q, K, V, O)
+        ctx.is_causal = is_causal
         return O
 
     @staticmethod
     def backward(ctx, grad_out):
-        raise NotImplementedError("Backward is implemented in flash_backward.")
+        return backward_from_ctx(ctx, grad_out)

@@ -12,6 +12,8 @@ import torch
 import triton
 import triton.language as tl
 
+from cs336_systems.flash_attention_backward import backward_from_ctx
+
 
 @triton.jit
 def flash_forward_kernel(
@@ -207,4 +209,4 @@ class FlashAttentionTriton(torch.autograd.Function):
 
     @staticmethod
     def backward(ctx, grad_out):
-        raise NotImplementedError("Backward is a later exercise.")
+        return backward_from_ctx(ctx, grad_out)
