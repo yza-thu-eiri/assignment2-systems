@@ -1,0 +1,7 @@
+impl,mode,batch_size,seq_len,head_dim,dtype,causal,latency_ms,status,error,gpu,torch_version,warmup_ms,rep_ms
+pytorch,forward,1,128,64,fp32,True,0.03823200023422638,ok,,NVIDIA RTX A4000,2.11.0+cu130,25,100
+pytorch,backward,1,128,64,fp32,True,0.0803439998999238,ok,,NVIDIA RTX A4000,2.11.0+cu130,25,100
+pytorch,forward_backward,1,128,64,fp32,True,0.24206933423749402,ok,,NVIDIA RTX A4000,2.11.0+cu130,25,100
+flash_compiled,forward,1,128,64,fp32,True,0.05339428463152477,ok,,NVIDIA RTX A4000,2.11.0+cu130,25,100
+flash_compiled,backward,1,128,64,fp32,True,0.048466824104680735,ok,,NVIDIA RTX A4000,2.11.0+cu130,25,100
+flash_compiled,forward_backward,1,128,64,fp32,True,0.14255666662938893,ok,,NVIDIA RTX A4000,2.11.0+cu130,25,100

@@ -54,8 +54,14 @@ def bench_forward(attention, q, k, v, dout, *, warmup_ms, rep_ms):
     Inputs already exist and require gradients. Use do_bench; do not include
     backward or random input generation. Exclude first-call compilation.
     """
-    raise NotImplementedError("Implement bench_forward")
 
+    def run():
+        return attention(q, k, v)
+
+    run()
+    torch.cuda.synchronize()    
+
+    return do_bench(run, warmup=warmup_ms, rep=rep_ms)
 
 def bench_backward(attention, q, k, v, dout, *, warmup_ms, rep_ms):
     """TODO (learner): measure backward only, in milliseconds.
@@ -64,7 +70,24 @@ def bench_backward(attention, q, k, v, dout, *, warmup_ms, rep_ms):
     repeated backward calls without freeing the required graph or accumulating
     gradients across repetitions. Exclude first-call compilation.
     """
-    raise NotImplementedError("Implement bench_backward")
+    out = attention(q, k, v)
+
+    def run():
+        out.backward(dout, retain_graph=True)
+
+    run()
+    torch.cuda.synchronize()
+
+    q.grad = None
+    k.grad = None
+    v.grad = None
+
+    return do_bench(
+        run,
+        warmup=warmup_ms,
+        rep=rep_ms,
+        grad_to_none=[q, k, v],
+    )
 
 
 def bench_forward_backward(attention, q, k, v, dout, *, warmup_ms, rep_ms):
@@ -73,7 +96,23 @@ def bench_forward_backward(attention, q, k, v, dout, *, warmup_ms, rep_ms):
     Inputs already exist. Exclude compilation and avoid persistent gradient
     accumulation. Return milliseconds measured by do_bench, not fw + bw.
     """
-    raise NotImplementedError("Implement bench_forward_backward")
+    def run():
+        out = attention(q, k, v)
+        out.backward(dout)
+
+    run()
+    torch.cuda.synchronize()
+
+    q.grad = None
+    k.grad = None
+    v.grad = None
+
+    return do_bench(
+        run,
+        warmup=warmup_ms,
+        rep=rep_ms,
+        grad_to_none=[q, k, v],
+    )
 
 
 BENCHMARKS = {
