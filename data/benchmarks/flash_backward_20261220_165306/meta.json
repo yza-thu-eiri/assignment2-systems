@@ -1,0 +1,39 @@
+{
+  "git_head": "0fecf6835fae6c3a340c19f08d1f3f819a9ea0e9",
+  "gpu": "NVIDIA RTX A4000",
+  "gpu_total_bytes": 17170956288,
+  "gpu_free_before_bytes": 15983443968,
+  "torch": "2.11.0+cu130",
+  "triton": "3.6.0",
+  "cuda": "13.0",
+  "python": "3.12.13",
+  "lengths": [
+    256,
+    1024,
+    4096,
+    8192,
+    16384
+  ],
+  "dims": [
+    64,
+    128
+  ],
+  "dtypes": [
+    "fp32",
+    "bf16"
+  ],
+  "batch": 1,
+  "causal": true,
+  "seed": 336,
+  "bq": 16,
+  "bk": 32,
+  "num_warps": 4,
+  "warmups_after_first_call": 3,
+  "repeats": 7,
+  "fp32_matmul_precision": "highest",
+  "scope": "backward only, including D and returned gradients in both cases; shared forward excluded",
+  "precision": "compiled FP32 intermediates then cast outputs; Triton FP32 accumulators with input-dtype dot operands",
+  "memory": "peak allocated minus baseline allocated; outputs included; reserved bytes also recorded",
+  "timing": "one CUDA event pair per call, synchronize before and after, first call excluded",
+  "backend_order": "alternates by case"
+}
