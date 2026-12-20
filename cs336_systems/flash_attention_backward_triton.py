@@ -1,6 +1,6 @@
 """CS336 A2 P29 / Algorithm 2: optional tiled Triton backward.
 
-Learner TODOs: D, dK/dV, dQ. Keep the compiled backward baseline unchanged.
+Implement D, dK/dV and dQ in separate kernels. The compiled backward baseline remains unchanged.
 All tensors passed to the kernels are contiguous; matrix tiles are loaded
 with explicit padding masks. No Nq x Nk allocation is allowed.
 """
@@ -42,9 +42,8 @@ def flash_backward_d_kernel(O, DO, D, Nq, d,
     o = _load_tile(O, batch, rows, cols, Nq, d)
     do = _load_tile(DO, batch, rows, cols, Nq, d)
 
-    # TODO 1: compute D = rowsum(O * dO), with FP32 arithmetic.
-    tl.static_assert(False, "TODO: implement D reduction")
-    row_d = tl.full((BLOCK_N,), 0.0, tl.float32)
+    # D = rowsum(O * dO), using FP32 multiplication and reduction.
+    row_d = tl.sum(o.to(tl.float32) * do.to(tl.float32), axis=1)
 
     tl.store(D + batch * Nq + rows, row_d, mask=rows < Nq)
 
@@ -63,9 +62,10 @@ def flash_backward_dkv_kernel(Q, K, V, DO, L, D, DK, DV, Nq, Nk, d, scale,
     dk_acc = tl.full((Bk, Bd), 0.0, tl.float32)
     dv_acc = tl.full((Bk, Bd), 0.0, tl.float32)
 
-    # TODO 2a: for causal attention, skip wholly invalid early Q tiles.
-    # q_begin must remain a multiple of Bq.
+    # Align down to the first Q tile that can attend to this K tile.
     q_begin = 0
+    if is_causal:
+        q_begin = (k_start // Bq) * Bq
 
     for q_start in range(q_begin, Nq, Bq):
         q_rows = q_start + tl.arange(0, Bq)
@@ -74,13 +74,25 @@ def flash_backward_dkv_kernel(Q, K, V, DO, L, D, DK, DV, Nq, Nk, d, scale,
         l = _load_vector(L, batch, q_rows, Nq)
         row_d = _load_vector(D, batch, q_rows, Nq)
 
-        # TODO 2b: S (Bq,Bk), P, dV accumulation, dP, dS, dK accumulation.
-        # Always mask padded query AND key rows. For causal attention,
-        # apply elementwise q_rows >= k_rows only on boundary tiles.
-        # S, P and dS must be local to this iteration, not stored globally.
-        # tl.dot operands must have compatible dtypes; use FP32 accumulation.
-        # For FP32 dots, match forward's input_precision="ieee".
-        tl.static_assert(False, "TODO: implement dK/dV tile arithmetic")
+        # Recompute the score and probability tile without storing it in HBM.
+        s = tl.dot(q, tl.trans(k), input_precision="ieee") * scale
+        valid = (q_rows[:, None] < Nq) & (k_rows[None, :] < Nk)
+        if is_causal:
+            # The top-right corner is the hardest causal condition to satisfy.
+            if q_start < k_start + Bk - 1:
+                valid = valid & (q_rows[:, None] >= k_rows[None, :])
+        s = tl.where(valid, s, float("-inf"))
+        p = tl.exp(s - l[:, None])
+
+        # dV = P^T dO; then dP = dO V^T, dS = P * (dP - D).
+        dv_acc += tl.dot(tl.trans(p.to(do.dtype)), do,
+                         input_precision="ieee")
+        dp = tl.dot(do, tl.trans(v), input_precision="ieee")
+        ds = p * (dp - row_d[:, None])
+
+        # dK = dS^T Q * scale. Accumulate in FP32.
+        dk_acc += tl.dot(tl.trans(ds.to(q.dtype)), q,
+                         input_precision="ieee") * scale
 
     _store_tile(DK, batch, k_rows, cols, Nk, d, dk_acc)
     _store_tile(DV, batch, k_rows, cols, Nk, d, dv_acc)
@@ -101,18 +113,31 @@ def flash_backward_dq_kernel(Q, K, V, DO, L, D, DQ, Nq, Nk, d, scale,
     row_d = _load_vector(D, batch, q_rows, Nq)
     dq_acc = tl.full((Bq, Bd), 0.0, tl.float32)
 
-    # TODO 3a: for causal attention, skip wholly invalid future K tiles.
+    # Skip K tiles wholly to the right of the last valid query.
     k_end = Nk
+    if is_causal:
+        k_end = tl.minimum(Nk, tl.minimum(q_start + Bq, Nq))
 
     for k_start in range(0, k_end, Bk):
         k_rows = k_start + tl.arange(0, Bk)
         k = _load_tile(K, batch, k_rows, cols, Nk, d)
         v = _load_tile(V, batch, k_rows, cols, Nk, d)
 
-        # TODO 3b: S, P, dP, dS, dQ accumulation.
-        # Always mask padded query AND key rows; causal mask on boundary tiles.
-        # Same precision policy as dK/dV.
-        tl.static_assert(False, "TODO: implement dQ tile arithmetic")
+        # Recompute the score and probability tile without storing it in HBM.
+        s = tl.dot(q, tl.trans(k), input_precision="ieee") * scale
+        valid = (q_rows[:, None] < Nq) & (k_rows[None, :] < Nk)
+        if is_causal:
+            # The top-right corner is the hardest causal condition to satisfy.
+            if q_start < k_start + Bk - 1:
+                valid = valid & (q_rows[:, None] >= k_rows[None, :])
+        s = tl.where(valid, s, float("-inf"))
+        p = tl.exp(s - l[:, None])
+
+        # Same reconstruction, but accumulate the complete query gradient.
+        dp = tl.dot(do, tl.trans(v), input_precision="ieee")
+        ds = p * (dp - row_d[:, None])
+        dq_acc += tl.dot(ds.to(k.dtype), k,
+                         input_precision="ieee") * scale
 
     _store_tile(DQ, batch, q_rows, cols, Nq, d, dq_acc)
 
