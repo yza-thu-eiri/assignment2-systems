@@ -59,3 +59,23 @@ def test_tiled_backward_full(causal):
     actual = torch.autograd.grad(FlashAttentionFullTriton.apply(q, k, v, causal), (q, k, v), do)
     for a, e in zip(actual, expected):
         torch.testing.assert_close(a, e, rtol=1e-2, atol=1e-2)
+
+
+@pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+@pytest.mark.parametrize("nq,nk,d,bq,bk", [(85, 37, 19, 32, 16), (37, 85, 19, 16, 32)])
+@pytest.mark.parametrize("causal", [False, True])
+def test_tiled_backward_asymmetric_tiles(dtype, nq, nk, d, bq, bk, causal):
+    from cs336_systems.flash_attention_backward_triton import compute_d, compute_dkv, compute_dq
+
+    if dtype == torch.bfloat16 and not torch.cuda.is_bf16_supported():
+        pytest.skip("CUDA BF16 required")
+
+    q, k, v, do, out, l, expected = _inputs(nq, nk, d, causal, dtype)
+    D = compute_d(out, do)
+    torch.testing.assert_close(D, (out.float() * do.float()).sum(-1), rtol=1e-4, atol=1e-4)
+    dk, dv = compute_dkv(q, k, v, do, l, D, causal, bq=bq, bk=bk)
+    dq = compute_dq(q, k, v, do, l, D, causal, bq=bq, bk=bk)
+    # BF16 dot operands round P and dS before FP32 accumulation.
+    tol = 3e-2 if dtype == torch.bfloat16 else 1e-2
+    for actual, reference in zip((dq, dk, dv), expected):
+        torch.testing.assert_close(actual, reference, rtol=tol, atol=tol)
