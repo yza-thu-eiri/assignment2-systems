@@ -1,0 +1,52 @@
+{"event": "config", "strategy": "flat", "args": {"strategy": "flat", "model": "small", "dtype": "bf16", "world_size": 2, "global_batch_size": 4, "context_length": 512, "vocab_size": 10000, "warmup": 1, "steps": 2, "seed": 42, "lr": 0.001, "master_port": 29500}, "model_config": {"vocab_size": 10000, "context_length": 512, "d_model": 768, "d_ff": 3072, "num_layers": 12, "num_heads": 12}, "local_batch_size": 2, "timing": "wall time with CUDA synchronization at phase boundaries; barrier before step excluded; forward includes FP32 loss; communication includes final gradient synchronization and averaging", "precision": "full parameter/gradient/AdamW-state dtype; no master weights", "nccl_ib_disable": "1"}
+{"event": "rank_ready", "rank": 0, "gpu": "NVIDIA RTX A6000", "free_before_bytes": 35409297408, "total_bytes": 50936283136, "torch": "2.11.0+cu128", "cuda": "12.8", "nccl": [2, 28, 9], "parameters": 128625408, "parameter_dtype": "torch.bfloat16", "estimated_state_bytes": 1029003264, "model_source": "/home/admin01/cs336-run/assignment2-systems/cs336-basics/cs336_basics/model.py"}
+{"event": "rank_ready", "rank": 1, "gpu": "NVIDIA RTX A6000", "free_before_bytes": 35409297408, "total_bytes": 50936283136, "torch": "2.11.0+cu128", "cuda": "12.8", "nccl": [2, 28, 9], "parameters": 128625408, "parameter_dtype": "torch.bfloat16", "estimated_state_bytes": 1029003264, "model_source": "/home/admin01/cs336-run/assignment2-systems/cs336-basics/cs336_basics/model.py"}
+/home/admin01/miniconda3/envs/phase5a-gpu/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"event": "warmup", "rank": 0, "step": 0, "zero_grad_ms": 0.6466247141361237, "forward_ms": 525.9319990873337, "backward_ms": 219.46009621024132, "comm_ms": 59.35848318040371, "optimizer_ms": 20.580660551786423, "step_ms": 825.9778637439013, "loss": 9.265583038330078, "gradient_bytes": 257250816, "gradient_tensors": 111, "peak_allocated_bytes": 1433679872, "peak_reserved_bytes": 1707081728}
+{"event": "sample", "rank": 0, "step": 0, "zero_grad_ms": 0.24009868502616882, "forward_ms": 26.54591202735901, "backward_ms": 39.45636749267578, "comm_ms": 57.63861909508705, "optimizer_ms": 20.187072455883026, "step_ms": 144.06806975603104, "loss": 8.491844177246094, "gradient_bytes": 257250816, "gradient_tensors": 111, "peak_allocated_bytes": 1990607872, "peak_reserved_bytes": 2287992832}
+{"event": "sample", "rank": 1, "step": 0, "zero_grad_ms": 0.2630818635225296, "forward_ms": 34.67690572142601, "backward_ms": 37.55101561546326, "comm_ms": 51.279690116643906, "optimizer_ms": 30.79170174896717, "step_ms": 154.56239506602287, "loss": 8.497281074523926, "gradient_bytes": 257250816, "gradient_tensors": 111, "peak_allocated_bytes": 1990607872, "peak_reserved_bytes": 2287992832}
+{"event": "sample", "rank": 0, "step": 1, "zero_grad_ms": 0.24286843836307526, "forward_ms": 24.122316390275955, "backward_ms": 39.5053718239069, "comm_ms": 55.82425184547901, "optimizer_ms": 20.131997764110565, "step_ms": 139.8268062621355, "loss": 7.8481903076171875, "gradient_bytes": 257250816, "gradient_tensors": 111, "peak_allocated_bytes": 1991001088, "peak_reserved_bytes": 2287992832}
+{"event": "sample", "rank": 1, "step": 1, "zero_grad_ms": 0.25716423988342285, "forward_ms": 31.816035509109497, "backward_ms": 37.386324256658554, "comm_ms": 50.10548047721386, "optimizer_ms": 30.454548075795174, "step_ms": 150.0195525586605, "loss": 7.935658931732178, "gradient_bytes": 257250816, "gradient_tensors": 111, "peak_allocated_bytes": 1990476800, "peak_reserved_bytes": 2287992832}
+{"event": "summary", "strategy": "flat", "world_size": 2, "step_ms_mean": 152.2909738123417, "comm_ms_mean": 50.69258529692888, "comm_fraction": 0.33286664355691936, "step_ms_std": 3.212274742818427, "global_tokens_per_s": 13447.940798668855, "gradient_bytes": 257250816, "gradient_tensors": 111, "peak_allocated_bytes": 1991001088, "peak_reserved_bytes": 2287992832}
+{"event": "config", "strategy": "flat", "args": {"strategy": "flat", "model": "xl", "dtype": "bf16", "world_size": 2, "global_batch_size": 4, "context_length": 512, "vocab_size": 10000, "warmup": 5, "steps": 10, "seed": 42, "lr": 0.001, "master_port": 29500}, "model_config": {"vocab_size": 10000, "context_length": 512, "d_model": 2560, "d_ff": 10240, "num_layers": 32, "num_heads": 32}, "local_batch_size": 2, "timing": "wall time with CUDA synchronization at phase boundaries; barrier before step excluded; forward includes FP32 loss; communication includes final gradient synchronization and averaging", "precision": "full parameter/gradient/AdamW-state dtype; no master weights", "nccl_ib_disable": "1"}
+{"event": "rank_ready", "rank": 0, "gpu": "NVIDIA RTX A6000", "free_before_bytes": 35409297408, "total_bytes": 50936283136, "torch": "2.11.0+cu128", "cuda": "12.8", "nccl": [2, 28, 9], "parameters": 3406809600, "parameter_dtype": "torch.bfloat16", "estimated_state_bytes": 27254476800, "model_source": "/home/admin01/cs336-run/assignment2-systems/cs336-basics/cs336_basics/model.py"}
+{"event": "rank_ready", "rank": 1, "gpu": "NVIDIA RTX A6000", "free_before_bytes": 35409297408, "total_bytes": 50936283136, "torch": "2.11.0+cu128", "cuda": "12.8", "nccl": [2, 28, 9], "parameters": 3406809600, "parameter_dtype": "torch.bfloat16", "estimated_state_bytes": 27254476800, "model_source": "/home/admin01/cs336-run/assignment2-systems/cs336-basics/cs336_basics/model.py"}
+/home/admin01/miniconda3/envs/phase5a-gpu/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"event": "warmup", "rank": 0, "step": 0, "zero_grad_ms": 0.9635351598262787, "forward_ms": 718.237891793251, "backward_ms": 417.1737339347601, "comm_ms": 1249.3033334612846, "optimizer_ms": 341.6127059608698, "step_ms": 2727.291200309992, "loss": 9.41437816619873, "gradient_bytes": 6813619200, "gradient_tensors": 291, "peak_allocated_bytes": 27548587008, "peak_reserved_bytes": 31012683776}
+W1221 15:21:00.734000 1900501 site-packages/torch/multiprocessing/spawn.py:165] Terminating process 1907288 via signal SIGTERM
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/admin01/cs336-run/assignment2-systems/cs336_systems/ddp_benchmark.py", line 190, in <module>
+    main()
+  File "/home/admin01/cs336-run/assignment2-systems/cs336_systems/ddp_benchmark.py", line 186, in main
+    mp.spawn(worker, args=(args,), nprocs=args.world_size, join=True)
+  File "/home/admin01/miniconda3/envs/phase5a-gpu/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 340, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/admin01/miniconda3/envs/phase5a-gpu/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 296, in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+  File "/home/admin01/miniconda3/envs/phase5a-gpu/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 211, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 1 terminated with the following error:
+Traceback (most recent call last):
+  File "/home/admin01/miniconda3/envs/phase5a-gpu/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 87, in _wrap
+    fn(i, *args)
+  File "/home/admin01/cs336-run/assignment2-systems/cs336_systems/ddp_benchmark.py", line 132, in worker
+    row = one_step(i)
+          ^^^^^^^^^^^
+  File "/home/admin01/cs336-run/assignment2-systems/cs336_systems/ddp_benchmark.py", line 110, in one_step
+    ddp.finish_gradient_synchronization()
+  File "/home/admin01/cs336-run/assignment2-systems/cs336_systems/ddp.py", line 37, in finish_gradient_synchronization
+    flat = torch._utils._flatten_dense_tensors(grads)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/admin01/miniconda3/envs/phase5a-gpu/lib/python3.12/site-packages/torch/_utils.py", line 582, in _flatten_dense_tensors
+    return torch._C._nn.flatten_dense_tensors(tensors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.35 GiB. GPU 1 has a total capacity of 47.44 GiB of which 4.12 GiB is free. Process 2659708 has 14.19 GiB memory in use. Including non-PyTorch memory, this process has 29.12 GiB memory in use. Of the allocated memory 25.42 GiB is allocated by PyTorch, and 3.26 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
