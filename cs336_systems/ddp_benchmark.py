@@ -14,7 +14,7 @@ import torch.distributed as dist
 import torch.multiprocessing as mp
 
 from cs336_systems.benchmark import MODELS
-from cs336_systems.ddp import NaiveDDP
+from cs336_systems.ddp import FlatDDP, NaiveDDP
 
 
 def emit(obj):
@@ -52,7 +52,7 @@ def worker(rank, args):
         # Initialize in FP32 on CPU, then store the complete training state in
         # the requested dtype on each GPU. This is not autocast or master-weight AMP.
         model = BasicsTransformerLM(**config).to(device=device, dtype=dtype)
-        ddp = NaiveDDP(model)
+        ddp = {"naive": NaiveDDP, "flat": FlatDDP}[args.strategy](model)
         ddp.train()
         optimizer = AdamW(ddp.parameters(), lr=args.lr)
         params = sum(p.numel() for p in ddp.parameters())
@@ -77,7 +77,7 @@ def worker(rank, args):
                     estimated_state_bytes=state_lower_bound,
                     model_source=__import__("inspect").getfile(BasicsTransformerLM))
         if rank == 0:
-            emit(dict(event="config", strategy="naive", args=vars(args),
+            emit(dict(event="config", strategy=args.strategy, args=vars(args),
                       model_config=config, local_batch_size=local_bs,
                       timing="wall time with CUDA synchronization at phase boundaries; "
                              "barrier before step excluded; forward includes FP32 loss; "
@@ -148,7 +148,7 @@ def worker(rank, args):
                         for i in range(args.steps)]
             step_ms = statistics.mean(r["step_ms"] for r in critical)
             comm_ms = statistics.mean(r["comm_ms"] for r in critical)
-            emit(dict(event="summary", strategy="naive", world_size=args.world_size,
+            emit(dict(event="summary", strategy=args.strategy, world_size=args.world_size,
                       step_ms_mean=step_ms, comm_ms_mean=comm_ms,
                       comm_fraction=comm_ms / step_ms,
                       step_ms_std=statistics.stdev(r["step_ms"] for r in critical)
@@ -164,6 +164,7 @@ def worker(rank, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--strategy", choices=("naive", "flat"), default="naive")
     parser.add_argument("--model", choices=MODELS, default="xl")
     parser.add_argument("--dtype", choices=("bf16", "fp32"), default="bf16")
     parser.add_argument("--world-size", type=int, default=2)
