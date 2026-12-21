@@ -1,4 +1,4 @@
-"""Chapter 5.2: student implementation scaffold for naive DDP."""
+"""Chapter 5.2: naive distributed data parallel training."""
 
 import torch
 import torch.distributed as dist
@@ -9,13 +9,18 @@ class NaiveDDP(nn.Module):
     def __init__(self, module: nn.Module):
         super().__init__()
         self.module = module
-        # TODO: Synchronize the initial model parameters across ranks.
-        raise NotImplementedError
+        self.world_size = dist.get_world_size()
+
+        with torch.no_grad():
+            for p in self.module.parameters():
+                dist.broadcast(p, src=0)
 
     def forward(self, *inputs, **kwargs):
-        # TODO: Delegate the forward pass to the wrapped model.
-        raise NotImplementedError
+        return self.module(*inputs, **kwargs)
 
     def finish_gradient_synchronization(self):
-        # TODO: Synchronize and average gradients after backward.
-        raise NotImplementedError
+        with torch.no_grad():
+            for p in self.module.parameters():
+                if p.grad is not None:
+                    dist.all_reduce(p.grad, op=dist.ReduceOp.SUM)
+                    p.grad.div_(self.world_size)
