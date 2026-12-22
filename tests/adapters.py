@@ -53,10 +53,10 @@ def get_ddp(module: torch.nn.Module) -> torch.nn.Module:
         Instance of a DDP class.
     """
     import os
-    from cs336_systems.ddp import FlatDDP, NaiveDDP
+    from cs336_systems.ddp import FlatDDP, NaiveDDP, OverlapDDP
 
     strategy = os.environ.get("CS336_DDP_STRATEGY", "naive")
-    return {"naive": NaiveDDP, "flat": FlatDDP}[strategy](module)
+    return {"naive": NaiveDDP, "flat": FlatDDP, "overlap": OverlapDDP}[strategy](module)
 
 
 def ddp_on_after_backward(ddp_model: torch.nn.Module, optimizer: torch.optim.Optimizer):
