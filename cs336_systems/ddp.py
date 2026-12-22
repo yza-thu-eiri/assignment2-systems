@@ -41,3 +41,31 @@ class FlatDDP(NaiveDDP):
                 grads, torch._utils._unflatten_dense_tensors(flat, grads)
             ):
                 original.copy_(reduced)
+
+
+class OverlapDDP(NaiveDDP):
+    """Start one asynchronous all-reduce per ready parameter gradient.
+
+    Assumes matching gradient-ready order on all ranks, and one backward
+    followed by finish_gradient_synchronization per optimizer step.
+    """
+
+    def __init__(self, module: nn.Module):
+        super().__init__(module)
+        self.handles = []
+
+        for p in self.module.parameters():
+            if p.requires_grad:
+                p.register_post_accumulate_grad_hook(self._grad_ready)
+
+    def _grad_ready(self, p):
+        grad = p.grad
+        handle = dist.all_reduce(grad, op=dist.ReduceOp.SUM, async_op=True)
+        self.handles.append((handle, grad))
+
+    def finish_gradient_synchronization(self):
+        with torch.no_grad():
+            for handle, grad in self.handles:
+                handle.wait()
+                grad.div_(self.world_size)
+        self.handles.clear()
