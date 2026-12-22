@@ -1,4 +1,4 @@
-"""CS336 A2 §5.2: single-node DDP training benchmark.
+"""CS336 A2 §5.2 and §6: single-node DDP training benchmark.
 
 Run with the existing CUDA environment; use the same model, dtype, and batch
 configuration for subsequent DDP variants. Results are JSON lines on stdout.
@@ -54,7 +54,17 @@ def worker(rank, args):
         model = BasicsTransformerLM(**config).to(device=device, dtype=dtype)
         ddp = {"naive": NaiveDDP, "flat": FlatDDP, "overlap": OverlapDDP}[args.strategy](model)
         ddp.train()
-        optimizer = AdamW(ddp.parameters(), lr=args.lr)
+        if args.sharded:
+            from cs336_systems.sharded_optimizer import ShardedOptimizer
+            optimizer = ShardedOptimizer(ddp.parameters(), AdamW, lr=args.lr)
+        else:
+            optimizer = AdamW(ddp.parameters(), lr=args.lr)
+
+        def memory():
+            return dict(allocated=torch.cuda.memory_allocated(device),
+                        peak=torch.cuda.max_memory_allocated(device))
+
+        initial = memory()
         params = sum(p.numel() for p in ddp.parameters())
         if params != parameter_estimate:
             raise RuntimeError(f"Parameter count mismatch: {params} vs {parameter_estimate}")
@@ -74,7 +84,7 @@ def worker(rank, args):
                     torch=str(torch.__version__), cuda=torch.version.cuda,
                     nccl=list(torch.cuda.nccl.version()),
                     parameters=params, parameter_dtype=str(next(model.parameters()).dtype),
-                    estimated_state_bytes=state_lower_bound,
+                    unsharded_estimated_state_bytes=state_lower_bound,
                     model_source=__import__("inspect").getfile(BasicsTransformerLM))
         if rank == 0:
             emit(dict(event="config", strategy=args.strategy, args=vars(args),
@@ -112,17 +122,25 @@ def worker(rank, args):
             with torch.cuda.nvtx.range("gradient_synchronization"):
                 ddp.finish_gradient_synchronization()
                 sync()
+            before = memory()
             t4 = time.perf_counter()
             with torch.cuda.nvtx.range("optimizer"):
                 optimizer.step()
                 sync()
             t5 = time.perf_counter()
+            after = memory()
+            local = optimizer.local_optimizer if args.sharded else optimizer
+            state_bytes = sum(v.numel() * v.element_size()
+                              for state in local.state.values() for v in state.values()
+                              if torch.is_tensor(v) and v.is_cuda)
             loss_value = float(loss.detach().item())
             if not __import__("math").isfinite(loss_value):
                 raise RuntimeError(f"Non-finite loss on rank {rank}, step {i}")
             grad_bytes = sum(p.grad.numel() * p.grad.element_size()
                              for p in ddp.parameters() if p.grad is not None)
-            return dict(rank=rank, step=i, zero_grad_ms=(t1-t0)*1000,
+            return dict(rank=rank, step=i, sharded=args.sharded,
+                        init=initial, pre_step=before, post_step=after,
+                        optimizer_state_bytes=state_bytes, zero_grad_ms=(t1-t0)*1000,
                         forward_ms=(t2-t1)*1000, backward_ms=(t3-t2)*1000,
                         comm_ms=(t4-t3)*1000, optimizer_ms=(t5-t4)*1000,
                         step_ms=(t5-t0)*1000, loss=loss_value,
@@ -133,7 +151,7 @@ def worker(rank, args):
 
         for i in range(args.warmup):
             row = one_step(i)
-            if rank == 0:
+            if rank == 0 or i == 0:
                 emit(dict(event="warmup", **row))
         samples = []
         for i in range(args.steps):
@@ -169,6 +187,7 @@ def worker(rank, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sharded", action="store_true", help="Shard AdamW state across ranks")
     parser.add_argument("--strategy", choices=("naive", "flat", "overlap"), default="naive")
     parser.add_argument("--model", choices=MODELS, default="xl")
     parser.add_argument("--dtype", choices=("bf16", "fp32"), default="bf16")
