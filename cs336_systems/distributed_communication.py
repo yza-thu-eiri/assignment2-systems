@@ -14,7 +14,7 @@ def setup(rank, world_size):
 
 def distributed_demo(rank, world_size, warmup, cnt):
     setup(rank, world_size)
-    data = torch.rand(262144, dtype=torch.float32, device=f"cuda:{rank}")
+    data = torch.rand(262144*1000, dtype=torch.float32, device=f"cuda:{rank}")
     for _ in range(warmup):
         dist.all_reduce(data, async_op=False)
 
