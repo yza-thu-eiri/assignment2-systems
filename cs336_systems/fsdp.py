@@ -108,12 +108,15 @@ class FSDP(nn.Module):
         @torch.no_grad()
         def before_backward(grad_output):
             # 累积完整 dW 前先恢复完整形状。只有计算 dX 才需要 W 的数值。
-            weight._local_shard = weight.data
-            weight.data = full_weight
             if needs_weight_for_dx:
                 storage.resize_(full_size_bytes)
-                local_shard = weight._local_shard.to(self.compute_dtype)
+                local_shard = weight.to(self.compute_dtype)
                 dist.all_gather_into_tensor(full_weight, local_shard)
+
+            # 冻结层只计算 dX，没有 dW，也不会触发恢复分片的梯度 Hook。
+            if weight.requires_grad:
+                weight._local_shard = weight.data
+                weight.data = full_weight
             return grad_output
 
         output.register_hook(before_backward)
