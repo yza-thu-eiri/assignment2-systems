@@ -1,0 +1,11 @@
+NVIDIA Nsight Systems version 2024.2.3.38-242334140272v0
+rank=0 step=2 first_ms=5.094 prefetch_wait_sum_ms=527.362
+rank=1 step=2 first_ms=5.011 prefetch_wait_sum_ms=532.311
+rank=0 step=3 first_ms=5.066 prefetch_wait_sum_ms=525.046
+rank=1 step=3 first_ms=5.000 prefetch_wait_sum_ms=530.009
+rank=0 step=4 first_ms=5.002 prefetch_wait_sum_ms=526.399
+rank=1 step=4 first_ms=4.920 prefetch_wait_sum_ms=531.501
+Generating '/tmp/nsys-report-762b.qdstrm'
+[1/1] [0%                          ] forward.nsys-rep[1/1] [0%                          ] forward.nsys-rep[1/1] [8%                          ] forward.nsys-rep[1/1] [6%                          ] forward.nsys-rep[1/1] [5%                          ] forward.nsys-rep[1/1] [6%                          ] forward.nsys-rep[1/1] [8%                          ] forward.nsys-rep[1/1] [7%                          ] forward.nsys-rep[1/1] [6%                          ] forward.nsys-rep[1/1] [7%                          ] forward.nsys-rep[1/1] [8%                          ] forward.nsys-rep[1/1] [7%                          ] forward.nsys-rep[1/1] [8%                          ] forward.nsys-rep[1/1] [9%                          ] forward.nsys-rep[1/1] [10%                         ] forward.nsys-rep[1/1] [11%                         ] forward.nsys-rep[1/1] [9%                          ] forward.nsys-rep[1/1] [10%                         ] forward.nsys-rep[1/1] [11%                         ] forward.nsys-rep[1/1] [10%                         ] forward.nsys-rep[1/1] [=16%                        ] forward.nsys-rep[1/1] [===24%                      ] forward.nsys-rep[1/1] [=====32%                    ] forward.nsys-rep[1/1] [=======39%                  ] forward.nsys-rep[1/1] [==========47%               ] forward.nsys-rep[1/1] [============55%             ] forward.nsys-rep[1/1] [==============63%           ] forward.nsys-rep[1/1] [================70%         ] forward.nsys-rep[1/1] [==================78%       ] forward.nsys-rep[1/1] [====================85%     ] forward.nsys-rep[1/1] [=====================86%    ] forward.nsys-rep[1/1] [========================100%] forward.nsys-rep[1/1] [========================100%] forward.nsys-rep
+Generated:
+    /home/admin01/cs336-run/assignment2-systems/data/benchmarks/fsdp_20261223_212730/forward.nsys-rep
