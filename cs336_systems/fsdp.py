@@ -36,9 +36,13 @@ class FSDP(nn.Module):
             layer.register_forward_pre_hook(self._before_forward)
             layer.register_forward_hook(self._after_forward)
 
-        # RMSNorm 等未分片参数保留完整权重，只同步梯度。
+        # 每个参数只注册一次梯度 Hook。分片参数用 Reduce-Scatter，RMSNorm 用 All-Reduce。
         for parameter in self.module.parameters():
-            if parameter.requires_grad and parameter not in self.sharded_weights:
+            if not parameter.requires_grad:
+                continue
+            if parameter in self.sharded_weights:
+                parameter.register_post_accumulate_grad_hook(self._reduce_shard)
+            else:
                 parameter.register_post_accumulate_grad_hook(self._reduce_replicated)
 
     def forward(self, *args, **kwargs):
@@ -81,55 +85,51 @@ class FSDP(nn.Module):
 
         self.current_index = next_index
 
-        # 3. 优化器始终持有 master_shard。当前层临时使用完整权重。
-        master_shard = current_layer.weight
-        current_layer._master_shard = master_shard
-        current_layer.weight = nn.Parameter(full_weight, requires_grad=master_shard.requires_grad)
-
-        # 4. 反向时 dW 写入临时参数。闭包记住它对应的主分片。
-        def on_gradient_ready(parameter):
-            self._reduce_shard(master_shard, parameter)
-
-        if master_shard.requires_grad and torch.is_grad_enabled():
-            current_layer.weight.register_post_accumulate_grad_hook(on_gradient_ready)
+        # 3. 只切换数据。优化器和梯度 Hook 始终指向同一个 Parameter。
+        current_layer._local_shard = current_layer.weight.data
+        current_layer.weight.data = full_weight
 
     def _after_forward(self, current_layer, inputs, output):
-        # 恢复本地分片。Autograd 可能仍持有完整权重的视图。
-        full_weight = current_layer.weight.detach()
-        master_shard = current_layer._master_shard
-        current_layer.weight = master_shard
-        del current_layer._master_shard
+        weight = current_layer.weight
+        full_weight = weight.data
+        weight.data = current_layer._local_shard
+        del current_layer._local_shard
 
-        # 保留视图引用的存储对象，先释放其中占用的空间。
+        if not output.requires_grad:
+            return
+
+        # 计算图仍保留完整权重的视图。释放数据，保留形状和存储对象。
         storage = full_weight.untyped_storage()
         full_size_bytes = storage.nbytes()
         storage.resize_(0)
 
-        # 只有 Linear 计算 dX = dY @ W 时才需要重新取回 W。
         needs_weight_for_dx = isinstance(current_layer, Linear) and inputs[0].requires_grad
-        if not needs_weight_for_dx or not output.requires_grad:
-            return
 
         @torch.no_grad()
         def before_backward(grad_output):
-            # dY 到达后，填回原存储，让反向计算保存的视图读到完整权重。
-            storage.resize_(full_size_bytes)
-            local_shard = master_shard.to(self.compute_dtype)
-            dist.all_gather_into_tensor(full_weight.data, local_shard)
+            # 累积完整 dW 前先恢复完整形状。只有计算 dX 才需要 W 的数值。
+            weight._local_shard = weight.data
+            weight.data = full_weight
+            if needs_weight_for_dx:
+                storage.resize_(full_size_bytes)
+                local_shard = weight._local_shard.to(self.compute_dtype)
+                dist.all_gather_into_tensor(full_weight, local_shard)
             return grad_output
 
         output.register_hook(before_backward)
 
     @torch.no_grad()
-    def _reduce_shard(self, master_shard, full_parameter):
-        # dW 已经算出，释放临时完整权重。每张卡只接收自己负责的梯度行。
-        full_gradient = full_parameter.grad.contiguous()
-        full_parameter.grad = None
-        full_parameter.untyped_storage().resize_(0)
+    def _reduce_shard(self, parameter):
+        # 取出完整梯度，恢复优化器使用的 FP32 分片。
+        full_gradient = parameter.grad.contiguous()
+        parameter.grad = None
+        parameter.untyped_storage().resize_(0)
+        parameter.data = parameter._local_shard
+        del parameter._local_shard
 
-        local_gradient = torch.empty_like(master_shard, dtype=full_gradient.dtype)
+        local_gradient = torch.empty_like(parameter, dtype=full_gradient.dtype)
         handle = dist.reduce_scatter_tensor(local_gradient, full_gradient, async_op=True)
-        self.pending_gradients.append((handle, master_shard, local_gradient))
+        self.pending_gradients.append((handle, parameter, local_gradient))
 
     @torch.no_grad()
     def _reduce_replicated(self, parameter):
