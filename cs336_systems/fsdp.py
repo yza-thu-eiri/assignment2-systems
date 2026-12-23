@@ -14,9 +14,7 @@ class FSDP(nn.Module):
         self.rank = dist.get_rank()
         self.world_size = dist.get_world_size()
 
-        if compute_dtype is None:
-            compute_dtype = torch.float32
-        self.compute_dtype = compute_dtype
+        self.compute_dtype = torch.float32 if compute_dtype is None else compute_dtype
 
         # 第一轮记录实际调用顺序。例如 SwiGLU 依次调用 w1、w3、w2。
         self.layer_order = []
@@ -29,13 +27,10 @@ class FSDP(nn.Module):
             if not isinstance(layer, (Linear, Embedding)):
                 continue
 
-            original_weight = layer.weight
-            all_rows = original_weight.detach()
-            row_shards = all_rows.chunk(self.world_size, dim=0)
+            weight = layer.weight
+            row_shards = weight.detach().chunk(self.world_size, dim=0)
             local_rows = row_shards[self.rank].clone()
-
-            trainable = original_weight.requires_grad
-            layer.weight = nn.Parameter(local_rows, requires_grad=trainable)
+            layer.weight = nn.Parameter(local_rows, requires_grad=weight.requires_grad)
             self.sharded_weights.add(layer.weight)
 
             layer.register_forward_pre_hook(self._before_forward)
@@ -43,16 +38,13 @@ class FSDP(nn.Module):
 
         # RMSNorm 等未分片参数保留完整权重，只同步梯度。
         for parameter in self.module.parameters():
-            if parameter in self.sharded_weights:
-                continue
-            if parameter.requires_grad:
+            if parameter.requires_grad and parameter not in self.sharded_weights:
                 parameter.register_post_accumulate_grad_hook(self._reduce_replicated)
 
     def forward(self, *args, **kwargs):
         self.first_forward = len(self.layer_order) == 0
         self.current_index = 0
-        result = self.module(*args, **kwargs)
-        return result
+        return self.module(*args, **kwargs)
 
     @torch.no_grad()
     def _start_gather(self, layer):
@@ -65,7 +57,7 @@ class FSDP(nn.Module):
         handle = dist.all_gather_into_tensor(full_weight, local_shard, async_op=True)
         return full_weight, handle
 
-    def _before_forward(self, current_layer, inputs):
+    def _before_forward(self, current_layer, _inputs):
         # 1. 当前层。第一轮的每一层、后续轮次的首层都需要现场发起通信。
         if self.prefetch is None:
             full_weight, current_handle = self._start_gather(current_layer)
@@ -77,8 +69,7 @@ class FSDP(nn.Module):
         current_handle.wait()
 
         # 2. 下一层。只发起通信，等进入下一层的 Pre-Hook 时再 wait。
-        current_index = self.current_index
-        next_index = current_index + 1
+        next_index = self.current_index + 1
 
         if self.first_forward:
             self.layer_order.append(current_layer)
@@ -93,16 +84,14 @@ class FSDP(nn.Module):
         # 3. 优化器始终持有 master_shard。当前层临时使用完整权重。
         master_shard = current_layer.weight
         current_layer._master_shard = master_shard
-        trainable = master_shard.requires_grad
-        full_parameter = nn.Parameter(full_weight, requires_grad=trainable)
-        current_layer.weight = full_parameter
+        current_layer.weight = nn.Parameter(full_weight, requires_grad=master_shard.requires_grad)
 
         # 4. 反向时 dW 写入临时参数。闭包记住它对应的主分片。
         def on_gradient_ready(parameter):
             self._reduce_shard(master_shard, parameter)
 
-        if trainable and torch.is_grad_enabled():
-            full_parameter.register_post_accumulate_grad_hook(on_gradient_ready)
+        if master_shard.requires_grad and torch.is_grad_enabled():
+            current_layer.weight.register_post_accumulate_grad_hook(on_gradient_ready)
 
     def _after_forward(self, current_layer, inputs, output):
         # 恢复本地分片。Autograd 可能仍持有完整权重的视图。
@@ -117,19 +106,19 @@ class FSDP(nn.Module):
         storage.resize_(0)
 
         # 只有 Linear 计算 dX = dY @ W 时才需要重新取回 W。
-        is_linear = isinstance(current_layer, Linear)
-        needs_input_gradient = inputs[0].requires_grad
-        if is_linear and needs_input_gradient and output.requires_grad:
+        needs_weight_for_dx = isinstance(current_layer, Linear) and inputs[0].requires_grad
+        if not needs_weight_for_dx or not output.requires_grad:
+            return
 
-            @torch.no_grad()
-            def before_backward(grad_output):
-                # dY 到达后，填回原存储，让反向计算保存的视图读到完整权重。
-                storage.resize_(full_size_bytes)
-                local_shard = master_shard.to(self.compute_dtype)
-                dist.all_gather_into_tensor(full_weight.data, local_shard)
-                return grad_output
+        @torch.no_grad()
+        def before_backward(grad_output):
+            # dY 到达后，填回原存储，让反向计算保存的视图读到完整权重。
+            storage.resize_(full_size_bytes)
+            local_shard = master_shard.to(self.compute_dtype)
+            dist.all_gather_into_tensor(full_weight.data, local_shard)
+            return grad_output
 
-            output.register_hook(before_backward)
+        output.register_hook(before_backward)
 
     @torch.no_grad()
     def _reduce_shard(self, master_shard, full_parameter):
@@ -155,8 +144,7 @@ class FSDP(nn.Module):
         # 在 backward 和 optimizer.step 之间，统一等待并写回 FP32 平均梯度。
         for handle, parameter, summed_gradient in self.pending_gradients:
             handle.wait()
-            fp32_gradient = summed_gradient.float()
-            parameter.grad = fp32_gradient / self.world_size
+            parameter.grad = summed_gradient.float() / self.world_size
 
         self.pending_gradients.clear()
 
