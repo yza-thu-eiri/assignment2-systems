@@ -1,6 +1,6 @@
 """CS336 A2: profile the existing FA2 forward kernel across head dimensions.
 
-Run from the repository root: uv run python -m cs336_systems.flash_profile
+Run from the repository root: python -m cs336_systems.flash_profile
 Requires CUDA and the Linux/WSL Nsight Compute CLI (ncu).
 """
 from __future__ import annotations
