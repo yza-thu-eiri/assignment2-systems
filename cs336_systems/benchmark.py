@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """CS336 Spring 2026 A2 §2.1.3 / §2.1.5 / §2.1.6: benchmark infrastructure, not written answers.
 
-Run from assignment2-systems with its uv environment:
-  uv run --locked python /path/to/a2_benchmark.py --model small --mode full
-  uv run --locked python /path/to/a2_benchmark.py --sweep --models small medium
+Run from assignment2-systems:
+  python -m cs336_systems.benchmark --model small --mode full
   python -m cs336_systems.benchmark --sweep --models small medium --modes forward_backward --warmups 5 --precisions fp32 bf16 --strict-capacity
 
 Default sweep: all three modes, warmups 5/0/1/2, ten measured steps.
@@ -65,7 +64,7 @@ def run_case(args, out):
     from cs336_basics.optimizer import AdamW
 
     cfg = config(args)
-    meta = dict(model=args.model, mode=args.mode, warmup=args.warmup,
+    meta = dict(checkpoint_size=args.checkpoint_size, model=args.model, mode=args.mode, warmup=args.warmup,
                 steps=args.steps, batch_size=args.batch_size, seed=args.seed,
                 compiled=args.compile,
                 dtype="float32", precision=args.precision,
@@ -82,7 +81,7 @@ def run_case(args, out):
                 gpu_requested=args.device)
     write_json(out / "config.json", meta)
     rows = []
-    summary = dict(model=args.model, mode=args.mode, warmup=args.warmup,
+    summary = dict(checkpoint_size=args.checkpoint_size, model=args.model, mode=args.mode, warmup=args.warmup,
                    steps=args.steps, batch_size=args.batch_size,
                    context_length=args.context_length, vocab_size=args.vocab_size,
                    precision=args.precision, compiled=args.compile)
@@ -126,7 +125,11 @@ def run_case(args, out):
             print(json.dumps(summary))
             return 0
 
-        model = BasicsTransformerLM(**cfg).to(device)
+        model = BasicsTransformerLM(**cfg)
+        if args.checkpoint_size:
+            from cs336_systems.checkpoint_benchmark import CheckpointModel
+            model = CheckpointModel(model, args.checkpoint_size)
+        model = model.to(device)
         model.train(args.mode != "forward")
         actual = sum(p.numel() for p in model.parameters())
         summary["parameters"] = actual
@@ -262,13 +265,15 @@ def sweep(args, out):
                     suffix = f"_{precision}" if args.precisions or precision != "fp32" else ""
                     case = out / f"{model}_{mode}_w{warmup}{suffix}"
                     case.mkdir()
-                    cmd = [sys.executable, str(Path(__file__).resolve()), "--model", model,
+                    cmd = [sys.executable, "-m", "cs336_systems.benchmark", "--model", model,
                            "--mode", mode, "--warmup", str(warmup),
                            "--steps", str(args.steps), "--batch-size", str(args.batch_size),
                            "--context-length", str(args.context_length),
                            "--vocab-size", str(args.vocab_size), "--seed", str(args.seed),
                            "--lr", str(args.lr), "--device", args.device, "--out", str(case),
                            "--precision", precision]
+                    if args.checkpoint_size:
+                        cmd.extend(["--checkpoint-size", str(args.checkpoint_size)])
                     if args.compile:
                         cmd.append("--compile")
                     if args.allocator_cap:
@@ -301,6 +306,7 @@ def sweep(args, out):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--checkpoint-size", type=int, default=0)
     p.add_argument("--model", choices=MODELS, default="small")
     p.add_argument("--mode", choices=MODES, default="full")
     p.add_argument("--precision", choices=PRECISIONS, default="fp32")
@@ -326,6 +332,8 @@ def main():
     p.add_argument("--modes", choices=MODES, nargs="+", default=list(MODES))
     p.add_argument("--warmups", type=int, nargs="+", default=[5, 0, 1, 2])
     args = p.parse_args()
+    if args.checkpoint_size < 0:
+        p.error("checkpoint size must be nonnegative")
     if args.compile and (args.warmup < 1 or (args.sweep and min(args.warmups) < 1)):
         p.error("compiled runs require warmup to exclude compilation")
     if args.precisions and not args.sweep:
