@@ -1,8 +1,6 @@
-"""CS336 A2 P28: FlashAttention-2 benchmarking (learner scaffold).
+"""CS336 A2 P28: FlashAttention-2 benchmarking.
 
-Complete only the three bench_* functions. They must return elapsed GPU
-milliseconds using triton.testing.do_bench. The driver handles the sweep,
-inputs, method selection, CSV and OOMs.
+Measure forward, backward and combined latency in milliseconds with do_bench.
 
 Run a small smoke test before the full 80-configuration sweep.
 """
@@ -49,7 +47,7 @@ IMPLEMENTATIONS = {
 
 
 def bench_forward(attention, q, k, v, dout, *, warmup_ms, rep_ms):
-    """TODO (learner): measure training forward only, in milliseconds.
+    """Measure training forward only, in milliseconds.
 
     Inputs already exist and require gradients. Use do_bench; do not include
     backward or random input generation. Exclude first-call compilation.
@@ -59,12 +57,12 @@ def bench_forward(attention, q, k, v, dout, *, warmup_ms, rep_ms):
         return attention(q, k, v)
 
     run()
-    torch.cuda.synchronize()    
+    torch.cuda.synchronize()
 
     return do_bench(run, warmup=warmup_ms, rep=rep_ms)
 
 def bench_backward(attention, q, k, v, dout, *, warmup_ms, rep_ms):
-    """TODO (learner): measure backward only, in milliseconds.
+    """Measure backward only, in milliseconds.
 
     Prepare the forward result outside the measured callable. It must support
     repeated backward calls without freeing the required graph or accumulating
@@ -91,7 +89,7 @@ def bench_backward(attention, q, k, v, dout, *, warmup_ms, rep_ms):
 
 
 def bench_forward_backward(attention, q, k, v, dout, *, warmup_ms, rep_ms):
-    """TODO (learner): measure a complete fresh forward + backward per call.
+    """Measure a complete fresh forward + backward per call.
 
     Inputs already exist. Exclude compilation and avoid persistent gradient
     accumulation. Return milliseconds measured by do_bench, not fw + bw.
@@ -163,7 +161,7 @@ def run_case(impl, mode, seq_len, head_dim, dtype_name, args, device):
         return "ok", elapsed, ""
     except Exception as exc:
         if not is_oom(exc):
-            raise  # Do not hide implementation bugs, unsupported ops, or TODOs.
+            raise  # Do not hide implementation bugs, unsupported ops.
         return "oom", "", str(exc).splitlines()[0]
     finally:
         # Release inputs and any partial state before the next measurement.
