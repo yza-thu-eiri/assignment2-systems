@@ -4,7 +4,9 @@ Run with the existing CUDA environment; use the same model, dtype, and batch
 configuration for subsequent DDP variants. Results are JSON lines on stdout.
 """
 import argparse
+import inspect
 import json
+import math
 import os
 import statistics
 import time
@@ -43,11 +45,10 @@ def worker(rank, args):
         config = dict(vocab_size=args.vocab_size, context_length=args.context_length,
                       d_model=d, d_ff=f, num_layers=layers, num_heads=heads)
         parameter_estimate = 2 * args.vocab_size * d + layers * (4*d*d + 3*d*f + 2*d) + d
-        state_lower_bound = parameter_estimate * 4 * torch.empty((), dtype=dtype).element_size()
+        # 只记录未分片用量作对照。分片模式下每张卡只保存部分 AdamW 状态。
+        bytes_per_parameter = torch.empty((), dtype=dtype).element_size()
+        unsharded_state_bytes = parameter_estimate * 4 * bytes_per_parameter
         free, total = torch.cuda.mem_get_info(device)
-        if state_lower_bound > free:
-            raise RuntimeError(f"Rank {rank}: minimum model/gradient/optimizer state "
-                               f"{state_lower_bound} exceeds free memory {free}")
 
         # Initialize in FP32 on CPU, then store the complete training state in
         # the requested dtype on each GPU. This is not autocast or master-weight AMP.
@@ -84,8 +85,8 @@ def worker(rank, args):
                     torch=str(torch.__version__), cuda=torch.version.cuda,
                     nccl=list(torch.cuda.nccl.version()),
                     parameters=params, parameter_dtype=str(next(model.parameters()).dtype),
-                    unsharded_estimated_state_bytes=state_lower_bound,
-                    model_source=__import__("inspect").getfile(BasicsTransformerLM))
+                    unsharded_estimated_state_bytes=unsharded_state_bytes,
+                    model_source=inspect.getfile(BasicsTransformerLM))
         if rank == 0:
             emit(dict(event="config", strategy=args.strategy, args=vars(args),
                       model_config=config, local_batch_size=local_bs,
@@ -134,7 +135,7 @@ def worker(rank, args):
                               for state in local.state.values() for v in state.values()
                               if torch.is_tensor(v) and v.is_cuda)
             loss_value = float(loss.detach().item())
-            if not __import__("math").isfinite(loss_value):
+            if not math.isfinite(loss_value):
                 raise RuntimeError(f"Non-finite loss on rank {rank}, step {i}")
             grad_bytes = sum(p.grad.numel() * p.grad.element_size()
                              for p in ddp.parameters() if p.grad is not None)
