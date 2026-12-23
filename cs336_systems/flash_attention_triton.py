@@ -1,9 +1,7 @@
-"""FlashAttention-2 forward: block pointers, with causal attention exercise.
+"""FlashAttention-2 forward: block pointers, with causal masking.
 
 Adapted from msa-lab, learn/phase3:
 runs/p3_c02_dense_fa2_learner/dense_fa2_forward_experiment.py
-Part (b) block-pointer forward passed the learner GPU tests.
-Part (c): implement causal masking, then skip fully masked K/V tiles.
 """
 
 import math
@@ -76,9 +74,7 @@ def flash_forward_kernel(
         order=(1, 0)
     )
 
-    # Part (c), TODO 2 (optional optimization): choose the loop limit so
-    # wholly future K/V tiles are never loaded or computed in causal mode.
-    # Keep the non-causal loop covering all Nk rows.
+    # Skip K/V tiles that lie entirely beyond the causal boundary.
     k_end = Nk
     if is_causal:
         q_end = tl.minimum(
@@ -105,8 +101,6 @@ def flash_forward_kernel(
         # participate in the softmax even if their K/V loads are zero padded.
         s = tl.dot(q, kt, input_precision="ieee") * scale
         if is_causal:
-            # Part (c), TODO 1: form a (Bq, Bk) mask from q_rows and k_rows.
-            # Apply the causal mask here, before the padding mask and softmax.
             s = tl.where(
                 q_rows[:, None] >= k_rows[None, :],
                 s,
