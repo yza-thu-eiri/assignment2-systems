@@ -1,46 +1,37 @@
-"""Checkpoint experiment wrapper; leaves the original benchmark/model unchanged."""
-import sys
-from cs336_systems import benchmark
+"""Chapter 3: activation checkpointing by groups of Transformer blocks."""
 
-def main():
-    import argparse
-    import torch
-    from torch.utils.checkpoint import checkpoint
-    from cs336_basics.model import BasicsTransformerLM
+import torch
+from torch import nn
+from torch.utils.checkpoint import checkpoint
 
-    parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument("--checkpoint-size", type=int, required=True)
-    args, remaining = parser.parse_known_args()
-    k = args.checkpoint_size
-    if k < 0 or "--sweep" in remaining:
-        parser.error("Use nonnegative checkpoint size and single-case benchmark arguments")
-    original = BasicsTransformerLM.forward
 
-    def group(x, layers):
-        for layer in layers:
-            x = layer(x)
-        return x
+def run_group(x, layers):
+    for layer in layers:
+        x = layer(x)
+    return x
+
+
+class CheckpointModel(nn.Module):
+    def __init__(self, model, group_size):
+        super().__init__()
+        self.model = model
+        self.group_size = group_size
 
     def forward(self, x):
-        if not k or not torch.is_grad_enabled():
-            return original(self, x)
-        embedded_tokens = self.token_embeddings(x)
-        x = embedded_tokens
-        for i in range(0, len(self.layers), k):
-            x = checkpoint(group, x, tuple(self.layers[i:i+k]), use_reentrant=False)
-        return self.lm_head(self.ln_final(x))
+        if not torch.is_grad_enabled():
+            return self.model(x)
 
-    BasicsTransformerLM.forward = forward
-    original_write = benchmark.write_json
-    def write_json(path, obj):
-        original_write(path, dict(obj, checkpoint_size=k))
-    benchmark.write_json = write_json
-    sys.argv = [sys.argv[0], *remaining]
-    try:
-        return benchmark.main()
-    finally:
-        BasicsTransformerLM.forward = original
-        benchmark.write_json = original_write
+        x = self.model.token_embeddings(x)
+        layers = self.model.layers
+        for start in range(0, len(layers), self.group_size):
+            end = start + self.group_size
+            group = tuple(layers[start:end])
+            x = checkpoint(run_group, x, group, use_reentrant=False)
+
+        return self.model.lm_head(self.model.ln_final(x))
+
 
 if __name__ == "__main__":
+    from cs336_systems.benchmark import main
+
     raise SystemExit(main())
