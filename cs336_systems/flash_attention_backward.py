@@ -20,7 +20,7 @@ def flash_attention_backward(Q, K, V, O, dO, L, is_causal=False):
     Nk = K.shape[1]
     scale = 1.0 / math.sqrt(d)
 
-    # TODO (learner): implement the backward equations:
+    # Recompute in FP32.
     Q = Q.float()
     K = K.float()
     V = V.float()
@@ -28,7 +28,7 @@ def flash_attention_backward(Q, K, V, O, dO, L, is_causal=False):
     dO = dO.float()
     L = L.float()
 
-    # 2. Recompute S; apply the same causal mask as forward if needed.
+    # Recompute S; apply the same causal mask as forward if needed.
     S = Q @ K.transpose(-2, -1) * scale
     if is_causal:
         q_rows = torch.arange(0, Nq, device=Q.device)
@@ -40,30 +40,28 @@ def flash_attention_backward(Q, K, V, O, dO, L, is_causal=False):
             -1e6
         )
 
-    # 3. Reconstruct P from S and L.
+    # Reconstruct P from S and L.
     P = torch.exp(S - L[:, :, None])
 
-    # 4. Compute dV and dP.
+    # Compute dV and dP.
     dV = P.transpose(-2, -1) @ dO
     dP = dO @ V.transpose(-2, -1)
 
-    # 1. Compute D from O and dO.
+    # Compute D from O and dO.
     D = torch.sum(
         O * dO,
         dim=-1,
         keepdim=True
     )
 
-    # 5. Compute dS using D.
+    # Compute dS using D.
     dS = P * (dP - D)
 
-    # 6. Compute dQ and dK.
+    # Compute dQ and dK.
     dQ = scale * dS @ K
     dK = scale * dS.transpose(-2, -1) @ Q
 
-    # 7. Return dQ, dK, dV (the wrapper restores input dtypes).
-
-
+    # Return dQ, dK, dV (the wrapper restores input dtypes).
     return dQ, dK, dV
 
 
