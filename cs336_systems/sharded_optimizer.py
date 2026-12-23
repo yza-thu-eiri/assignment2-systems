@@ -34,6 +34,13 @@ class ShardedOptimizer(torch.optim.Optimizer):
             self.local_optimizer.add_param_group(local_group)
 
     def step(self, closure=None, **kwargs):
+        # 调度器修改的是外层参数组。同步超参数，保留本地的参数列表。
+        local_groups = self.local_optimizer.param_groups
+        for group, local_group in zip(self.param_groups, local_groups):
+            for name, value in group.items():
+                if name != "params":
+                    local_group[name] = value
+
         result = self.local_optimizer.step(closure=closure, **kwargs)
 
         with torch.no_grad():
